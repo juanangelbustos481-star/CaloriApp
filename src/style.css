@@ -50,3 +50,8 @@
 .photo-history-item:last-child{border-bottom:0;padding-bottom:0}
 .photo-history-item>span{font-size:11px;font-weight:700;color:#668c4d;white-space:nowrap}
 @media(max-width:520px){.photo-history-actions{align-items:flex-start;flex-direction:column}.photo-history-card{padding:11px}}
+
+.amount-control{display:flex;align-items:center;gap:9px}
+.amount-control .form-input{flex:1;min-width:0}
+.amount-control>span{min-width:58px;padding:11px 13px;border:1px solid #e5ebdf;border-radius:9px;background:#f6f8f3;color:#59744c;font-size:12px;font-weight:700;text-align:center}
+.photo-result>small{line-height:1.45}
