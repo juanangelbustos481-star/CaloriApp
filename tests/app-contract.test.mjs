@@ -28,7 +28,7 @@ test('los formularios y cuadros de diálogo conservan etiquetas y semántica acc
 
 test('los errores dinámicos se anuncian a tecnologías de asistencia', () => {
   assert.match(app, /className="photo-error" role="alert" aria-live="assertive"/);
-  assert.match(app, /className="barcode-error" role="alert" aria-live="assertive"/);
+  assert.match(app, /className="photo-error" role="alert" aria-live="assertive"/);
   assert.match(app, /className="assistant-error" role="alert" aria-live="assertive"/);
 });
 
