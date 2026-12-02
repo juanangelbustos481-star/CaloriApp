@@ -352,3 +352,13 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Se agregó el comando `npm test` y el flujo de GitHub Actions ahora ejecuta las pruebas antes de compilar con TypeScript y Vite.
 - Para ejecutar localmente: `npm test`; para validar la aplicación completa: `npm run build`.
 - Esta etapa automatiza pruebas unitarias de utilidades críticas. No reemplaza pruebas manuales de cámara, permisos, Supabase, navegación real ni pruebas en dispositivos físicos.
+
+
+## Etapa 27: pruebas de integración y paquete PWA
+
+- Se añadieron pruebas de contrato para verificar que las 17 secciones principales estén declaradas y que la navegación móvil conserve controles accesibles para abrir/cerrar el menú “Más”.
+- Se comprueba la presencia de etiquetas y semántica accesible en formularios y diálogos.
+- Se agregó un smoke test que levanta el paquete compilado con Vite Preview y consulta el HTML, JavaScript, CSS, manifiesto, service worker e icono.
+- También valida propiedades clave del manifiesto instalable y que el service worker mantenga fuera del caché estático las rutas API.
+- Comandos: `npm test`, `npm run build` y `npm run test:smoke`.
+- Estas comprobaciones automatizadas verifican estructura, accesibilidad declarada y recursos servidos; no simulan clics reales ni sustituyen pruebas manuales en Android, Windows o navegadores físicos.
