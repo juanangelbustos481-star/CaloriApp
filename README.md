@@ -119,3 +119,15 @@ El uso del análisis puede generar cargos en la cuenta del proveedor de IA. La c
 - Para platillos compuestos, la respuesta prioriza el nombre del platillo y describe solo los componentes que realmente se distinguen.
 - Se advierte al modelo que las recetas varían por región y hogar y que no debe inventar ingredientes ni cantidades de aceite, crema, queso, salsas o rellenos que no sean visibles.
 - La identificación y los datos nutricionales siguen siendo aproximaciones que requieren revisión.
+
+
+## Etapa 8: escáner de códigos de barras
+
+- Se añadió una sección **Escáner** al menú principal y al menú móvil.
+- En navegadores compatibles, permite fotografiar el código de barras y leerlo mediante la API BarcodeDetector del dispositivo.
+- Incluye entrada manual del código como alternativa cuando el navegador no ofrece lectura de códigos en imágenes.
+- Consulta Open Food Facts para obtener nombre, marca y valores nutricionales publicados por cada 100 g.
+- Permite agregar el producto encontrado al registro diario usando la función de registro existente.
+- Si el producto no existe o carece de datos, informa al usuario para que pueda buscarlo o crear un alimento personalizado.
+- La consulta transmite el código del producto a Open Food Facts; no se envía una fotografía a ese servicio.
+- La base es colaborativa y puede contener datos incompletos o incorrectos. Compara siempre la información con la etiqueta del envase.
