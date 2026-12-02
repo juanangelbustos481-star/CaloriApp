@@ -23,6 +23,32 @@ const foods: Food[] = [
 function potatoCalories() { return 161; }
 const today = () => new Date().toLocaleDateString('en-CA');
 const safeRead = <T,>(key: string, fallback: T): T => { try { const value = localStorage.getItem(key); return value ? JSON.parse(value) as T : fallback; } catch { return fallback; } };
+const safeWrite = (key: string, value: unknown): boolean => {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch (error) {
+    console.error('CaloriApp no pudo guardar los datos locales:', error);
+    return false;
+  }
+};
+const csvCell = (value: unknown): string => {
+  let text = String(value ?? '');
+  // Evita que hojas de cálculo interpreten texto aportado por el usuario como fórmulas.
+  if (/^[\\s]*[=+\\-@]/.test(text)) text = "'" + text;
+  return '"' + text.replace(/"/g, '""') + '"';
+};
+const downloadCsv = (rows: unknown[][], filename: string): void => {
+  const csv = '\\uFEFF' + rows.map(row => row.map(csvCell).join(',')).join('\\r\\n');
+  const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
 
 export default function App() {
   const [meals, setMeals] = useState<Meal[]>(() => safeRead<Meal[]>('caloriapp-meals', []));
@@ -52,9 +78,9 @@ export default function App() {
   const [customProtein, setCustomProtein] = useState('');
   const [customCarbs, setCustomCarbs] = useState('');
   const [customFat, setCustomFat] = useState('');
-  useEffect(() => { localStorage.setItem('caloriapp-meals', JSON.stringify(meals)); }, [meals]);
-  useEffect(() => { localStorage.setItem('caloriapp-favorites', JSON.stringify(favorites)); }, [favorites]);
-  useEffect(() => { localStorage.setItem('caloriapp-custom-foods', JSON.stringify(customFoods)); }, [customFoods]);
+  useEffect(() => { safeWrite('caloriapp-meals', meals); }, [meals]);
+  useEffect(() => { safeWrite('caloriapp-favorites', favorites); }, [favorites]);
+  useEffect(() => { safeWrite('caloriapp-custom-foods', customFoods); }, [customFoods]);
   useEffect(() => {
     const handler = (e: Event) => { e.preventDefault(); setInstallPrompt(e); };
     const installedHandler = () => setInstalled(true);
@@ -178,24 +204,22 @@ export default function App() {
     }
   };
   const exportCsv = () => {
-    const rows = [['Fecha','Hora','Comida','Alimento','Calorías kcal','Proteína g','Carbohidratos g','Grasas g'], ...meals.map(m => [m.date || today(),m.time,m.type,m.name,String(m.calories),String(m.protein || 0),String(m.carbs || 0),String(m.fat || 0)])];
-    const csv = '\uFEFF' + rows.map(row => row.map(cell => '"' + String(cell).replace(/"/g, '""') + '"').join(',')).join('\n');
-    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-    const link = document.createElement('a'); link.href = url; link.download = 'caloriapp-registros.csv'; link.click(); URL.revokeObjectURL(url);
+    const rows: unknown[][] = [
+      ['Fecha','Hora','Comida','Alimento','Porción','Calorías kcal','Proteína g','Carbohidratos g','Grasas g'],
+      ...meals.map(m => [m.date || today(),m.time,m.type,m.name,m.portion,String(m.calories),String(m.protein || 0),String(m.carbs || 0),String(m.fat || 0)])
+    ];
+    downloadCsv(rows, 'caloriapp-registros.csv');
   };
   const exportFilteredCsv = () => {
     if (filteredHistory.length === 0) {
       alert('No hay registros que coincidan con los filtros seleccionados.');
       return;
     }
-    const rows = [['Fecha','Hora','Comida','Alimento','Calorías kcal','Proteína g','Carbohidratos g','Grasas g'], ...filteredHistory.map(m => [m.date || today(),m.time,m.type,m.name,String(m.calories),String(m.protein || 0),String(m.carbs || 0),String(m.fat || 0)])];
-    const csv = '\\uFEFF' + rows.map(row => row.map(cell => '"' + String(cell).replace(/"/g, '""') + '"').join(',')).join('\\n');
-    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'caloriapp-registros-filtrados.csv';
-    link.click();
-    URL.revokeObjectURL(url);
+    const rows: unknown[][] = [
+      ['Fecha','Hora','Comida','Alimento','Porción','Calorías kcal','Proteína g','Carbohidratos g','Grasas g'],
+      ...filteredHistory.map(m => [m.date || today(),m.time,m.type,m.name,m.portion,String(m.calories),String(m.protein || 0),String(m.carbs || 0),String(m.fat || 0)])
+    ];
+    downloadCsv(rows, 'caloriapp-registros-filtrados.csv');
   };
   const favoriteFoods = [...catalog, ...customFoods].filter((food, index, all) =>
     favorites.includes(food.name) && all.findIndex(item => item.name.toLowerCase() === food.name.toLowerCase()) === index
