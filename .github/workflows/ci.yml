@@ -22,3 +22,5 @@ jobs:
         run: npm test
       - name: Verificar TypeScript y compilar
         run: npm run build
+      - name: Probar paquete PWA servido
+        run: npm run test:smoke
