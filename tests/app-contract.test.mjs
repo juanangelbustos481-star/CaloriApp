@@ -24,3 +24,17 @@ test('los formularios y cuadros de diálogo conservan etiquetas y semántica acc
   assert.match(app, /aria-label=/);
   assert.match(app, /<label className="field-label">/);
 });
+
+
+test('los errores dinámicos se anuncian a tecnologías de asistencia', () => {
+  assert.match(app, /className="photo-error" role="alert" aria-live="assertive"/);
+  assert.match(app, /className="barcode-error" role="alert" aria-live="assertive"/);
+  assert.match(app, /className="assistant-error" role="alert" aria-live="assertive"/);
+});
+
+test('las operaciones asíncronas exponen su estado de carga y evitan envíos duplicados', () => {
+  assert.match(app, /aria-busy={photoAnalyzing}/);
+  assert.match(app, /aria-busy={assistantLoading}/);
+  assert.match(app, /aria-busy={cloudBusy}/);
+  assert.match(app, /disabled=\{cloudBusy/);
+});
