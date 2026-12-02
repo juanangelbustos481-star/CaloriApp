@@ -164,3 +164,15 @@ El uso del análisis puede generar cargos en la cuenta del proveedor de IA. La c
 - Posibilidad de guardar recetas favoritas. Se almacenan localmente en `caloriapp-favorite-recipes`.
 - Los respaldos JSON pasan a versión 3 e incluyen las recetas favoritas. Se siguen aceptando respaldos anteriores; si no contienen este campo, la lista de recetas guardadas inicia vacía.
 - El recetario ofrece ideas flexibles, no planes restrictivos ni prescripciones nutricionales.
+
+
+## Etapa 12: lista de compras
+
+- Nueva pestaña **Compras** para agregar productos manualmente o desde las recetas.
+- Desde la ficha de una receta se pueden enviar sus ingredientes a la lista de compras.
+- Evita duplicados por nombre al combinar ingredientes de distintas recetas.
+- Permite marcar productos como adquiridos, quitar elementos marcados o eliminar un producto individual.
+- Cada producto añadido desde una receta conserva el nombre de su receta de origen como referencia.
+- Se pueden nombrar y guardar listas para reutilizarlas posteriormente; se conservan las últimas 20 listas en el dispositivo.
+- Las listas activas y el historial se incluyen en el respaldo JSON versión 4. Los respaldos de versiones anteriores siguen siendo aceptados y comienzan con listas vacías.
+- La información permanece en el almacenamiento local del navegador; no se sincroniza entre dispositivos.
