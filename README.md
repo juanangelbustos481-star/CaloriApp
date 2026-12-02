@@ -131,3 +131,14 @@ El uso del análisis puede generar cargos en la cuenta del proveedor de IA. La c
 - Si el producto no existe o carece de datos, informa al usuario para que pueda buscarlo o crear un alimento personalizado.
 - La consulta transmite el código del producto a Open Food Facts; no se envía una fotografía a ese servicio.
 - La base es colaborativa y puede contener datos incompletos o incorrectos. Compara siempre la información con la etiqueta del envase.
+
+
+## Etapa 9: registro de agua
+
+- Nueva sección **Agua** en el menú principal y móvil.
+- Permite registrar cantidades rápidas de 150, 250 y 500 ml, o escribir una cantidad personalizada entre 1 y 5000 ml.
+- Muestra el total registrado durante el día y la hora de cada movimiento.
+- Cada registro se puede eliminar individualmente; también se pueden borrar todos los movimientos del día.
+- Los datos se guardan localmente en la clave `caloriapp-water-entries`.
+- Se actualizó el respaldo JSON a la versión 2 para incluir el historial de agua. La importación sigue aceptando respaldos anteriores sin ese campo.
+- No impone objetivos diarios ni recomendaciones rígidas de consumo; es una herramienta de registro personal.
