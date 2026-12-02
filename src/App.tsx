@@ -145,7 +145,18 @@ export default function App() {
       const normalizedMeals: Meal[] = data.meals.map((item: unknown) => {
         if (!isRecord(item) || !validFood(item) || typeof item.id !== 'number' || !Number.isFinite(item.id) ||
           typeof item.type !== 'string' || !validTypes.includes(item.type)) throw new Error('Registro no válido');
-        return { ...item, id: item.id, type: item.type, time: typeof item.time === 'string' ? item.time : '', date: typeof item.date === 'string' ? item.date : '' };
+        return {
+          name: item.name as string,
+          portion: item.portion as string,
+          calories: item.calories as number,
+          protein: item.protein as number,
+          carbs: item.carbs as number,
+          fat: item.fat as number,
+          id: item.id,
+          type: item.type,
+          time: typeof item.time === 'string' ? item.time : '',
+          date: typeof item.date === 'string' ? item.date : ''
+        };
       });
       if (!data.customFoods.every(validFood) || !data.favorites.every((item: unknown) => typeof item === 'string')) {
         throw new Error('Datos de alimentos o favoritos no válidos');
