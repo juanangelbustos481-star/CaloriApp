@@ -259,3 +259,14 @@ El uso del análisis puede generar cargos en la cuenta del proveedor de IA. La c
 7. Abre CaloriApp → **Nube**, solicita el enlace por correo y ábrelo en el mismo navegador. Después puedes guardar o restaurar una copia.
 
 **Seguridad:** nunca uses la clave `service_role` en el navegador, en GitHub ni en una variable `VITE_`. La Publishable/anon key está diseñada para el cliente y la protección real de las filas depende de RLS. No desactives RLS. Configura límites de autenticación y correo en Supabase. La sincronización envía información personal de los registros a un servicio externo y solo ocurre al pulsar el botón; úsala únicamente si estás de acuerdo con ese almacenamiento y con ayuda de una persona adulta de confianza. La política RLS evita que una cuenta lea la fila de otra, pero no sustituye la seguridad de la cuenta de correo ni una copia de respaldo adicional.
+
+
+## Etapa 19: control de versiones y conflictos del respaldo en la nube
+
+- La pestaña **Nube** permite consultar la fecha de la última copia remota antes de restaurar o guardar.
+- Antes de subir datos, CaloriApp consulta la marca de tiempo actual de Supabase.
+- Si la copia remota cambió desde la última fecha conocida por este dispositivo, muestra una confirmación adicional con la fecha detectada.
+- Si todavía no se había consultado la copia remota, también advierte que ya existe un respaldo antes de permitir reemplazarlo.
+- Después de guardar o restaurar, actualiza la fecha conocida en la pantalla.
+- La sincronización continúa siendo manual: no combina registros automáticamente ni reemplaza datos sin confirmación.
+- La comprobación depende de que Supabase esté configurado y accesible; conserva respaldos JSON independientes como medida adicional.
