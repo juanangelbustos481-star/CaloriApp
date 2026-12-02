@@ -393,3 +393,13 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Las instrucciones son alternativas manuales: el navegador puede cambiar sus menús y no todos ofrecen el evento de instalación automática.
 - Se añadieron pruebas de contrato para los estados, eventos e instrucciones visibles.
 - No se modifican los datos guardados ni las funciones de nutrición. La instalación real debe comprobarse en cada navegador/dispositivo después de publicar la app por HTTPS.
+
+## Etapa 31: protección al sincronizar y restaurar
+
+- Antes de restaurar una copia de Supabase, CaloriApp solicita confirmación y descarga automáticamente un respaldo JSON de los datos locales actuales.
+- Después de descargar la copia local, vuelve a solicitar confirmación antes de reemplazar los registros del dispositivo.
+- Se valida el tamaño del respaldo antes de subirlo o restaurarlo desde la nube (límite de 10 MB, coherente con la importación JSON).
+- Si la copia remota excede el límite, la restauración se detiene sin reemplazar los datos locales.
+- La sincronización sigue siendo manual: no se envían datos en segundo plano ni se combinan registros automáticamente.
+- Se añadieron pruebas de contrato para verificar la descarga preventiva y los límites de tamaño.
+- Se conserva la copia descargada en el dispositivo del usuario; conviene guardarla en un lugar privado.
