@@ -91,3 +91,13 @@ Esta ruta de servidor está preparada para despliegue en Vercel. En el proyecto 
 Para desarrollo local con las funciones de Vercel, utiliza `npx vercel dev` después de vincular el proyecto y configurar la variable en el entorno local de Vercel. El comando `npm run dev` de Vite por sí solo no ejecuta la función `/api`.
 
 El uso del análisis puede generar cargos en la cuenta del proveedor de IA. La configuración de la clave y la facturación debe gestionarla la persona adulta responsable del proyecto. Antes de publicar la función, configura límites de uso y protección contra solicitudes automatizadas en Vercel. No subas fotografías que incluyan rostros, documentos u otra información privada. La función devuelve errores si falta la clave o si el servicio no está disponible.
+
+
+## Etapa 5: historial de análisis fotográficos
+
+- Se agregó la sección **Fotos** al menú principal y móvil.
+- Cada análisis correcto guarda localmente la fecha, el nombre del archivo y los alimentos/porciones/nutrientes propuestos.
+- El historial conserva hasta 50 análisis recientes y permite borrarlo sin afectar los registros de comidas.
+- Por privacidad y espacio, las fotografías originales no se guardan: solo se conservan los resultados textuales del análisis.
+- Los registros se almacenan en el dispositivo mediante la clave `caloriapp-photo-history`; no se sincronizan entre dispositivos.
+- La cantidad estimada puede expresarse en gramos, mililitros o medidas caseras y se puede corregir antes de agregar el alimento.
