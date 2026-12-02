@@ -564,7 +564,7 @@ export default function App() {
       const data=await response.json();
       if(!response.ok) throw new Error(typeof data.error==='string'?data.error:'No se pudo obtener una respuesta.');
       if(typeof data.reply!=='string'||!data.reply.trim()) throw new Error('El asistente devolvió una respuesta vacía.');
-      setAssistantMessages(current=>[...current,{id:Date.now()+1,role:'assistant',content:data.reply}].slice(-24));
+      setAssistantMessages(current=>[...current,{id:Date.now()+1,role:'assistant' as const,content:data.reply}].slice(-24));
     }catch(error){
       setAssistantError(error instanceof Error?error.message:'Ocurrió un error al consultar al asistente.');
     }finally{setAssistantLoading(false);}
