@@ -163,3 +163,42 @@
 .calendar-water-total{border-top:1px solid #edf0e9;padding-top:10px;text-align:right;color:#438ba0;font-size:11px;font-weight:700}
 @media(max-width:700px){.calendar-day{min-height:62px;padding:6px;gap:5px}.calendar-day.selected{padding:5px}.calendar-day small{font-size:8px}.calendar-detail-grid{grid-template-columns:1fr}}
 @media(max-width:420px){.calendar-grid{gap:3px}.calendar-day{min-height:54px;padding:4px;border-radius:7px}.calendar-day.selected{padding:3px}.calendar-day>span{font-size:11px}.calendar-day small{font-size:7px}.calendar-month-summary{padding:11px;gap:6px}.calendar-month-summary b{font-size:15px}.calendar-month-summary small{font-size:9px}.calendar-month-bar{gap:6px}}
+
+
+.recipes-page{max-width:1100px}
+.recipes-heading{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+.recipes-heading h3{margin:0 0 5px}
+.recipes-heading p{margin:0;color:#879283;font-size:12px;line-height:1.5}
+.recipes-heading-icon{width:46px;height:46px;border-radius:14px;background:#fff1e5;color:#bd8150;display:grid;place-items:center;flex-shrink:0}
+.recipes-tools{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px;margin-bottom:12px}
+.recipes-search{display:flex;align-items:center;gap:9px;padding:0 12px;border:1px solid #e8eee3;border-radius:10px;background:#fff;color:#91a087}
+.recipes-search input{width:100%;border:0;outline:0;padding:12px 0;background:transparent;font:12px 'DM Sans';color:#425341}
+.recipes-tools select{width:100%;min-width:0;border:1px solid #e8eee3;border-radius:10px;padding:0 11px;background:#fff;color:#5e6e59;font:12px 'DM Sans'}
+.recipes-count{font-size:10px;color:#98a191;margin:0 0 14px}
+.recipes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.recipe-card{border:1px solid #e9eee4;border-radius:14px;background:#fff;padding:16px;display:flex;flex-direction:column;min-width:0}
+.recipe-card-top{display:flex;align-items:center;justify-content:space-between}
+.recipe-category{display:inline-flex;align-items:center;padding:5px 9px;border-radius:20px;background:#f5f6ee;color:#758c5d;font-size:9px;font-weight:700}
+.recipe-favorite{border:0;background:#f8f9f6;color:#9aa593;border-radius:9px;width:33px;height:33px;display:grid;place-items:center;cursor:pointer}
+.recipe-favorite.active{color:#d77d76;background:#fff0ed}
+.recipe-card h4{font:700 15px Manrope;color:#344936;margin:12px 0 8px}
+.recipe-meta{display:flex;gap:13px;flex-wrap:wrap}
+.recipe-meta span{display:flex;align-items:center;gap:5px;color:#85927e;font-size:10px}
+.recipe-card>p{font-size:11px;line-height:1.55;color:#849080;margin:12px 0 16px;flex:1}
+.recipe-open-btn{border:0;background:#f2f7ed;color:#63884b;border-radius:9px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 11px 'DM Sans';cursor:pointer}
+.recipe-open-btn:hover{background:#e9f2e0}
+.recipe-modal-backdrop{position:fixed;inset:0;background:#17231899;z-index:20;display:grid;place-items:center;padding:18px}
+.recipe-detail-modal{width:min(760px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:17px;padding:23px;box-shadow:0 18px 65px #18201835}
+.recipe-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;border-bottom:1px solid #edf0e9;padding-bottom:16px}
+.recipe-detail-head h3{font:800 21px Manrope;color:#344936;margin:9px 0 5px}
+.recipe-detail-head p{font-size:11px;color:#8b9787;margin:0}
+.recipe-close{border:0;background:#f3f5f0;color:#687763;width:35px;height:35px;border-radius:10px;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.recipe-detail-columns{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;padding:18px 0}
+.recipe-detail-columns h4{font:700 14px Manrope;color:#4e6945;margin:0 0 10px}
+.recipe-detail-columns ul,.recipe-detail-columns ol{padding-left:20px;margin:0}
+.recipe-detail-columns li{font-size:12px;line-height:1.65;color:#647160;padding:3px 0}
+.recipe-allergens{padding:12px;border-radius:10px;background:#fff8ed;color:#927347;font-size:10px;line-height:1.55}
+.recipe-allergens b{color:#876338}
+.recipe-note{font-size:11px;color:#7f8c78;line-height:1.55}
+.recipe-done-btn{margin-top:7px}
+@media(max-width:680px){.recipes-grid{grid-template-columns:1fr}.recipes-tools{grid-template-columns:1fr}.recipe-detail-columns{grid-template-columns:1fr;gap:16px}.recipe-detail-modal{padding:18px}}
