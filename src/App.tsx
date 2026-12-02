@@ -509,6 +509,7 @@ export default function App() {
     const payload = { app: 'CaloriApp', version: 8, exportedAt: new Date().toISOString(), meals, favorites, customFoods, photoHistory, waterEntries, favoriteRecipes, shoppingItems, shoppingArchives, mealPlanEntries, foodPreferences, reminders };
     const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
     const link = document.createElement('a'); link.href = url; link.download = 'caloriapp-respaldo.json'; link.click(); URL.revokeObjectURL(url);
+    addActivityNotice('success','Respaldo descargado','Se creó caloriapp-respaldo.json en este dispositivo.');
   };
   const importBackup = async (file?: File) => {
     if (!file) return false;
@@ -598,6 +599,7 @@ export default function App() {
       setFoodPreferences(normalizedPreferences);
       setReminders(normalizedReminders);
       alert('Respaldo restaurado correctamente en este dispositivo.');
+      addActivityNotice('success','Respaldo importado','Los datos del archivo JSON se restauraron en este dispositivo.');
       return true;
     } catch {
       alert('El respaldo contiene datos incompletos o no válidos. No se modificó tu información actual. Selecciona un JSON exportado desde CaloriApp.');
@@ -787,8 +789,11 @@ export default function App() {
       setCloudUpdatedAt(savedAt);
       setCloudRemoteUpdatedAt(savedAt);
       setCloudStatus('Respaldo guardado. La fecha de la copia en la nube quedó actualizada.');
+      addActivityNotice('success','Respaldo en la nube guardado','La copia de esta cuenta se actualizó correctamente.');
     } catch(error) {
-      setCloudStatus(error instanceof Error ? error.message : 'No se pudo guardar el respaldo. Revisa la tabla y las políticas de Supabase.');
+      const message=error instanceof Error ? error.message : 'No se pudo guardar el respaldo. Revisa la tabla y las políticas de Supabase.';
+      setCloudStatus(message);
+      addActivityNotice('error','Error al guardar en la nube',message);
     } finally {setCloudBusy(false);}
   };
   const restoreCloudBackup = async () => {
@@ -799,10 +804,12 @@ export default function App() {
       if(error)throw error;
       if(!data?.payload){setCloudStatus('Esta cuenta todavía no tiene un respaldo en la nube.');return;}
       const restored=await importBackup(new File([JSON.stringify(data.payload)],'caloriapp-respaldo-nube.json',{type:'application/json'}));
-      if(restored){setCloudUpdatedAt(data.updated_at);setCloudRemoteUpdatedAt(data.updated_at);setCloudStatus('Respaldo de la nube restaurado en este dispositivo.');}
+      if(restored){setCloudUpdatedAt(data.updated_at);setCloudRemoteUpdatedAt(data.updated_at);setCloudStatus('Respaldo de la nube restaurado en este dispositivo.');addActivityNotice('success','Respaldo de la nube restaurado','La copia se importó en este dispositivo.');}
       else setCloudStatus('No se restauró la copia. Revisa la confirmación o el formato de los datos.');
     } catch(error) {
-      setCloudStatus(error instanceof Error ? error.message : 'No se pudo recuperar el respaldo.');
+      const message=error instanceof Error ? error.message : 'No se pudo recuperar el respaldo.';
+      setCloudStatus(message);
+      addActivityNotice('error','Error al restaurar desde la nube',message);
     } finally {setCloudBusy(false);}
   };
   const addActivityNotice = (type: ActivityNotice['type'], title: string, message: string) => {
