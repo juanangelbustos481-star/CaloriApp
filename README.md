@@ -176,3 +176,15 @@ El uso del análisis puede generar cargos en la cuenta del proveedor de IA. La c
 - Se pueden nombrar y guardar listas para reutilizarlas posteriormente; se conservan las últimas 20 listas en el dispositivo.
 - Las listas activas y el historial se incluyen en el respaldo JSON versión 4. Los respaldos de versiones anteriores siguen siendo aceptados y comienzan con listas vacías.
 - La información permanece en el almacenamiento local del navegador; no se sincroniza entre dispositivos.
+
+
+## Etapa 13: planificador semanal
+
+- Nueva pestaña **Menú semanal** con navegación por semanas y acceso rápido a la semana actual.
+- Organización de recetas por día y espacio de comida: desayuno, comida, cena y colación.
+- Cada espacio permite elegir, cambiar o quitar una receta del menú.
+- Los días pueden quedar vacíos y las recetas pueden repetirse libremente.
+- Acción para enviar a la lista de compras los ingredientes de todas las recetas planificadas para esa semana; se evitan duplicados existentes.
+- El plan se guarda localmente en `caloriapp-meal-plan` y se incluye en el respaldo JSON versión 5.
+- Los respaldos previos siguen siendo compatibles; si no contienen planificación, el calendario semanal inicia vacío.
+- No calcula objetivos calóricos ni prescribe cantidades o restricciones alimentarias.
