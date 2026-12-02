@@ -188,3 +188,15 @@ El uso del análisis puede generar cargos en la cuenta del proveedor de IA. La c
 - El plan se guarda localmente en `caloriapp-meal-plan` y se incluye en el respaldo JSON versión 5.
 - Los respaldos previos siguen siendo compatibles; si no contienen planificación, el calendario semanal inicia vacío.
 - No calcula objetivos calóricos ni prescribe cantidades o restricciones alimentarias.
+
+
+## Etapa 14: asistente educativo de alimentación
+
+- Nueva pestaña **Asistente** con chat, sugerencias de preguntas y estados de carga y error.
+- Puede explicar información general de alimentos, sugerir combinaciones de ingredientes y orientar sobre recetas del catálogo.
+- La conversación se mantiene temporalmente en la pantalla y no se guarda en el historial ni en los respaldos locales.
+- Nuevo endpoint de servidor `api/nutrition-assistant.js`; utiliza `OPENAI_API_KEY` como secreto del servidor y el modelo `gpt-4o-mini`.
+- Valida método HTTP, estructura, número y longitud de mensajes; limita el contexto enviado a 12 mensajes y las respuestas a 500 tokens.
+- Instrucciones de seguridad: no ofrece dietas restrictivas, metas de peso, objetivos calóricos personales ni diagnósticos. Para dudas clínicas o alergias remite a profesionales de salud.
+- Para activarlo, desplegar en Vercel y configurar la variable privada `OPENAI_API_KEY`. El uso de la API puede generar cargos; la configuración y facturación deben quedar bajo supervisión de una persona adulta.
+- El chat no estará disponible en una vista previa estática o en `npm run dev` sin un entorno que ejecute las funciones de Vercel.
