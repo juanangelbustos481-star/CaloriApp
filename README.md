@@ -111,3 +111,11 @@ El uso del análisis puede generar cargos en la cuenta del proveedor de IA. La c
 - Se conserva la edición manual de los valores nutricionales por si la preparación real difiere de la estimación.
 - El servicio de análisis solicita valores correspondientes a la cantidad estimada visible y no presupone que todo alimento equivale a 100 g.
 - El cálculo proporcional es una aproximación matemática; no corrige diferencias de receta, densidad, ingredientes ocultos ni métodos de cocción.
+
+
+## Etapa 7: contexto de platillos mexicanos
+
+- Se amplió la guía del análisis visual para reconocer, cuando sean identificables, platillos como tacos, quesadillas, sopes, tlacoyos, tostadas, tamales, enchiladas, chilaquiles, pozole, mole, menudo, tortas, pambazos, elotes y esquites.
+- Para platillos compuestos, la respuesta prioriza el nombre del platillo y describe solo los componentes que realmente se distinguen.
+- Se advierte al modelo que las recetas varían por región y hogar y que no debe inventar ingredientes ni cantidades de aceite, crema, queso, salsas o rellenos que no sean visibles.
+- La identificación y los datos nutricionales siguen siendo aproximaciones que requieren revisión.
