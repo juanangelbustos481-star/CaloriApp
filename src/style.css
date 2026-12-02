@@ -86,3 +86,35 @@
 .barcode-disclaimer{margin:0 0 15px}
 .barcode-source{margin-top:20px}
 @media(max-width:560px){.barcode-heading{align-items:flex-start}.barcode-input-row{flex-direction:column}.barcode-input-row .primary-btn{justify-content:center}.barcode-macros{grid-template-columns:1fr 1fr}.barcode-product-top{flex-direction:column}}
+
+
+.water-page{max-width:900px}
+.water-heading{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.water-heading h3{margin:0 0 5px}
+.water-heading p{margin:0;color:#879283;font-size:12px;line-height:1.5}
+.water-icon{width:48px;height:48px;border-radius:14px;background:#e7f4f8;color:#398da8;display:grid;place-items:center;flex-shrink:0}
+.water-summary{display:flex;justify-content:space-between;align-items:center;padding:23px 25px;border-radius:15px;background:linear-gradient(110deg,#e8f5f7,#f3f8f4);margin-bottom:20px}
+.water-summary>div:first-child{display:flex;flex-direction:column;gap:5px}
+.water-summary span{font-size:12px;color:#66838a;font-weight:600}
+.water-summary strong{font:800 30px Manrope;color:#337e91}
+.water-summary strong small{font:600 13px 'DM Sans';color:#6e929a}
+.water-summary>div>small{font-size:11px;color:#78949a}
+.water-glass{font-size:43px}
+.water-add-panel{border:1px solid #e9eee4;border-radius:14px;padding:19px;margin-bottom:22px}
+.water-add-panel h4,.water-history-heading h4{margin:0 0 6px;font:700 15px Manrope;color:#344936}
+.water-add-panel>p{font-size:11px;color:#879283;line-height:1.55;margin:0 0 16px}
+.water-quick-actions{display:flex;gap:9px;flex-wrap:wrap}
+.water-quick-actions .outline-btn{margin:0;color:#397e91;border-color:#d5e8eb;background:#f6fbfc}
+.water-custom-row{margin-top:17px}
+.water-custom-row>div{display:flex;gap:9px}
+.water-custom-row .form-input{max-width:190px}
+.water-custom-row .primary-btn{white-space:nowrap}
+.water-history-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 12px}
+.water-list{display:flex;flex-direction:column;gap:8px}
+.water-entry{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #edf0e9;border-radius:11px}
+.water-entry-icon{width:35px;height:35px;border-radius:10px;background:#edf7f9;color:#398da8;display:grid;place-items:center}
+.water-entry>div{display:flex;flex-direction:column;gap:3px;flex:1}
+.water-entry b{font-size:13px;color:#40583b}
+.water-entry small{font-size:10px;color:#929d8e}
+.water-note{margin:18px 0 0;padding:13px;border-radius:10px;background:#f7f8f4;color:#849080;font-size:10px;line-height:1.6}
+@media(max-width:560px){.water-summary{padding:18px}.water-summary strong{font-size:26px}.water-custom-row>div{flex-direction:column}.water-custom-row .form-input{max-width:none}.water-custom-row .primary-btn{justify-content:center}.water-history-heading{align-items:flex-start}.water-quick-actions .outline-btn{flex:1;justify-content:center}}
