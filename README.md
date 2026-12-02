@@ -153,3 +153,14 @@ El uso del análisis puede generar cargos en la cuenta del proveedor de IA. La c
 - Resumen del mes con días que tuvieron actividad, alimentos registrados y volumen de bebidas anotado.
 - Los datos se consultan directamente de los registros locales existentes; no se duplican ni se modifican al navegar por el calendario.
 - El calendario no calcula metas ni califica los días: solo organiza la actividad guardada.
+
+
+## Etapa 11: recetario
+
+- Nueva pestaña **Recetas** con ocho preparaciones sencillas, incluyendo opciones mexicanas, desayunos, sopas y comidas rápidas.
+- Búsqueda por nombre o ingrediente y filtros por categoría.
+- Ficha de cada receta con ingredientes, rendimiento, tiempo aproximado y pasos de preparación.
+- Notas de sustituciones y alérgenos que conviene revisar; se recuerda comprobar etiquetas y evitar contacto cruzado cuando hay alergias.
+- Posibilidad de guardar recetas favoritas. Se almacenan localmente en `caloriapp-favorite-recipes`.
+- Los respaldos JSON pasan a versión 3 e incluyen las recetas favoritas. Se siguen aceptando respaldos anteriores; si no contienen este campo, la lista de recetas guardadas inicia vacía.
+- El recetario ofrece ideas flexibles, no planes restrictivos ni prescripciones nutricionales.
