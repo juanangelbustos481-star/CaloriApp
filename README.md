@@ -54,3 +54,13 @@ Los datos guardados en localStorage permanecen en el navegador/dispositivo donde
 - Se agregó una validación automática de compilación con GitHub Actions para los cambios de esta rama y las solicitudes de integración.
 - Se mantiene la estructura de respaldo JSON versión 1 y las claves actuales de localStorage para conservar compatibilidad con datos existentes.
 
+
+
+## Etapa 2: catálogo nutricional y porciones
+
+- Se amplió el catálogo integrado de 15 a 47 alimentos y preparaciones, incluyendo ingredientes y comidas habituales en México.
+- Se añadieron referencias de porción legibles para cada alimento.
+- El formulario de alimentos personalizados ahora solicita una cantidad de referencia explícita, por ejemplo 1 taza, 100 g, 1 pieza o 240 ml.
+- Los alimentos personalizados existentes mantienen sus porciones guardadas; no se realiza ninguna migración destructiva.
+- Los valores del catálogo son aproximaciones orientativas y pueden variar según marca, receta, preparación y tamaño real de la porción.
+
