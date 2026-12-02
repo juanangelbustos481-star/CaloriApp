@@ -625,3 +625,17 @@ button[aria-busy="true"]{cursor:progress;position:relative}
 .dashboard-link{align-self:flex-start;margin-top:18px;padding:0}
 @media(max-width:900px){.dashboard-insights{grid-template-columns:1fr}.dashboard-moments-card{min-height:190px}}
 @media(max-width:620px){.welcome-card{padding:22px 20px;min-height:200px}.welcome-card h2{font-size:25px}.welcome-art{width:125px;height:130px;flex:none}.sun{width:115px;height:115px;right:0}.fruit{font-size:76px}.dashboard-chart-card,.dashboard-moments-card{padding:15px}.dashboard-chart-heading{flex-direction:column}.dashboard-range{align-self:flex-start}.dashboard-bars{gap:7px;height:125px}.dashboard-bars-month{gap:2px}.dashboard-chart-foot{align-items:flex-start;flex-direction:column}}
+
+/* Etapa 34: revisión detallada de alimentos detectados en fotografías */
+.photo-results-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.photo-results-heading>div{display:grid;gap:4px}
+.photo-results-heading>div>small{font-size:10px;color:#879181;line-height:1.5}
+.photo-review-tag{padding:6px 9px;border-radius:20px;background:#fff3dc;color:#8d6828;font-size:9px;font-weight:800;white-space:nowrap}
+.photo-result{position:relative}
+.photo-result-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.photo-confidence{display:inline-flex;padding:5px 8px;border-radius:20px;background:#eaf3e4;color:#557844;font-size:9px;font-weight:800}
+.photo-confidence-mid{background:#fff3dc;color:#8b6b2e}
+.photo-confidence-low{background:#fbe9e7;color:#a34d43}
+.photo-note-input{min-height:56px;resize:vertical;padding:10px 12px}
+.photo-result>.primary-btn{margin-top:12px}
+@media(max-width:520px){.photo-results-heading{align-items:flex-start;flex-direction:column}.photo-result-top{align-items:flex-start}.photo-review-tag{align-self:flex-start}}
