@@ -23,3 +23,8 @@
 
 /* Administración de alimentos personalizados */
 .custom-food-manager{margin:18px 0;padding:15px;border:1px solid #edf0e9;border-radius:13px;background:#fbfdf9}.custom-food-manager .panel-heading{margin-bottom:10px}.custom-food-manager .food-result{padding:9px 0;border-bottom:1px solid #edf0e9}.custom-food-manager .food-result:last-child{border-bottom:0}
+
+.photo-error{color:#b54736!important;font-weight:600}
+.photo-preview{display:flex;flex-direction:column;gap:8px;margin-top:8px;max-width:100%}
+.photo-preview img{display:block;width:100%;max-width:260px;max-height:220px;object-fit:contain;object-position:left center;border:1px solid #dce6d5;border-radius:10px;background:#fff}
+.photo-preview .outline-btn{align-self:flex-start;padding:7px 10px;font-size:11px}
