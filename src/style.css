@@ -571,3 +571,22 @@ button[aria-busy="true"]{cursor:progress;position:relative}
 .install-help p b{color:#40543a}
 .install-help small{display:block;padding:2px 3px}
 @media(max-width:620px){.install-card{align-items:stretch;flex-direction:column}.install-card .primary-btn{width:100%}}
+
+/* Etapa 32: panel de diagnóstico */
+.diagnostics-toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 10px}
+.diagnostics-toolbar .primary-btn,.diagnostics-toolbar .outline-btn{width:auto;margin:0}
+.diagnostics-time{font-size:11px;color:#7a8673;margin:8px 0 14px}
+.diagnostics-list{display:grid;gap:10px;margin-top:16px}
+.diagnostic-item{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:11px;padding:13px;border:1px solid #e5eae1;border-radius:12px;background:#fbfcfa}
+.diagnostic-indicator{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:800;background:#e8f2e4;color:#426b37}
+.diagnostic-warning .diagnostic-indicator{background:#fff3d9;color:#946b1d}
+.diagnostic-error .diagnostic-indicator{background:#fde9e7;color:#a7443d}
+.diagnostic-item b{font-size:13px;color:#344332}
+.diagnostic-item p{margin:3px 0 0;font-size:11px;line-height:1.5;color:#74806e}
+.diagnostic-item>small{font-size:10px;font-weight:700;color:#527047}
+.diagnostic-warning>small{color:#946b1d}
+.diagnostic-error>small{color:#a7443d}
+.diagnostics-note{margin-top:18px;padding:13px 15px;border-radius:12px;background:#f3f6ef}
+.diagnostics-note b{font-size:12px;color:#40563a}
+.diagnostics-note p{margin:5px 0 0;font-size:11px;line-height:1.6;color:#6d7967}
+@media(max-width:620px){.diagnostics-toolbar{flex-direction:column}.diagnostics-toolbar button{width:100%!important}.diagnostic-item{grid-template-columns:28px minmax(0,1fr)}.diagnostic-item>small{grid-column:2}}
