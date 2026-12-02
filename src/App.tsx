@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Apple, Camera, Barcode, Droplets, BookOpen, ShoppingBasket, CalendarDays, ChevronLeft, ChartNoAxesColumn, ChevronRight, CircleHelp, Clock3, Download, Flame, Heart, Home, Leaf, Plus, Search, Settings, Sparkles, Utensils, X, Trash2, FileDown, Pencil, MessageCircle, Send, Bot, Bell, BellRing } from 'lucide-react';
+import { Apple, Camera, Barcode, Droplets, BookOpen, ShoppingBasket, CalendarDays, ChevronLeft, ChartNoAxesColumn, ChevronRight, CircleHelp, Clock3, Download, Flame, Heart, Home, Leaf, Plus, Search, Settings, Sparkles, Utensils, X, Trash2, FileDown, Pencil, MessageCircle, Send, Bot, Bell, BellRing, Cloud, CloudUpload, CloudDownload, LogOut } from 'lucide-react';
+import { supabase, isSupabaseConfigured } from './lib/supabase';
 
 type Food = { name: string; portion: string; calories: number; protein: number; carbs: number; fat: number };
 type Meal = Food & { id: number; type: string; time: string; date: string };
@@ -170,6 +171,12 @@ export default function App() {
   const [reminderLabel,setReminderLabel] = useState('Registrar una comida');
   const [reminderTime,setReminderTime] = useState('09:00');
   const [notificationPermission,setNotificationPermission] = useState<NotificationPermission | 'unsupported'>(() => typeof window !== 'undefined' && 'Notification' in window ? Notification.permission : 'unsupported');
+  const [cloudEmail,setCloudEmail] = useState('');
+  const [cloudUser,setCloudUser] = useState<{id:string;email:string|null}|null>(null);
+  const [cloudBusy,setCloudBusy] = useState(false);
+  const [cloudStatus,setCloudStatus] = useState('');
+  const [cloudUpdatedAt,setCloudUpdatedAt] = useState('');
+
 
   const [customName, setCustomName] = useState('');
   const [customPortion, setCustomPortion] = useState('');
@@ -185,6 +192,23 @@ export default function App() {
   useEffect(() => { safeWrite('caloriapp-favorite-recipes', favoriteRecipes); }, [favoriteRecipes]);
   useEffect(() => { safeWrite('caloriapp-food-preferences', foodPreferences); }, [foodPreferences]);
   useEffect(() => { safeWrite('caloriapp-reminders', reminders); }, [reminders]);
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+    supabase.auth.getSession().then(({data,error}) => {
+      if (!active) return;
+      if (error) setCloudStatus('No se pudo recuperar la sesión. Vuelve a solicitar un enlace de acceso.');
+      const user = data.session?.user;
+      setCloudUser(user ? {id:user.id,email:user.email ?? null} : null);
+    });
+    const {data:{subscription}} = supabase.auth.onAuthStateChange((_event,session) => {
+      const user = session?.user;
+      setCloudUser(user ? {id:user.id,email:user.email ?? null} : null);
+      if (!user) setCloudUpdatedAt('');
+    });
+    return () => { active = false; subscription.unsubscribe(); };
+  },[]);
+
   useEffect(() => {
     if (notificationPermission !== 'granted' || typeof window === 'undefined' || !('Notification' in window)) return;
     const checkReminders = () => {
@@ -466,12 +490,12 @@ export default function App() {
     setCustomName(''); setCustomPortion(''); setCustomCalories(''); setCustomProtein(''); setCustomCarbs(''); setCustomFat(''); setShowCustom(false); setQuery('');
   };
   const exportBackup = () => {
-    const payload = { app: 'CaloriApp', version: 7, exportedAt: new Date().toISOString(), meals, favorites, customFoods, waterEntries, favoriteRecipes, shoppingItems, shoppingArchives, mealPlanEntries, foodPreferences, reminders };
+    const payload = { app: 'CaloriApp', version: 8, exportedAt: new Date().toISOString(), meals, favorites, customFoods, photoHistory, waterEntries, favoriteRecipes, shoppingItems, shoppingArchives, mealPlanEntries, foodPreferences, reminders };
     const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
     const link = document.createElement('a'); link.href = url; link.download = 'caloriapp-respaldo.json'; link.click(); URL.revokeObjectURL(url);
   };
   const importBackup = async (file?: File) => {
-    if (!file) return;
+    if (!file) return false;
     try {
       const data: unknown = JSON.parse(await file.text());
       const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -481,7 +505,7 @@ export default function App() {
           typeof value.portion === 'string' && value.portion.trim().length > 0 &&
           ['calories', 'protein', 'carbs', 'fat'].every(key => typeof value[key] === 'number' && Number.isFinite(value[key]) && (value[key] as number) >= 0);
       };
-      if (!isRecord(data) || data.app !== 'CaloriApp' || !Array.isArray(data.meals) || !Array.isArray(data.favorites) || !Array.isArray(data.customFoods) || (data.waterEntries !== undefined && !Array.isArray(data.waterEntries)) || (data.favoriteRecipes !== undefined && !Array.isArray(data.favoriteRecipes)) || (data.reminders !== undefined && !Array.isArray(data.reminders))) {
+      if (!isRecord(data) || data.app !== 'CaloriApp' || !Array.isArray(data.meals) || !Array.isArray(data.favorites) || !Array.isArray(data.customFoods) || (data.waterEntries !== undefined && !Array.isArray(data.waterEntries)) || (data.favoriteRecipes !== undefined && !Array.isArray(data.favoriteRecipes)) || (data.reminders !== undefined && !Array.isArray(data.reminders)) || (data.photoHistory !== undefined && !Array.isArray(data.photoHistory))) {
         throw new Error('Formato no válido');
       }
       const validTypes = ['Desayuno', 'Colación', 'Comida', 'Cena'];
@@ -520,6 +544,10 @@ export default function App() {
       const rawPreferences = data.foodPreferences === undefined ? {likedFoods:[],avoidFoods:[],allergens:[]} : data.foodPreferences;
       if (!isRecord(rawPreferences) || !validPreferenceList(rawPreferences.likedFoods) || !validPreferenceList(rawPreferences.avoidFoods) || !validPreferenceList(rawPreferences.allergens)) throw new Error('Preferencias alimentarias no válidas');
       const normalizedPreferences: FoodPreferences = {likedFoods:rawPreferences.likedFoods.map(item=>item.trim()).slice(0,100),avoidFoods:rawPreferences.avoidFoods.map(item=>item.trim()).slice(0,100),allergens:rawPreferences.allergens.map(item=>item.trim()).slice(0,100)};
+      const validPhotoFood = (item:unknown): item is PhotoFood => isRecord(item) && typeof item.name==='string' && typeof item.portion==='string' && ['calories','protein','carbs','fat','confidence','amount','referenceAmount','referenceCalories','referenceProtein','referenceCarbs','referenceFat'].every(key=>typeof item[key]==='number' && Number.isFinite(item[key]) && (item[key] as number)>=0) && typeof item.note==='string' && ['g','ml','pieza','porción'].includes(String(item.unit));
+      const validPhotoHistory = (item:unknown): item is PhotoHistoryEntry => isRecord(item) && typeof item.id==='number' && Number.isFinite(item.id) && typeof item.date==='string' && typeof item.filename==='string' && Array.isArray(item.items) && item.items.length<=8 && item.items.every(validPhotoFood);
+      const normalizedPhotoHistory = Array.isArray(data.photoHistory) && data.photoHistory.every(validPhotoHistory) ? (data.photoHistory as PhotoHistoryEntry[]).slice(-50) : [];
+      if(data.photoHistory!==undefined && (!Array.isArray(data.photoHistory)||!data.photoHistory.every(validPhotoHistory))) throw new Error('Historial de fotografías no válido');
       const normalizedReminders: Reminder[] = (Array.isArray(data.reminders)?data.reminders:[]).map((item:unknown)=>{
         if(!isRecord(item)||typeof item.id!=='number'||!Number.isFinite(item.id)||typeof item.label!=='string'||!item.label.trim()||item.label.length>60||typeof item.time!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(item.time)||typeof item.enabled!=='boolean') throw new Error('Recordatorio no válido');
         return {id:item.id,label:item.label.trim(),time:item.time,enabled:item.enabled};
@@ -531,9 +559,10 @@ export default function App() {
         if (!isRecord(item) || typeof item.id !== 'number' || !Number.isFinite(item.id) || typeof item.date !== 'string' || typeof item.time !== 'string' || typeof item.amount !== 'number' || !Number.isFinite(item.amount) || item.amount < 1 || item.amount > 5000) throw new Error('Registro de agua no válido');
         return { id: item.id, date: item.date, time: item.time, amount: Math.round(item.amount) };
       });
-      if (!confirm('Restaurar este respaldo reemplazará los registros, favoritos, alimentos personalizados y recetas guardadas actuales. ¿Continuar?')) return;
+      if (!confirm('Restaurar este respaldo reemplazará los registros, favoritos, alimentos personalizados, historial fotográfico, listas, preferencias y recordatorios actuales. ¿Continuar?')) return false;
       setMeals(normalizedMeals);
       setFavorites(normalizedFavorites);
+      setPhotoHistory(normalizedPhotoHistory);
       setCustomFoods(normalizedCustomFoods);
       setWaterEntries(normalizedWater);
       setFavoriteRecipes(normalizedFavoriteRecipes);
@@ -543,8 +572,10 @@ export default function App() {
       setFoodPreferences(normalizedPreferences);
       setReminders(normalizedReminders);
       alert('Respaldo restaurado correctamente en este dispositivo.');
+      return true;
     } catch {
       alert('El respaldo contiene datos incompletos o no válidos. No se modificó tu información actual. Selecciona un JSON exportado desde CaloriApp.');
+      return false;
     }
   };
   const exportCsv = () => {
@@ -673,6 +704,54 @@ export default function App() {
     setShoppingListName(archive.name);
   };
 
+  const requestCloudAccess = async () => {
+    if(!supabase){setCloudStatus('Primero configura las variables de Supabase en el despliegue.');return;}
+    const email=cloudEmail.trim().toLowerCase();
+    if(!/^\S+@\S+\.\S+$/.test(email)){setCloudStatus('Escribe un correo electrónico válido.');return;}
+    setCloudBusy(true);setCloudStatus('');
+    try {
+      const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.origin}});
+      if(error) throw error;
+      setCloudStatus('Te enviamos un enlace de acceso. Abre el correo en este mismo dispositivo o navegador para iniciar sesión.');
+    } catch(error) {
+      setCloudStatus(error instanceof Error ? error.message : 'No se pudo enviar el enlace. Inténtalo de nuevo.');
+    } finally {setCloudBusy(false);}
+  };
+  const signOutCloud = async () => {
+    if(!supabase)return;
+    setCloudBusy(true);
+    const {error}=await supabase.auth.signOut();
+    setCloudBusy(false);
+    setCloudStatus(error?'No se pudo cerrar la sesión. Inténtalo otra vez.':'Sesión cerrada. Tus datos locales permanecen en este dispositivo.');
+  };
+  const uploadCloudBackup = async () => {
+    if(!supabase||!cloudUser)return;
+    if(!confirm('Subir el respaldo reemplazará la copia anterior de esta cuenta en la nube. Los datos locales no se modificarán. ¿Continuar?'))return;
+    setCloudBusy(true);setCloudStatus('');
+    const payload={app:'CaloriApp',version:8,exportedAt:new Date().toISOString(),meals,favorites,customFoods,photoHistory,waterEntries,favoriteRecipes,shoppingItems,shoppingArchives,mealPlanEntries,foodPreferences,reminders};
+    try {
+      const {error}=await supabase.from('user_app_data').upsert({user_id:cloudUser.id,payload,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+      if(error)throw error;
+      setCloudUpdatedAt(new Date().toISOString());
+      setCloudStatus('Respaldo guardado en la nube. Puedes restaurarlo desde otro dispositivo con esta misma cuenta.');
+    } catch(error) {
+      setCloudStatus(error instanceof Error ? error.message : 'No se pudo guardar el respaldo. Revisa la tabla y las políticas de Supabase.');
+    } finally {setCloudBusy(false);}
+  };
+  const restoreCloudBackup = async () => {
+    if(!supabase||!cloudUser)return;
+    setCloudBusy(true);setCloudStatus('');
+    try {
+      const {data,error}=await supabase.from('user_app_data').select('payload,updated_at').eq('user_id',cloudUser.id).maybeSingle();
+      if(error)throw error;
+      if(!data?.payload){setCloudStatus('Esta cuenta todavía no tiene un respaldo en la nube.');return;}
+      const restored=await importBackup(new File([JSON.stringify(data.payload)],'caloriapp-respaldo-nube.json',{type:'application/json'}));
+      if(restored){setCloudUpdatedAt(data.updated_at);setCloudStatus('Respaldo de la nube restaurado en este dispositivo.');}
+      else setCloudStatus('No se restauró la copia. Revisa la confirmación o el formato de los datos.');
+    } catch(error) {
+      setCloudStatus(error instanceof Error ? error.message : 'No se pudo recuperar el respaldo.');
+    } finally {setCloudBusy(false);}
+  };
   const addReminder = () => {
     const label=reminderLabel.trim();
     if(!label||label.length>60||!/^([01]\d|2[0-3]):[0-5]\d$/.test(reminderTime)){alert('Escribe un nombre de hasta 60 caracteres y una hora válida.');return;}
@@ -688,7 +767,8 @@ export default function App() {
   const favoriteFoods = [...catalog, ...customFoods].filter((food, index, all) =>
     favorites.includes(food.name) && all.findIndex(item => item.name.toLowerCase() === food.name.toLowerCase()) === index
   );
-  const nav = [['Inicio',Home],['Alimentos',Utensils],['Recetas',BookOpen],['Compras',ShoppingBasket],['Menú semanal',CalendarDays],['Preferencias',Settings],['Asistente',MessageCircle],['Escáner',Barcode],['Agua',Droplets],['Calendario',CalendarDays],['Progreso',ChartNoAxesColumn],['Fotos',Camera],['Favoritos',Heart],['Recordatorios',Bell]] as const;
+  const nav = [['Inicio',Home],['Alimentos',Utensils],['Recetas',BookOpen],['Compras',ShoppingBasket],['Menú semanal',CalendarDays],['Preferencias',Settings],['Asistente',MessageCircle],['Escáner',Barcode],['Agua',Droplets],['Calendario',CalendarDays],['Progreso',ChartNoAxesColumn],['Fotos',Camera],['Favoritos',Heart],['Recordatorios',Bell],['Nube',Cloud]] as const;
+  const cloudPage = <section className="panel page-panel cloud-page"><div className="recipes-heading"><div className="recipes-heading-icon cloud-heading-icon"><Cloud size={23}/></div><div><h3>Respaldo y sincronización</h3><p>Conserva una copia privada y llévala a otro dispositivo cuando lo necesites.</p></div></div>{!isSupabaseConfigured?<><div className="cloud-notice"><b>Falta conectar Supabase</b><p>La función está preparada, pero todavía necesita la URL y la clave pública de tu proyecto. No afecta el guardado local ni los respaldos JSON.</p></div><ol className="cloud-setup-steps"><li>Crea o selecciona un proyecto de Supabase.</li><li>Ejecuta el archivo <code>supabase/migrations/202612020001_cloud_sync.sql</code> en SQL Editor.</li><li>En Vercel, configura <code>VITE_SUPABASE_URL</code> y <code>VITE_SUPABASE_PUBLISHABLE_KEY</code>, y vuelve a desplegar.</li><li>En Authentication → URL Configuration, agrega la dirección publicada de CaloriApp como Site URL y Redirect URL.</li></ol><p className="cloud-small-note">La clave Publishable/anon es pública y está protegida por RLS. Nunca coloques una clave service_role en el navegador ni en variables VITE_.</p></>:!cloudUser?<><div className="cloud-notice"><b>Acceso por enlace de correo</b><p>Es opcional. Escribe tu correo para recibir un enlace de acceso; CaloriApp no guarda ni solicita una contraseña.</p></div><div className="cloud-login"><label>Correo electrónico<input type="email" autoComplete="email" value={cloudEmail} onChange={e=>setCloudEmail(e.target.value)} placeholder="tu-correo@ejemplo.com"/></label><button className="primary-btn" onClick={requestCloudAccess} disabled={cloudBusy||!cloudEmail.trim()}>{cloudBusy?'Enviando…':'Enviar enlace de acceso'}</button></div></>:<><div className="cloud-account"><div><b>Cuenta conectada</b><small>{cloudUser.email||'Correo verificado'}</small></div><button className="outline-btn" onClick={signOutCloud} disabled={cloudBusy}><LogOut size={15}/> Cerrar sesión</button></div><div className="cloud-actions"><article><CloudUpload size={21}/><b>Guardar en la nube</b><p>Sube una copia de los datos actuales de este dispositivo. Reemplaza la copia anterior de esta cuenta.</p><button className="primary-btn" onClick={uploadCloudBackup} disabled={cloudBusy}>{cloudBusy?'Procesando…':'Guardar respaldo'}</button></article><article><CloudDownload size={21}/><b>Restaurar desde la nube</b><p>Descarga la última copia de esta cuenta. Reemplaza los datos locales después de pedir confirmación.</p><button className="outline-btn" onClick={restoreCloudBackup} disabled={cloudBusy}>{cloudBusy?'Procesando…':'Buscar y restaurar copia'}</button></article></div>{cloudUpdatedAt&&<p className="cloud-small-note">Última copia consultada: {new Date(cloudUpdatedAt).toLocaleString('es-MX')}</p>}</>}{cloudStatus&&<div className="cloud-status" role="status">{cloudStatus}</div>}<div className="cloud-privacy"><b>Privacidad y seguridad</b><p>La sincronización es manual: nada se sube sin pulsar Guardar respaldo. Se guarda un archivo de datos por cuenta, incluyendo registros, favoritos, historial de fotos (solo resultados, no imágenes), agua, listas, preferencias y recordatorios. Las políticas RLS de Supabase limitan cada fila a su propietario. La información se almacena en un servicio externo; úsalo solo si estás de acuerdo y con ayuda de una persona adulta de confianza. Conserva también una copia JSON propia.</p></div></section>;
   const remindersPage = activeTab==='Recordatorios' ? <section className="panel page-panel reminders-page"><div className="recipes-heading"><div className="recipes-heading-icon reminders-heading-icon"><BellRing size={23}/></div><div><h3>Recordatorios</h3><p>Configura avisos sencillos para tus actividades en CaloriApp.</p></div></div><div className="reminder-permission"><div><b>Notificaciones del navegador</b><small>{notificationPermission==='granted'?'Permiso concedido':notificationPermission==='denied'?'Permiso bloqueado en el navegador':notificationPermission==='unsupported'?'Este navegador no admite notificaciones':'Aún no has concedido permiso'}</small></div><button className="outline-btn" onClick={requestNotificationPermission} disabled={notificationPermission==='granted'||notificationPermission==='unsupported'}>{notificationPermission==='granted'?'Activadas':'Permitir notificaciones'}</button></div><div className="reminder-form"><label>¿Qué quieres recordar?<input maxLength={60} value={reminderLabel} onChange={e=>setReminderLabel(e.target.value)} placeholder="Ej. Revisar mi menú"/></label><label>Hora<input type="time" value={reminderTime} onChange={e=>setReminderTime(e.target.value)}/></label><button className="primary-btn" onClick={addReminder} disabled={reminders.length>=20}><Plus size={16}/> Agregar aviso</button></div><div className="reminder-presets"><span>Ideas:</span>{['Registrar una comida','Pausa para tomar agua','Revisar menú semanal'].map(label=><button key={label} onClick={()=>setReminderLabel(label)}>{label}</button>)}</div><div className="reminder-list-heading"><h4>Tus recordatorios</h4><span>{reminders.length}/20</span></div>{reminders.length===0?<div className="empty">Todavía no tienes recordatorios. Agrega uno y elige la hora que te resulte conveniente.</div>:<div className="reminder-list">{reminders.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(item=><article className={'reminder-item'+(!item.enabled?' reminder-disabled':'')} key={item.id}><div className="reminder-clock"><Clock3 size={19}/><b>{item.time}</b></div><div className="reminder-item-info"><b>{item.label}</b><small>{item.enabled?'Aviso activado':'Aviso pausado'}</small></div><label className="reminder-toggle"><input type="checkbox" checked={item.enabled} onChange={e=>setReminders(current=>current.map(r=>r.id===item.id?{...r,enabled:e.target.checked}:r))}/><span>{item.enabled?'Activo':'Pausado'}</span></label><button className="archive-delete" title="Eliminar recordatorio" onClick={()=>setReminders(current=>current.filter(r=>r.id!==item.id))}><Trash2 size={15}/></button></article>)}</div>}<div className="reminder-disclaimer"><b>Cómo funcionan</b><p>Los avisos se muestran mediante notificaciones del navegador mientras CaloriApp está abierto o ejecutándose en segundo plano en esa pestaña. Si cierras completamente la app o el navegador, los avisos no se ejecutarán. Para recibir avisos incluso con la app cerrada se necesitaría configurar notificaciones push en un servidor. Los horarios usan la hora local de tu dispositivo.</p></div></section> : null;
   return <div className="app-shell">
     <aside className="sidebar"><div className="brand"><span className="brand-icon"><Apple size={22}/></span><span>calori<span>app</span></span></div>
@@ -696,7 +776,7 @@ export default function App() {
       <div className="side-bottom"><div className="side-label">TU APLICACIÓN</div><button className="nav-item" onClick={install}><Download size={18}/>Descargar app</button><button className="nav-item" onClick={()=>setActiveTab('Configuración')}><Settings size={18}/>Configuración</button><div className="tip"><Sparkles size={18}/><b>Pequeños pasos, grandes cambios.</b><p>Conoce tus alimentos y construye hábitos a tu ritmo.</p></div></div>
     </aside>
     <main className="main"><header className="topbar"><div><div className="eyebrow">TU ESPACIO DE BIENESTAR</div><h1>{activeTab==='Inicio'?'¡Hola! Qué bueno verte.':activeTab}</h1><p>Conoce lo que comes, cuida tu bienestar.</p></div><button className="download-btn" onClick={install}><Download size={17}/>{installed?'Aplicación instalada':'Descargar aplicación'}</button></header>
-      {activeTab==='Recordatorios' ? remindersPage : activeTab==='Preferencias' ? <section className="panel page-panel preferences-page"><div className="recipes-heading"><div className="recipes-heading-icon preferences-heading-icon"><Settings size={23}/></div><div><h3>Preferencias alimentarias</h3><p>Personaliza las sugerencias del recetario en este dispositivo.</p></div></div><div className="preferences-privacy"><b><Heart size={15}/> Tu información permanece local</b><p>Estos datos se guardan únicamente en este navegador y no se envían al asistente de IA. Si compartes o exportas un respaldo, también incluirá estas preferencias.</p></div><div className="preference-field"><label htmlFor="liked-foods">Alimentos e ingredientes que te gustan</label><textarea id="liked-foods" rows={2} value={likedInput} onChange={e=>setLikedInput(e.target.value)} placeholder="Ejemplo: mango, frijoles, champiñones"/><button className="outline-btn" onClick={()=>{const values=likedInput.split(',').map(v=>v.trim()).filter(Boolean);setFoodPreferences(p=>({...p,likedFoods:Array.from(new Set([...p.likedFoods,...values])).slice(0,100)}));setLikedInput('')}} disabled={!likedInput.trim()}>Guardar gustos</button><div className="preference-chips">{foodPreferences.likedFoods.map(item=><button key={item} onClick={()=>setFoodPreferences(p=>({...p,likedFoods:p.likedFoods.filter(v=>v!==item)}))}>{item}<X size={12}/></button>)}</div></div><div className="preference-field"><label htmlFor="avoid-foods">Ingredientes que prefieres evitar</label><textarea id="avoid-foods" rows={2} value={avoidInput} onChange={e=>setAvoidInput(e.target.value)} placeholder="Ejemplo: cebolla, chile, champiñones"/><button className="outline-btn" onClick={()=>{const values=avoidInput.split(',').map(v=>v.trim()).filter(Boolean);setFoodPreferences(p=>({...p,avoidFoods:Array.from(new Set([...p.avoidFoods,...values])).slice(0,100)}));setAvoidInput('')}} disabled={!avoidInput.trim()}>Guardar ingredientes</button><div className="preference-chips">{foodPreferences.avoidFoods.map(item=><button key={item} onClick={()=>setFoodPreferences(p=>({...p,avoidFoods:p.avoidFoods.filter(v=>v!==item)}))}>{item}<X size={12}/></button>)}</div></div><div className="preference-field"><label htmlFor="allergen-foods">Alergias alimentarias que deseas tener presentes</label><textarea id="allergen-foods" rows={2} value={allergenInput} onChange={e=>setAllergenInput(e.target.value)} placeholder="Ejemplo: leche, cacahuate, huevo, trigo"/><button className="outline-btn" onClick={()=>{const values=allergenInput.split(',').map(v=>v.trim()).filter(Boolean);setFoodPreferences(p=>({...p,allergens:Array.from(new Set([...p.allergens,...values])).slice(0,100)}));setAllergenInput('')}} disabled={!allergenInput.trim()}>Guardar alergias</button><div className="preference-chips">{foodPreferences.allergens.map(item=><button key={item} onClick={()=>setFoodPreferences(p=>({...p,allergens:p.allergens.filter(v=>v!==item)}))}>{item}<X size={12}/></button>)}</div><p className="preferences-warning">Aviso: esta función es solo un filtro orientativo. No puede garantizar que una receta sea segura, detectar contaminación cruzada ni sustituir la revisión de etiquetas y la orientación de un profesional. No dependas de la app para controlar una alergia.</p></div><button className="text-action preferences-clear" onClick={()=>{if(confirm('¿Borrar todas tus preferencias alimentarias guardadas en este dispositivo?'))setFoodPreferences({likedFoods:[],avoidFoods:[],allergens:[]})}}>Borrar todas las preferencias</button></section> : activeTab==='Inicio' ? <>
+      {activeTab==='Nube' ? cloudPage : activeTab==='Recordatorios' ? remindersPage : activeTab==='Preferencias' ? <section className="panel page-panel preferences-page"><div className="recipes-heading"><div className="recipes-heading-icon preferences-heading-icon"><Settings size={23}/></div><div><h3>Preferencias alimentarias</h3><p>Personaliza las sugerencias del recetario en este dispositivo.</p></div></div><div className="preferences-privacy"><b><Heart size={15}/> Tu información permanece local</b><p>Estos datos se guardan únicamente en este navegador y no se envían al asistente de IA. Si compartes o exportas un respaldo, también incluirá estas preferencias.</p></div><div className="preference-field"><label htmlFor="liked-foods">Alimentos e ingredientes que te gustan</label><textarea id="liked-foods" rows={2} value={likedInput} onChange={e=>setLikedInput(e.target.value)} placeholder="Ejemplo: mango, frijoles, champiñones"/><button className="outline-btn" onClick={()=>{const values=likedInput.split(',').map(v=>v.trim()).filter(Boolean);setFoodPreferences(p=>({...p,likedFoods:Array.from(new Set([...p.likedFoods,...values])).slice(0,100)}));setLikedInput('')}} disabled={!likedInput.trim()}>Guardar gustos</button><div className="preference-chips">{foodPreferences.likedFoods.map(item=><button key={item} onClick={()=>setFoodPreferences(p=>({...p,likedFoods:p.likedFoods.filter(v=>v!==item)}))}>{item}<X size={12}/></button>)}</div></div><div className="preference-field"><label htmlFor="avoid-foods">Ingredientes que prefieres evitar</label><textarea id="avoid-foods" rows={2} value={avoidInput} onChange={e=>setAvoidInput(e.target.value)} placeholder="Ejemplo: cebolla, chile, champiñones"/><button className="outline-btn" onClick={()=>{const values=avoidInput.split(',').map(v=>v.trim()).filter(Boolean);setFoodPreferences(p=>({...p,avoidFoods:Array.from(new Set([...p.avoidFoods,...values])).slice(0,100)}));setAvoidInput('')}} disabled={!avoidInput.trim()}>Guardar ingredientes</button><div className="preference-chips">{foodPreferences.avoidFoods.map(item=><button key={item} onClick={()=>setFoodPreferences(p=>({...p,avoidFoods:p.avoidFoods.filter(v=>v!==item)}))}>{item}<X size={12}/></button>)}</div></div><div className="preference-field"><label htmlFor="allergen-foods">Alergias alimentarias que deseas tener presentes</label><textarea id="allergen-foods" rows={2} value={allergenInput} onChange={e=>setAllergenInput(e.target.value)} placeholder="Ejemplo: leche, cacahuate, huevo, trigo"/><button className="outline-btn" onClick={()=>{const values=allergenInput.split(',').map(v=>v.trim()).filter(Boolean);setFoodPreferences(p=>({...p,allergens:Array.from(new Set([...p.allergens,...values])).slice(0,100)}));setAllergenInput('')}} disabled={!allergenInput.trim()}>Guardar alergias</button><div className="preference-chips">{foodPreferences.allergens.map(item=><button key={item} onClick={()=>setFoodPreferences(p=>({...p,allergens:p.allergens.filter(v=>v!==item)}))}>{item}<X size={12}/></button>)}</div><p className="preferences-warning">Aviso: esta función es solo un filtro orientativo. No puede garantizar que una receta sea segura, detectar contaminación cruzada ni sustituir la revisión de etiquetas y la orientación de un profesional. No dependas de la app para controlar una alergia.</p></div><button className="text-action preferences-clear" onClick={()=>{if(confirm('¿Borrar todas tus preferencias alimentarias guardadas en este dispositivo?'))setFoodPreferences({likedFoods:[],avoidFoods:[],allergens:[]})}}>Borrar todas las preferencias</button></section> : activeTab==='Inicio' ? <>
         <section className="welcome-card"><div><span className="pill"><Leaf size={14}/> TU RESUMEN DE HOY</span><h2>Un día a la vez,<br/><em>un hábito a la vez.</em></h2><p>Registra tus alimentos y consulta sus datos nutricionales aproximados.</p><button className="primary-btn" onClick={()=>setShowAdd(true)}><Plus size={18}/> Registrar alimento</button></div><div className="welcome-art"><div className="sun"></div><div className="fruit">🍏</div><span className="leaf-one">✦</span><span className="leaf-two">✧</span></div></section>
         <div className="section-heading"><div><h3>Tu resumen nutricional</h3><p>Información registrada durante el día</p></div><span className="date-label"><Clock3 size={15}/>{new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})}</span></div>
         <section className="stats-grid"><div className="stat-card calories"><div className="stat-top"><span>Calorías registradas</span><span className="stat-icon"><Flame size={18}/></span></div><div className="stat-number">{total.toLocaleString('es-MX')} <small>kcal</small></div><div className="stat-note">Suma aproximada de tus alimentos</div><div className="progress"><span style={{width:todaysMeals.length ? '100%' : '0%'}}/></div></div><div className="stat-card"><div className="stat-top"><span>Alimentos</span><span className="stat-icon green"><Apple size={18}/></span></div><div className="stat-number">{todaysMeals.length} <small>registros</small></div><div className="stat-note">Alimentos agregados hoy</div></div><div className="stat-card"><div className="stat-top"><span>Comidas</span><span className="stat-icon peach"><Utensils size={18}/></span></div><div className="stat-number">{new Set(todaysMeals.map(m=>m.type)).size} <small>momentos</small></div><div className="stat-note">Momentos registrados</div></div></section>
