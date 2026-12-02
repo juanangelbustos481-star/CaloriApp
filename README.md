@@ -283,3 +283,15 @@ El uso del análisis puede generar cargos en la cuenta del proveedor de IA. La c
 - Se añadió soporte de foco en modos de alto contraste y límites de altura/desplazamiento para diálogos en pantallas pequeñas.
 
 Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no sustituyen una auditoría completa con lectores de pantalla y pruebas manuales en distintos dispositivos.
+
+
+## Etapa 21: funcionamiento sin conexión más seguro
+
+- Se actualizó el service worker a una caché versionada nueva y se limpian las versiones antiguas al activar la actualización.
+- La instalación no falla si un recurso del shell no está disponible temporalmente; cada recurso principal se intenta guardar de forma independiente.
+- Las navegaciones usan estrategia red primero y muestran el HTML guardado cuando no hay conexión.
+- La caché se limita al HTML de la aplicación y a archivos estáticos propios bajo `/assets/`, además del manifiesto y el icono. Se excluyen explícitamente las rutas `/api/`, las solicitudes externas, Supabase, OpenAI y Open Food Facts.
+- Se rechazan respuestas que indiquen `private` o `no-store`; no se guardan respuestas dinámicas ni datos personales en la caché del service worker.
+- La interfaz muestra si el dispositivo tiene conexión. Los registros y herramientas locales siguen dependiendo del almacenamiento del navegador; las funciones de IA, consultas de códigos de barras y sincronización en la nube necesitan internet.
+- Esta etapa no borra ni migra `localStorage`, no modifica los respaldos JSON y no cambia la sincronización manual.
+- El funcionamiento offline depende de que la aplicación se haya abierto previamente con conexión y de que el navegador conserve su caché. No sustituye la descarga periódica de un respaldo JSON.
