@@ -320,3 +320,14 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Los respaldos JSON contienen información personal de uso de la aplicación. Guárdalos en un lugar privado y no los compartas en chats o repositorios públicos.
 - localStorage no está cifrado por CaloriApp: cualquier persona con acceso al perfil del navegador o dispositivo podría acceder a los datos. Usa bloqueo del dispositivo y evita registrar información que no quieras guardar en ese equipo.
 - Estas medidas reducen errores y exposición accidental, pero no sustituyen límites de uso/rate limiting en el proveedor, revisión de despliegue ni una auditoría de seguridad independiente.
+
+
+## Etapa 24: centro de notificaciones y actividad
+
+- Se agregó una sección **Notificaciones** para consultar actividad reciente dentro de CaloriApp.
+- Registra recordatorios enviados, cambios de permisos de notificación, exportaciones e importaciones de respaldos, y resultados de guardado/restauración en Supabase.
+- Cada aviso muestra tipo, fecha y hora; puede marcarse individualmente como leído, marcar todos como leídos o eliminarse.
+- El historial se guarda localmente en la clave `caloriapp-activity-notices` y conserva hasta 100 avisos recientes.
+- El historial de actividad no se incluye en los respaldos JSON ni en la copia de Supabase; permanece en el navegador donde se generó.
+- Los avisos del centro no equivalen a notificaciones push. Los recordatorios siguen dependiendo de que el navegador ejecute la aplicación; el centro permite consultar los avisos que sí llegaron a generarse.
+- El centro no cambia ni elimina los registros de comidas, agua, preferencias, listas o respaldos.
