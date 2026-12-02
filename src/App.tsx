@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Apple, Camera, Barcode, Droplets, BookOpen, ShoppingBasket, CalendarDays, ChevronLeft, ChartNoAxesColumn, ChevronRight, CircleHelp, Clock3, Download, Flame, Heart, Home, Leaf, Plus, Search, Settings, Sparkles, Utensils, X, Trash2, FileDown, Pencil, MessageCircle, Send, Bot, Bell, BellRing, Cloud, CloudUpload, CloudDownload, LogOut } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from './lib/supabase';
+import { escapeCsvCell, isRecord, isValidFood, readJsonStorage, serializeCsv, writeJsonStorage } from './lib/quality.js';
 
 type Food = { name: string; portion: string; calories: number; protein: number; carbs: number; fat: number };
 type Meal = Food & { id: number; type: string; time: string; date: string };
@@ -77,24 +78,15 @@ const foods: Food[] = [
 ];
 function potatoCalories() { return 161; }
 const today = () => new Date().toLocaleDateString('en-CA');
-const safeRead = <T,>(key: string, fallback: T): T => { try { const value = localStorage.getItem(key); return value ? JSON.parse(value) as T : fallback; } catch { return fallback; } };
+const safeRead = <T,>(key: string, fallback: T): T => readJsonStorage<T>(localStorage, key, fallback);
 const safeWrite = (key: string, value: unknown): boolean => {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-    return true;
-  } catch (error) {
-    console.error('CaloriApp no pudo guardar los datos locales:', error);
-    return false;
-  }
+  const saved = writeJsonStorage(localStorage, key, value);
+  if (!saved) console.error('CaloriApp no pudo guardar los datos locales:', key);
+  return saved;
 };
-const csvCell = (value: unknown): string => {
-  let text = String(value ?? '');
-  // Evita que hojas de cálculo interpreten texto aportado por el usuario como fórmulas.
-  if (/^[\s]*[=+\-@]/.test(text)) text = "'" + text;
-  return '"' + text.replace(/"/g, '""') + '"';
-};
+const csvCell = (value: unknown): string => escapeCsvCell(value);
 const downloadCsv = (rows: unknown[][], filename: string): void => {
-  const csv = '\uFEFF' + rows.map(row => row.map(csvCell).join(',')).join('\r\n');
+  const csv = serializeCsv(rows);
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
   const link = document.createElement('a');
   link.href = url;
@@ -519,16 +511,7 @@ export default function App() {
     try {
       if (file.size > 10 * 1024 * 1024) throw new Error('El respaldo supera el límite de 10 MB.');
       const data: unknown = JSON.parse(await file.text());
-      const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
-      const validFood = (value: unknown): boolean => {
-        if (!isRecord(value)) return false;
-        return typeof value.name === 'string' && value.name.trim().length > 0 && value.name.length <= 120 &&
-          typeof value.portion === 'string' && value.portion.trim().length > 0 && value.portion.length <= 120 &&
-          typeof value.calories === 'number' && Number.isFinite(value.calories) && value.calories >= 0 && value.calories <= 10000 &&
-          typeof value.protein === 'number' && Number.isFinite(value.protein) && value.protein >= 0 && value.protein <= 1000 &&
-          typeof value.carbs === 'number' && Number.isFinite(value.carbs) && value.carbs >= 0 && value.carbs <= 2000 &&
-          typeof value.fat === 'number' && Number.isFinite(value.fat) && value.fat >= 0 && value.fat <= 1000;
-      };
+      const validFood = isValidFood;
       if (!isRecord(data) || data.app !== 'CaloriApp' || !Array.isArray(data.meals) || data.meals.length > 10000 || !Array.isArray(data.favorites) || data.favorites.length > 1000 || !Array.isArray(data.customFoods) || data.customFoods.length > 1000 || (data.waterEntries !== undefined && (!Array.isArray(data.waterEntries) || data.waterEntries.length > 20000)) || (data.favoriteRecipes !== undefined && (!Array.isArray(data.favoriteRecipes) || data.favoriteRecipes.length > recipes.length)) || (data.reminders !== undefined && (!Array.isArray(data.reminders) || data.reminders.length > 20)) || (data.photoHistory !== undefined && (!Array.isArray(data.photoHistory) || data.photoHistory.length > 50))) {
         throw new Error('Formato no válido');
       }
