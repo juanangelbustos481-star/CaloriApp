@@ -414,3 +414,7 @@ button:disabled{cursor:not-allowed}
 .modal[role="dialog"]{max-height:min(88vh,900px);overflow-y:auto;overscroll-behavior:contain}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(forced-colors:active){:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid Highlight;outline-offset:3px}}
+
+
+/* Etapa 21: estado de conexión y accesibilidad offline */
+.connection-status{display:inline-flex;align-items:center;gap:7px;margin-top:9px;font-size:11px;font-weight:600;color:#64834f}.connection-status>span{width:8px;height:8px;border-radius:50%;background:#70a653;display:inline-block}.connection-status.offline{color:#9a6a35}.connection-status.offline>span{background:#d49a4e}
