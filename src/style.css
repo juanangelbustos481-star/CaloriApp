@@ -55,3 +55,34 @@
 .amount-control .form-input{flex:1;min-width:0}
 .amount-control>span{min-width:58px;padding:11px 13px;border:1px solid #e5ebdf;border-radius:9px;background:#f6f8f3;color:#59744c;font-size:12px;font-weight:700;text-align:center}
 .photo-result>small{line-height:1.45}
+
+
+.barcode-page{max-width:900px}
+.barcode-heading{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.barcode-heading h3{margin:0 0 5px}
+.barcode-heading p{margin:0;color:#879283;font-size:12px;line-height:1.5}
+.barcode-icon{width:48px;height:48px;border-radius:14px;background:#eff6e8;color:#628e45;display:grid;place-items:center;flex-shrink:0}
+.barcode-camera{display:flex;align-items:center;gap:14px;padding:19px;border:1.5px dashed #b9cba9;background:#f7faf3;border-radius:14px;color:#638b49;cursor:pointer;position:relative}
+.barcode-camera span{display:flex;flex-direction:column;gap:4px}
+.barcode-camera b{font-size:13px;color:#40583b}
+.barcode-camera small{font-size:11px;color:#879283}
+.barcode-camera input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.barcode-divider{display:flex;align-items:center;gap:12px;color:#9aa495;font-size:11px;margin:22px 0}
+.barcode-divider:before,.barcode-divider:after{content:"";height:1px;background:#edf0e9;flex:1}
+.barcode-input-row{display:flex;gap:10px}
+.barcode-input-row .form-input{flex:1;min-width:0}
+.barcode-input-row .primary-btn{white-space:nowrap}
+.barcode-status{font-size:12px;color:#688a50}
+.barcode-product{margin-top:20px;padding:19px;border:1px solid #e7eddf;border-radius:14px;background:#fbfcf9}
+.barcode-product-top{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
+.barcode-product-top h4{font:700 16px Manrope;margin:7px 0}
+.barcode-product-top small{font-size:11px;color:#879283}
+.barcode-kcal{font:800 22px Manrope;color:#5f8d43;white-space:nowrap}
+.barcode-kcal small{font:500 10px 'DM Sans';color:#82907d}
+.barcode-macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:17px 0}
+.barcode-macros span{display:flex;flex-direction:column;gap:5px;background:#f0f5e9;border-radius:9px;padding:11px;font-size:10px;color:#82907d}
+.barcode-macros b{font-size:13px;color:#40583b}
+.barcode-disclaimer,.barcode-source{font-size:11px;line-height:1.55;color:#879283}
+.barcode-disclaimer{margin:0 0 15px}
+.barcode-source{margin-top:20px}
+@media(max-width:560px){.barcode-heading{align-items:flex-start}.barcode-input-row{flex-direction:column}.barcode-input-row .primary-btn{justify-content:center}.barcode-macros{grid-template-columns:1fr 1fr}.barcode-product-top{flex-direction:column}}
