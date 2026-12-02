@@ -403,3 +403,13 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - La sincronización sigue siendo manual: no se envían datos en segundo plano ni se combinan registros automáticamente.
 - Se añadieron pruebas de contrato para verificar la descarga preventiva y los límites de tamaño.
 - Se conserva la copia descargada en el dispositivo del usuario; conviene guardarla en un lugar privado.
+
+## Etapa 32: panel de diagnóstico
+
+- Se agregó una sección Diagnóstico al menú de la aplicación.
+- La comprobación revisa almacenamiento local con una clave temporal que se elimina al terminar, estado de conexión del navegador, referencia al manifiesto PWA, registro activo del service worker y capacidad de preparar archivos descargables.
+- Si Supabase está configurado y el navegador indica conexión, realiza una consulta mínima a `user_app_data` para comprobar que el servicio y la tabla responden. No descarga filas ni datos personales.
+- Si Supabase no está configurado o no hay conexión, muestra un aviso en lugar de marcarlo como error.
+- Se agregó un acceso para descargar el respaldo JSON actual desde el mismo panel.
+- Se explica que el diagnóstico es básico y no sustituye pruebas reales de sincronización/restauración entre dispositivos.
+- Se añadieron pruebas de contrato para la comprobación y sus límites.
