@@ -331,3 +331,14 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - El historial de actividad no se incluye en los respaldos JSON ni en la copia de Supabase; permanece en el navegador donde se generó.
 - Los avisos del centro no equivalen a notificaciones push. Los recordatorios siguen dependiendo de que el navegador ejecute la aplicación; el centro permite consultar los avisos que sí llegaron a generarse.
 - El centro no cambia ni elimina los registros de comidas, agua, preferencias, listas o respaldos.
+
+
+## Etapa 25: configuración general y apariencia
+
+- Se agregó una sección **Configuración** con acceso desde el menú lateral y el menú móvil.
+- Permite elegir entre cuatro acentos visuales (verde, azul, violeta y ámbar), activar una vista compacta, reforzar el contraste y reducir animaciones.
+- Las preferencias visuales se guardan localmente en `caloriapp-settings`, se validan al cargar y no modifican comidas, agua, preferencias alimentarias ni otros registros.
+- Los accesos rápidos llevan a preferencias alimentarias, recordatorios, centro de actividad y respaldo en la nube.
+- La sección reúne exportación CSV, descarga de respaldo JSON y restauración de respaldos. La administración de alimentos personalizados y el borrado local permanecen disponibles en la sección de datos.
+- Los ajustes de apariencia son específicos del navegador/dispositivo; no se incluyen en respaldos JSON ni en la sincronización de Supabase.
+- El restablecimiento de apariencia no borra información personal. El borrado de datos locales sigue siendo una acción separada y requiere confirmación.
