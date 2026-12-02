@@ -509,15 +509,19 @@ export default function App() {
   const importBackup = async (file?: File) => {
     if (!file) return false;
     try {
+      if (file.size > 10 * 1024 * 1024) throw new Error('El respaldo supera el límite de 10 MB.');
       const data: unknown = JSON.parse(await file.text());
       const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
       const validFood = (value: unknown): boolean => {
         if (!isRecord(value)) return false;
-        return typeof value.name === 'string' && value.name.trim().length > 0 &&
-          typeof value.portion === 'string' && value.portion.trim().length > 0 &&
-          ['calories', 'protein', 'carbs', 'fat'].every(key => typeof value[key] === 'number' && Number.isFinite(value[key]) && (value[key] as number) >= 0);
+        return typeof value.name === 'string' && value.name.trim().length > 0 && value.name.length <= 120 &&
+          typeof value.portion === 'string' && value.portion.trim().length > 0 && value.portion.length <= 120 &&
+          typeof value.calories === 'number' && Number.isFinite(value.calories) && value.calories >= 0 && value.calories <= 10000 &&
+          typeof value.protein === 'number' && Number.isFinite(value.protein) && value.protein >= 0 && value.protein <= 1000 &&
+          typeof value.carbs === 'number' && Number.isFinite(value.carbs) && value.carbs >= 0 && value.carbs <= 2000 &&
+          typeof value.fat === 'number' && Number.isFinite(value.fat) && value.fat >= 0 && value.fat <= 1000;
       };
-      if (!isRecord(data) || data.app !== 'CaloriApp' || !Array.isArray(data.meals) || !Array.isArray(data.favorites) || !Array.isArray(data.customFoods) || (data.waterEntries !== undefined && !Array.isArray(data.waterEntries)) || (data.favoriteRecipes !== undefined && !Array.isArray(data.favoriteRecipes)) || (data.reminders !== undefined && !Array.isArray(data.reminders)) || (data.photoHistory !== undefined && !Array.isArray(data.photoHistory))) {
+      if (!isRecord(data) || data.app !== 'CaloriApp' || !Array.isArray(data.meals) || data.meals.length > 10000 || !Array.isArray(data.favorites) || data.favorites.length > 1000 || !Array.isArray(data.customFoods) || data.customFoods.length > 1000 || (data.waterEntries !== undefined && (!Array.isArray(data.waterEntries) || data.waterEntries.length > 20000)) || (data.favoriteRecipes !== undefined && (!Array.isArray(data.favoriteRecipes) || data.favoriteRecipes.length > recipes.length)) || (data.reminders !== undefined && (!Array.isArray(data.reminders) || data.reminders.length > 20)) || (data.photoHistory !== undefined && (!Array.isArray(data.photoHistory) || data.photoHistory.length > 50))) {
         throw new Error('Formato no válido');
       }
       const validTypes = ['Desayuno', 'Colación', 'Comida', 'Cena'];
