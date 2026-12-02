@@ -413,3 +413,13 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Se agregó un acceso para descargar el respaldo JSON actual desde el mismo panel.
 - Se explica que el diagnóstico es básico y no sustituye pruebas reales de sincronización/restauración entre dispositivos.
 - Se añadieron pruebas de contrato para la comprobación y sus límites.
+
+## Etapa 33: panel principal y gráficas interactivas
+
+- Se renovó el aspecto del panel de bienvenida y las tarjetas de resumen con profundidad visual sutil, gradientes suaves y estados hover.
+- Se agregó una gráfica de actividad con selector interactivo de 7 o 30 días, basada en la cantidad de registros guardados.
+- Se añadió un resumen por momentos del día (desayuno, comida, cena y colación) para los registros de hoy.
+- Los paneles incluyen accesos directos al progreso y al registro de alimentos.
+- La gráfica representa actividad de registro, no objetivos de alimentación, calorías recomendadas ni metas corporales.
+- Se añadieron pruebas de contrato para los rangos y la presentación accesible.
+- La información se calcula a partir de los datos locales existentes; no se modifica ni elimina ningún registro.
