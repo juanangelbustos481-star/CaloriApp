@@ -550,3 +550,11 @@ button:disabled{cursor:not-allowed}
   .settings-setting{align-items:flex-start;flex-direction:column}
   .accent-options{width:100%;justify-content:space-between}
 }
+
+
+/* Etapa 28: estados de interacción y foco accesible */
+:where(button, input, select, textarea, a, [tabindex]):focus-visible{outline:3px solid var(--focus-ring, #477fbd);outline-offset:3px}
+:where(button, input, select, textarea):disabled{cursor:not-allowed;opacity:.58}
+button[aria-busy="true"]{cursor:progress;position:relative}
+[role="alert"]{scroll-margin-block:1rem}
+@media(prefers-reduced-motion:reduce){:where(*, *::before, *::after){scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
