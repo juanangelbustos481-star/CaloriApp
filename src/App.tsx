@@ -132,7 +132,7 @@ export default function App() {
     try {
       const data: unknown = JSON.parse(await file.text());
       const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
-      const validFood = (value: unknown): value is Food => {
+      const validFood = (value: unknown): boolean => {
         if (!isRecord(value)) return false;
         return typeof value.name === 'string' && value.name.trim().length > 0 &&
           typeof value.portion === 'string' && value.portion.trim().length > 0 &&
