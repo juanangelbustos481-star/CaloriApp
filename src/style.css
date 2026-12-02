@@ -590,3 +590,38 @@ button[aria-busy="true"]{cursor:progress;position:relative}
 .diagnostics-note b{font-size:12px;color:#40563a}
 .diagnostics-note p{margin:5px 0 0;font-size:11px;line-height:1.6;color:#6d7967}
 @media(max-width:620px){.diagnostics-toolbar{flex-direction:column}.diagnostics-toolbar button{width:100%!important}.diagnostic-item{grid-template-columns:28px minmax(0,1fr)}.diagnostic-item>small{grid-column:2}}
+
+/* Etapa 33: panel principal y gráficas interactivas */
+.welcome-card{background:radial-gradient(circle at 86% 28%,#f7f9e9 0,#e9f2df 38%,#e3efda 100%);border:1px solid #dce9d2;box-shadow:0 12px 30px #526d3b0b;transition:transform .22s ease,box-shadow .22s ease}
+.welcome-card:hover{box-shadow:0 16px 34px #526d3b14;transform:translateY(-2px)}
+.stat-card{box-shadow:0 5px 18px #526d3b08;transition:transform .2s ease,border-color .2s ease}
+.stat-card:hover{transform:translateY(-2px);border-color:#dce8d4}
+.dashboard-insights{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(230px,1fr);gap:14px;margin-top:15px}
+.dashboard-chart-card,.dashboard-moments-card{min-width:0;padding:19px;border:1px solid #e9eee4;border-radius:16px;background:linear-gradient(145deg,#fff 0%,#fbfcf9 100%);box-shadow:0 7px 22px #526d3b08}
+.dashboard-chart-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dashboard-kicker{font-size:9px;font-weight:800;letter-spacing:1.2px;color:#86a66b}
+.dashboard-chart-heading h3,.dashboard-moments-card h3{margin:5px 0 3px;font:800 16px Manrope;color:#354a34}
+.dashboard-chart-heading p,.dashboard-moments-card p{margin:0;color:#929c8d;font-size:10px;line-height:1.5}
+.dashboard-range{display:flex;gap:3px;padding:3px;border-radius:9px;background:#f0f4eb;flex:none}
+.dashboard-range button{border:0;background:transparent;padding:6px 9px;border-radius:7px;color:#819078;font:700 10px 'DM Sans';cursor:pointer}
+.dashboard-range button.active{background:#fff;color:#557c3e;box-shadow:0 1px 4px #3e5c301c}
+.dashboard-bars{height:145px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:12px;padding:15px 5px 0}
+.dashboard-bars-month{grid-template-columns:repeat(30,minmax(0,1fr));gap:3px;overflow-x:auto}
+.dashboard-bar-column{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-width:0}
+.dashboard-bar-track{height:100%;width:min(100%,25px);display:flex;align-items:flex-end;justify-content:center;border-radius:8px 8px 3px 3px;background:#f1f5ed;overflow:hidden}
+.dashboard-bar-track span{display:block;width:100%;min-height:3px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#a9c98b,#6f9a51);transition:height .35s ease}
+.dashboard-bar-column b{height:10px;font-size:9px;color:#698455}
+.dashboard-bar-column small{height:12px;font-size:9px;color:#9aa494;text-transform:capitalize}
+.dashboard-bars-month .dashboard-bar-track{width:100%;min-width:4px}
+.dashboard-bars-month .dashboard-bar-column small{font-size:8px}
+.dashboard-chart-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding-top:11px;border-top:1px solid #edf0e9;color:#84917d;font-size:10px}
+.dashboard-chart-foot button,.dashboard-link{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:#668a4b;font-size:10px;font-weight:700;cursor:pointer}
+.dashboard-moments-card{display:flex;flex-direction:column}
+.moment-list{display:grid;gap:13px;margin:20px 0 auto}
+.moment-row{display:grid;grid-template-columns:9px 1fr auto;align-items:center;gap:9px;color:#7c8975;font-size:11px}
+.moment-row b{color:#445b3d;font:800 13px Manrope}
+.moment-dot{width:8px;height:8px;border-radius:50%;background:#83a96a}
+.moment-dot-1{background:#e7ae7a}.moment-dot-2{background:#8bb5b0}.moment-dot-3{background:#b3a0cc}
+.dashboard-link{align-self:flex-start;margin-top:18px;padding:0}
+@media(max-width:900px){.dashboard-insights{grid-template-columns:1fr}.dashboard-moments-card{min-height:190px}}
+@media(max-width:620px){.welcome-card{padding:22px 20px;min-height:200px}.welcome-card h2{font-size:25px}.welcome-art{width:125px;height:130px;flex:none}.sun{width:115px;height:115px;right:0}.fruit{font-size:76px}.dashboard-chart-card,.dashboard-moments-card{padding:15px}.dashboard-chart-heading{flex-direction:column}.dashboard-range{align-self:flex-start}.dashboard-bars{gap:7px;height:125px}.dashboard-bars-month{gap:2px}.dashboard-chart-foot{align-items:flex-start;flex-direction:column}}
