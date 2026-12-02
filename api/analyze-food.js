@@ -6,7 +6,9 @@ const ALLOWED_IMAGE_PREFIXES = [
 ];
 
 export default async function handler(req, res) {
-  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Cache-Control', 'no-store, max-age=0');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'no-referrer');
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Método no permitido.' });
@@ -24,8 +26,14 @@ export default async function handler(req, res) {
     const imageDataUrl = body && body.imageDataUrl;
     if (typeof imageDataUrl !== 'string' ||
         !ALLOWED_IMAGE_PREFIXES.some(prefix => imageDataUrl.startsWith(prefix)) ||
-        imageDataUrl.length > MAX_IMAGE_CHARS) {
+        imageDataUrl.length > MAX_IMAGE_CHARS ||
+        !/^[A-Za-z0-9+/]+={0,2}$/.test(imageDataUrl.slice(imageDataUrl.indexOf(',') + 1))) {
       return res.status(400).json({ error: 'La imagen no es válida o supera el tamaño permitido.' });
+    }
+
+    const encodedImage = imageDataUrl.slice(imageDataUrl.indexOf(',') + 1);
+    if (!encodedImage.length || encodedImage.length % 4 !== 0) {
+      return res.status(400).json({ error: 'El contenido de la imagen está incompleto.' });
     }
 
     const prompt = [
