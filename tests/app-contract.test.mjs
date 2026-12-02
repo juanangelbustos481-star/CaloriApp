@@ -50,3 +50,11 @@ test('la instalación PWA tiene instrucciones por plataforma y estado accesible'
   assert.match(app, /role="status" aria-live="polite"/);
   assert.match(app, /Instalar CaloriApp/);
 });
+
+test('la sincronización protege los datos locales antes de restaurar y limita el tamaño', () => {
+  assert.match(app, /Antes de restaurar, CaloriApp descargará una copia de seguridad/);
+  assert.match(app, /exportBackup\(\);\s*const restored=await importBackup/);
+  assert.match(app, /payloadSize>10\*1024\*1024/);
+  assert.match(app, /new Blob\(\[remoteJson\]\).size>10\*1024\*1024/);
+  assert.match(app, /máximo 10 MB/);
+});
