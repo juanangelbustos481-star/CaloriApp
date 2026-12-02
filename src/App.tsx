@@ -106,7 +106,7 @@ export default function App() {
   const [historyDate, setHistoryDate] = useState('');
   const [historyType, setHistoryType] = useState('Todas');
   const [customName, setCustomName] = useState('');
-  const [customPortion, setCustomPortion] = useState('1 porción (especificar)');
+  const [customPortion, setCustomPortion] = useState('');
   const [customCalories, setCustomCalories] = useState('');
   const [customProtein, setCustomProtein] = useState('');
   const [customCarbs, setCustomCarbs] = useState('');
@@ -186,7 +186,7 @@ export default function App() {
     if (!portion) { alert('Describe la cantidad de referencia, por ejemplo: 1 taza o 100 g.'); return; }
     const item: Food = { name, portion, calories, protein, carbs, fat };
     setCustomFoods(current => [...current.filter(f => f.name.toLowerCase() !== name.toLowerCase()), item]);
-    setCustomName(''); setCustomPortion('1 porción (especificar)'); setCustomCalories(''); setCustomProtein(''); setCustomCarbs(''); setCustomFat(''); setShowCustom(false); setQuery('');
+    setCustomName(''); setCustomPortion(''); setCustomCalories(''); setCustomProtein(''); setCustomCarbs(''); setCustomFat(''); setShowCustom(false); setQuery('');
   };
   const exportBackup = () => {
     const payload = { app: 'CaloriApp', version: 1, exportedAt: new Date().toISOString(), meals, favorites, customFoods };
