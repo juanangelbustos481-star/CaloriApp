@@ -69,3 +69,14 @@ test('el panel de diagnóstico comprueba servicios sin modificar registros', () 
   assert.match(app, /No se envían tus registros de comida durante el diagnóstico/);
   assert.match(app, /activeTab==='Diagnóstico' \? diagnosticsPage/);
 });
+
+test('el panel principal ofrece gráficas de actividad con rangos interactivos', () => {
+  assert.match(app, /dashboardRange, setDashboardRange/);
+  assert.match(app, /dashboardActivity = useMemo/);
+  assert.match(app, /dashboardRange===7/);
+  assert.match(app, /dashboardRange===30/);
+  assert.match(app, /aria-pressed={dashboardRange===7}/);
+  assert.match(app, /Registros recientes/);
+  assert.match(app, /Momentos registrados/);
+  assert.match(app, /no una meta de alimentación/);
+});
