@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+
+test('declara las secciones principales y herramientas de la aplicación', () => {
+  for (const label of ['Inicio', 'Alimentos', 'Recetas', 'Compras', 'Menú semanal', 'Configuración', 'Preferencias', 'Asistente', 'Escáner', 'Agua', 'Calendario', 'Progreso', 'Fotos', 'Favoritos', 'Notificaciones', 'Recordatorios', 'Nube']) {
+    assert.ok(app.includes("'" + label + "'"), 'falta la sección ' + label);
+  }
+});
+
+test('la navegación móvil expone control accesible para abrir Más secciones', () => {
+  assert.match(app, /className="mobile-nav" aria-label="Navegación principal móvil"/);
+  assert.match(app, /aria-expanded={showMobileMore}/);
+  assert.match(app, /aria-controls="mobile-more-menu"/);
+  assert.match(app, /id="mobile-more-menu"/);
+  assert.match(app, /setShowMobileMore\(false\)/);
+});
+
+test('los formularios y cuadros de diálogo conservan etiquetas y semántica accesible', () => {
+  assert.match(app, /role="dialog" aria-modal="true"/);
+  assert.match(app, /aria-labelledby=/);
+  assert.match(app, /aria-label=/);
+  assert.match(app, /<label className="field-label">/);
+});
