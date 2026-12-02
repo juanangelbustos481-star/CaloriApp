@@ -19,3 +19,7 @@
 
 /* Resumen mensual */
 .monthly-card{margin:0 0 22px;padding:17px;border:1px solid #edf0e9;border-radius:14px;background:#fff}.month-summary-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.month-summary-stats>div{padding:12px;border-radius:10px;background:#f6f9f2;display:flex;flex-direction:column;gap:4px}.month-summary-stats b{font:800 23px Manrope;color:#527c3d}.month-summary-stats span,.type-summary-row span{font-size:10px;color:#899487}.type-summary{display:flex;flex-direction:column;gap:11px}.type-summary-row>div:first-child{display:flex;justify-content:space-between;margin-bottom:5px}.type-summary-row b{font-size:10px;color:#5e7f49}.type-track{height:7px;border-radius:10px;background:#edf2e8;overflow:hidden}.type-track span{height:100%;display:block;border-radius:10px;background:#86ad65}
+
+
+/* Administración de alimentos personalizados */
+.custom-food-manager{margin:18px 0;padding:15px;border:1px solid #edf0e9;border-radius:13px;background:#fbfdf9}.custom-food-manager .panel-heading{margin-bottom:10px}.custom-food-manager .food-result{padding:9px 0;border-bottom:1px solid #edf0e9}.custom-food-manager .food-result:last-child{border-bottom:0}
