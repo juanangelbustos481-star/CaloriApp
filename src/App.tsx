@@ -163,11 +163,11 @@ export default function App() {
     setMeals(current => [...current, entry]); setQuery(''); setPortionCount('1'); if (!keepPhoto) { setShowAdd(false); clearPhoto(); }
   };
   const lookupBarcode = async (rawCode: string) => {
-    const code = rawCode.replace(/\\D/g, '');
+    const code = rawCode.replace(/\D/g, '');
     setBarcodeError('');
     setBarcodeMessage('');
     setBarcodeFood(null);
-    if (!/^\\d{8,14}$/.test(code)) { setBarcodeError('Escribe un código de barras válido de 8 a 14 dígitos.'); return; }
+    if (!/^\d{8,14}$/.test(code)) { setBarcodeError('Escribe un código de barras válido de 8 a 14 dígitos.'); return; }
     setBarcodeValue(code);
     setBarcodeLoading(true);
     try {
