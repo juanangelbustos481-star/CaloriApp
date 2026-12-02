@@ -3,6 +3,7 @@ import { Apple, Camera, ChartNoAxesColumn, ChevronRight, CircleHelp, Clock3, Dow
 
 type Food = { name: string; portion: string; calories: number; protein: number; carbs: number; fat: number };
 type Meal = Food & { id: number; type: string; time: string; date: string };
+type PhotoFood = Food & { confidence: number; note: string };
 const foods: Food[] = [
   { name: 'Manzana', portion: '1 pieza mediana', calories: 95, protein: 0.5, carbs: 25, fat: 0.3 },
   { name: 'Plátano', portion: '1 pieza mediana', calories: 105, protein: 1.3, carbs: 27, fat: 0.4 },
@@ -105,6 +106,9 @@ export default function App() {
   const [photoName, setPhotoName] = useState('');
   const [photoPreview, setPhotoPreview] = useState('');
   const [photoError, setPhotoError] = useState('');
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [photoResults, setPhotoResults] = useState<PhotoFood[]>([]);
+  const [photoAnalyzing, setPhotoAnalyzing] = useState(false);
   const [historyDate, setHistoryDate] = useState('');
   const [historyType, setHistoryType] = useState('Todas');
   const [customName, setCustomName] = useState('');
@@ -144,10 +148,10 @@ export default function App() {
   const protein = todaysMeals.reduce((sum, m) => sum + (m.protein || 0), 0);
   const carbs = todaysMeals.reduce((sum, m) => sum + (m.carbs || 0), 0);
   const fat = todaysMeals.reduce((sum, m) => sum + (m.fat || 0), 0);
-  const addFood = (food: Food) => {
+  const addFood = (food: Food, keepPhoto = false) => {
     const quantity = Math.max(0.25, Math.min(20, Number(portionCount) || 1));
     const entry: Meal = { ...food, portion: quantity + ' × ' + food.portion, calories: Math.round(food.calories * quantity), protein: Number((food.protein * quantity).toFixed(1)), carbs: Number((food.carbs * quantity).toFixed(1)), fat: Number((food.fat * quantity).toFixed(1)), id: Date.now(), type: mealType, time: new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' }), date: today() };
-    setMeals(current => [...current, entry]); setShowAdd(false); setQuery(''); setPortionCount('1'); setPhotoPreview(''); setPhotoName(''); setPhotoError('');
+    setMeals(current => [...current, entry]); setQuery(''); setPortionCount('1'); if (!keepPhoto) { setShowAdd(false); clearPhoto(); }
   };
   const handlePhotoChange = (file?: File) => {
     setPhotoError('');
@@ -155,9 +159,56 @@ export default function App() {
     if (!file.type.startsWith('image/')) { setPhotoError('Selecciona un archivo de imagen válido.'); return; }
     if (file.size > 10 * 1024 * 1024) { setPhotoError('La imagen debe pesar 10 MB o menos.'); return; }
     setPhotoPreview(URL.createObjectURL(file));
+    setPhotoFile(file);
+    setPhotoResults([]);
     setPhotoName(file.name);
   };
-  const clearPhoto = () => { setPhotoPreview(''); setPhotoName(''); setPhotoError(''); };
+  const clearPhoto = () => { setPhotoPreview(''); setPhotoName(''); setPhotoFile(null); setPhotoResults([]); setPhotoError(''); };
+  const analyzePhoto = async () => {
+    if (!photoFile || photoAnalyzing) return;
+    setPhotoAnalyzing(true); setPhotoError(''); setPhotoResults([]);
+    try {
+      const bitmap = await createImageBitmap(photoFile);
+      const scale = Math.min(1, 1280 / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+      canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('No se pudo preparar la imagen en este dispositivo.');
+      context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      bitmap.close();
+      const imageDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+      const response = await fetch('/api/analyze-food', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ imageDataUrl })
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || 'No fue posible analizar la fotografía.');
+      if (!Array.isArray(payload.items) || payload.items.length === 0) throw new Error('No se identificaron alimentos con suficiente claridad. Puedes buscarlos en el catálogo.');
+      const candidates: PhotoFood[] = payload.items.slice(0, 8).map((item: any) => ({
+        name: String(item.name || 'Alimento identificado'),
+        portion: String(item.portion || 'Porción estimada'),
+        calories: Math.max(0, Number(item.calories) || 0),
+        protein: Math.max(0, Number(item.protein) || 0),
+        carbs: Math.max(0, Number(item.carbs) || 0),
+        fat: Math.max(0, Number(item.fat) || 0),
+        confidence: Math.max(0, Math.min(1, Number(item.confidence) || 0)),
+        note: String(item.note || 'Estimación aproximada')
+      }));
+      setPhotoResults(candidates);
+    } catch (error) {
+      setPhotoError(error instanceof Error ? error.message : 'Ocurrió un error al analizar la imagen.');
+    } finally {
+      setPhotoAnalyzing(false);
+    }
+  };
+  const updatePhotoResult = (index: number, field: keyof PhotoFood, value: string) => {
+    setPhotoResults(current => current.map((item, i) => i === index ? {
+      ...item,
+      [field]: field === 'name' || field === 'portion' || field === 'note' ? value : Math.max(0, Number(value) || 0)
+    } : item));
+  };
   const install = async () => {
     if (installPrompt) { await installPrompt.prompt(); setInstallPrompt(null); }
     else alert('Para instalar: abre el menú ⋮ de Chrome y selecciona “Instalar aplicación” o “Agregar a pantalla de inicio”.');
@@ -290,7 +341,7 @@ export default function App() {
     </main>
     <nav className="mobile-nav">{nav.map(([label,Icon])=><button key={label} className={activeTab===label?'mobile-nav-item active':'mobile-nav-item'} onClick={()=>setActiveTab(label)}><Icon size={19}/><span>{label}</span></button>)}</nav>
     {editingMeal&&<div className="modal-backdrop" onClick={()=>setEditingMeal(null)}><div className="modal edit-meal-modal" onClick={e=>e.stopPropagation()}><div className="modal-head"><div><span className="eyebrow">TU HISTORIAL</span><h2>Editar registro</h2></div><button className="close-btn" onClick={()=>setEditingMeal(null)}><X/></button></div><label className="field-label">Nombre del alimento</label><input className="form-input" value={editName} onChange={e=>setEditName(e.target.value)}/><label className="field-label">Tipo de comida</label><select value={editType} onChange={e=>setEditType(e.target.value)}><option>Desayuno</option><option>Colación</option><option>Comida</option><option>Cena</option></select><label className="field-label">Porción / cantidad</label><input className="form-input" value={editPortion} onChange={e=>setEditPortion(e.target.value)}/><div className="macro-inputs edit-macros"><div><label className="field-label">Calorías (kcal)</label><input className="form-input" type="number" min="0" step="any" value={editCalories} onChange={e=>setEditCalories(e.target.value)}/></div><div><label className="field-label">Proteína (g)</label><input className="form-input" type="number" min="0" step="any" value={editProtein} onChange={e=>setEditProtein(e.target.value)}/></div><div><label className="field-label">Carbohidratos (g)</label><input className="form-input" type="number" min="0" step="any" value={editCarbs} onChange={e=>setEditCarbs(e.target.value)}/></div><div><label className="field-label">Grasas (g)</label><input className="form-input" type="number" min="0" step="any" value={editFat} onChange={e=>setEditFat(e.target.value)}/></div></div><button className="primary-btn save-food-btn" disabled={!editName.trim()||!editPortion.trim()} onClick={saveMealEdit}>Guardar cambios</button><p className="disclaimer">Los cambios se guardan en este dispositivo. Los datos nutricionales siguen siendo aproximados.</p></div></div>}
-    {showAdd&&<div className="modal-backdrop" onClick={()=>setShowAdd(false)}><div className="modal" onClick={e=>e.stopPropagation()}><div className="modal-head"><div><span className="eyebrow">AGREGA A TU DÍA</span><h2>Registrar alimento</h2></div><button className="close-btn" onClick={()=>setShowAdd(false)}><X/></button></div><label className="field-label">Tipo de comida</label><select value={mealType} onChange={e=>setMealType(e.target.value)}><option>Desayuno</option><option>Colación</option><option>Comida</option><option>Cena</option></select><label className="field-label">Cantidad de porciones</label><input className="form-input portion-input" type="number" min="0.25" max="20" step="0.25" value={portionCount} onChange={e=>setPortionCount(e.target.value)} /><p className="portion-hint">Los valores nutricionales se multiplican según la cantidad indicada.</p><label className="field-label">Buscar alimento</label><div className="search-box"><Search size={17}/><input autoFocus placeholder="Ej. manzana, huevo, arroz..." value={query} onChange={e=>setQuery(e.target.value)}/></div><div className="modal-results">{results.map(f=><button className="food-result" key={f.name} onClick={()=>addFood(f)}><span>🍽️</span><div><b>{f.name}</b><small>{f.portion}</small></div><strong>{f.calories} kcal</strong><Plus size={16}/></button>)}</div><div className="photo-area"><Camera size={19}/><div><b>Fotografía del alimento</b><small>Usa la cámara o elige una imagen de tu galería. Por ahora se muestra una vista previa; el reconocimiento automático llegará en una siguiente actualización.</small><input type="file" accept="image/*" capture="environment" onChange={e=>handlePhotoChange(e.target.files?.[0])}/>{photoError&&<small className="photo-error">{photoError}</small>}{photoName&&<small>Imagen seleccionada: {photoName}</small>}{photoPreview&&<div className="photo-preview"><img src={photoPreview} alt="Vista previa del alimento seleccionado"/><button type="button" className="outline-btn" onClick={clearPhoto}>Quitar fotografía</button></div>}</div></div><p className="disclaimer">Los valores son aproximados y no representan una meta nutricional personal.</p></div></div>}
+    {showAdd&&<div className="modal-backdrop" onClick={()=>setShowAdd(false)}><div className="modal" onClick={e=>e.stopPropagation()}><div className="modal-head"><div><span className="eyebrow">AGREGA A TU DÍA</span><h2>Registrar alimento</h2></div><button className="close-btn" onClick={()=>setShowAdd(false)}><X/></button></div><label className="field-label">Tipo de comida</label><select value={mealType} onChange={e=>setMealType(e.target.value)}><option>Desayuno</option><option>Colación</option><option>Comida</option><option>Cena</option></select><label className="field-label">Cantidad de porciones</label><input className="form-input portion-input" type="number" min="0.25" max="20" step="0.25" value={portionCount} onChange={e=>setPortionCount(e.target.value)} /><p className="portion-hint">Los valores nutricionales se multiplican según la cantidad indicada.</p><label className="field-label">Buscar alimento</label><div className="search-box"><Search size={17}/><input autoFocus placeholder="Ej. manzana, huevo, arroz..." value={query} onChange={e=>setQuery(e.target.value)}/></div><div className="modal-results">{results.map(f=><button className="food-result" key={f.name} onClick={()=>addFood(f)}><span>🍽️</span><div><b>{f.name}</b><small>{f.portion}</small></div><strong>{f.calories} kcal</strong><Plus size={16}/></button>)}</div><div className="photo-area"><Camera size={19}/><div><b>Analizar fotografía de tu comida</b><small>Selecciona una foto clara del plato. Se enviará al servicio de análisis solo cuando pulses el botón. La estimación puede equivocarse: revisa y corrige antes de registrar.</small><input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={e=>handlePhotoChange(e.target.files?.[0])}/>{photoError&&<small className="photo-error">{photoError}</small>}{photoName&&<small>Imagen seleccionada: {photoName}</small>}{photoPreview&&<div className="photo-preview"><img src={photoPreview} alt="Vista previa del alimento seleccionado"/><button type="button" className="outline-btn" onClick={clearPhoto}>Quitar fotografía</button><button type="button" className="primary-btn" disabled={photoAnalyzing||!photoFile} onClick={analyzePhoto}>{photoAnalyzing?'Analizando fotografía…':'Identificar alimentos'}</button></div>}{photoResults.length>0&&<div className="photo-results"><b>Revisa los resultados antes de guardarlos</b>{photoResults.map((item,index)=><div className="photo-result" key={index}><label className="field-label">Alimento</label><input className="form-input" value={item.name} onChange={e=>updatePhotoResult(index,'name',e.target.value)}/><label className="field-label">Cantidad estimada</label><input className="form-input" value={item.portion} onChange={e=>updatePhotoResult(index,'portion',e.target.value)}/><div className="macro-inputs"><div><label className="field-label">Energía (kcal)</label><input className="form-input" type="number" min="0" value={item.calories} onChange={e=>updatePhotoResult(index,'calories',e.target.value)}/></div><div><label className="field-label">Proteína (g)</label><input className="form-input" type="number" min="0" value={item.protein} onChange={e=>updatePhotoResult(index,'protein',e.target.value)}/></div><div><label className="field-label">Carbohidratos (g)</label><input className="form-input" type="number" min="0" value={item.carbs} onChange={e=>updatePhotoResult(index,'carbs',e.target.value)}/></div><div><label className="field-label">Grasas (g)</label><input className="form-input" type="number" min="0" value={item.fat} onChange={e=>updatePhotoResult(index,'fat',e.target.value)}/></div></div><small>Confianza orientativa: {Math.round(item.confidence*100)}%. {item.note}</small><button type="button" className="outline-btn" disabled={!item.name.trim()||!item.portion.trim()} onClick={()=>{addFood(item,true);setPhotoResults(current=>current.filter((_,i)=>i!==index));}}>Agregar este alimento</button></div>)}</div>}</div></div><p className="disclaimer">Los valores son aproximados y no representan una meta nutricional personal.</p></div></div>}
     {showCustom&&<div className="modal-backdrop" onClick={()=>setShowCustom(false)}><div className="modal custom-modal" onClick={e=>e.stopPropagation()}><div className="modal-head"><div><span className="eyebrow">TU CATÁLOGO</span><h2>Crear alimento</h2></div><button className="close-btn" onClick={()=>setShowCustom(false)}><X/></button></div><label className="field-label">Nombre del alimento</label><input className="form-input" value={customName} onChange={e=>setCustomName(e.target.value)} placeholder="Ej. Sopa de verduras"/><label className="field-label">Cantidad de referencia</label><input className="form-input" value={customPortion} onChange={e=>setCustomPortion(e.target.value)} placeholder="Ej. 1 taza, 100 g o 1 pieza"/><label className="field-label">Calorías aproximadas para esa cantidad</label><input className="form-input" type="number" min="0" value={customCalories} onChange={e=>setCustomCalories(e.target.value)} placeholder="Ej. 120"/><div className="macro-inputs"><div><label className="field-label">Proteína (g)</label><input className="form-input" type="number" min="0" value={customProtein} onChange={e=>setCustomProtein(e.target.value)} placeholder="0"/></div><div><label className="field-label">Carbohidratos (g)</label><input className="form-input" type="number" min="0" value={customCarbs} onChange={e=>setCustomCarbs(e.target.value)} placeholder="0"/></div><div><label className="field-label">Grasas (g)</label><input className="form-input" type="number" min="0" value={customFat} onChange={e=>setCustomFat(e.target.value)} placeholder="0"/></div></div><button className="primary-btn save-food-btn" disabled={!customName.trim()||!customPortion.trim()||customCalories===''||Number(customCalories)<0} onClick={saveCustomFood}><Plus size={17}/> Guardar alimento</button><p className="disclaimer">Introduce datos aproximados de una porción. Puedes modificarlos creando de nuevo el alimento.</p></div></div>}
   </div>;
 }
