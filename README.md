@@ -1,2 +1,46 @@
 # CaloriApp
-Una aplicación de conteo de calorias
+
+Aplicación web progresiva para consultar información nutricional aproximada y registrar alimentos.
+
+**Eslogan:** Conoce lo que comes, cuida tu bienestar.
+
+## Funciones actuales
+- Panel de resumen del día.
+- Catálogo inicial de alimentos con calorías y macronutrientes estimados.
+- Registro de desayuno, colación, comida y cena.
+- Historial local de alimentos.
+- Alimentos favoritos.
+- Creación de alimentos personalizados.
+- Exportación del historial a CSV.
+- Diseño adaptable a teléfonos y computadoras.
+- Manifiesto PWA y service worker para instalación y uso básico sin conexión.
+
+## Tecnologías
+- React + TypeScript + Vite
+- Lucide React
+- Web App Manifest y Service Worker
+- Almacenamiento local del navegador (localStorage)
+
+## Requisitos
+- Node.js 20 o superior
+- npm
+
+## Ejecutar en desarrollo
+```bash
+npm install
+npm run dev
+```
+
+## Compilar para producción
+```bash
+npm run build
+npm run preview
+```
+
+## Instalación en Android
+Publica el sitio mediante HTTPS. Después abre la dirección en Chrome y utiliza el menú del navegador para seleccionar **Instalar aplicación** o **Agregar a pantalla de inicio**. La opción de instalación automática aparece cuando el navegador cumple sus criterios.
+
+## Alcance de esta versión
+Esta es una primera versión funcional de interfaz y registro local. El catálogo contiene valores de ejemplo aproximados; no sustituye una base de datos nutricional verificada ni orientación profesional. La selección de una fotografía todavía no identifica automáticamente los alimentos. El reconocimiento por imagen, cuentas, sincronización entre dispositivos y backend se implementarán en etapas posteriores.
+
+Los datos guardados en localStorage permanecen en el navegador/dispositivo donde se registraron y pueden perderse si se borran los datos del navegador.
