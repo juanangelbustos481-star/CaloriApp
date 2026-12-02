@@ -178,7 +178,7 @@ export default function App() {
       const name = String(product?.product_name || '').trim();
       const nutriments = product?.nutriments || {};
       if (!product || !name) throw new Error('No encontramos ese producto. Puedes revisar el código o registrar sus datos manualmente.');
-      const kcal = Number(nutriments['energy-kcal_100g'] ?? nutriments['energy-kcal_value'] ?? 0);
+      const kcal = Number(nutriments['energy-kcal_100g'] ?? (Number(nutriments.energy_100g) > 0 ? Number(nutriments.energy_100g) / 4.184 : NaN));
       const protein = Number(nutriments.proteins_100g ?? 0);
       const carbs = Number(nutriments.carbohydrates_100g ?? 0);
       const fat = Number(nutriments.fat_100g ?? 0);
