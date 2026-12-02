@@ -310,3 +310,21 @@
 .preferences-warning{margin:5px 0 0;padding:11px 12px;border-radius:9px;background:#fff8eb;color:#96794b;font-size:10px;line-height:1.6}
 .preferences-clear{margin-top:15px;color:#a66b62}
 @media(max-width:540px){.preference-field>.outline-btn{width:100%;min-height:38px}.preferences-privacy{padding:11px}}
+
+
+.progress-month-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:15px}
+.progress-month-toolbar h4{margin:0 0 4px}
+.progress-month-toolbar p{margin:0;color:#899484;font-size:11px;text-transform:capitalize}
+.progress-month-toolbar label{display:flex;align-items:center;gap:8px;color:#75836e;font-size:11px}
+.progress-month-toolbar input{border:1px solid #e4eadd;border-radius:9px;padding:8px;background:#fff;color:#596b51;font:12px 'DM Sans'}
+.month-summary-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.progress-comparison{margin-top:18px;padding:14px 15px;border:1px solid #edf0e8;border-radius:12px;background:#fbfcf9}
+.progress-comparison h4{margin:0 0 10px;color:#5c7053;font:700 12px Manrope}
+.progress-compare-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #edf0e8;color:#788474;font-size:11px}
+.progress-compare-row b{color:#52664a;font-size:12px;text-align:right}
+.progress-compare-row small{color:#9aa393;font-size:10px;font-weight:500}
+.progress-report-action{display:flex;justify-content:flex-end;margin-top:13px}
+.progress-report-action .outline-btn{display:inline-flex;align-items:center;gap:7px}
+.weekly-water-summary{margin-top:10px;padding:10px 12px;border-radius:9px;background:#f2f7ed;color:#718367;font-size:11px}
+.weekly-water-summary b{color:#58734c}
+@media(max-width:560px){.progress-month-toolbar{align-items:flex-start;flex-direction:column}.progress-month-toolbar label{width:100%;justify-content:space-between}.progress-month-toolbar input{flex:1;max-width:190px}.month-summary-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.progress-compare-row{align-items:flex-start}.progress-report-action .outline-btn{width:100%;justify-content:center}}
