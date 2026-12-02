@@ -44,3 +44,13 @@ Publica el sitio mediante HTTPS. Después abre la dirección en Chrome y utiliza
 Esta es una primera versión funcional de interfaz y registro local. El catálogo contiene valores de ejemplo aproximados; no sustituye una base de datos nutricional verificada ni orientación profesional. La selección de una fotografía todavía no identifica automáticamente los alimentos. El reconocimiento por imagen, cuentas, sincronización entre dispositivos y backend se implementarán en etapas posteriores.
 
 Los datos guardados en localStorage permanecen en el navegador/dispositivo donde se registraron y pueden perderse si se borran los datos del navegador. Se recomienda descargar periódicamente un respaldo JSON y conservarlo en un lugar seguro. La restauración reemplaza los registros, favoritos y alimentos personalizados actuales después de pedir confirmación.\n\nLos valores nutricionales son aproximados y pueden variar según la preparación y el tamaño de la porción. La aplicación es una herramienta informativa de registro; no establece objetivos nutricionales ni sustituye orientación profesional. Los datos de cada dispositivo no se sincronizan automáticamente con otros equipos.
+
+
+## Etapa 1: estabilidad y protección de registros
+
+- El guardado local utiliza una función segura que captura errores de almacenamiento del navegador, sin borrar ni migrar las claves existentes.
+- La exportación CSV normal y la exportación filtrada comparten el mismo generador, incluyen encabezados consistentes, porciones, codificación UTF-8 con BOM y saltos de línea compatibles.
+- Los valores de texto que podrían interpretarse como fórmulas en una hoja de cálculo se neutralizan al exportar.
+- Se agregó una validación automática de compilación con GitHub Actions para los cambios de esta rama y las solicitudes de integración.
+- Se mantiene la estructura de respaldo JSON versión 1 y las claves actuales de localStorage para conservar compatibilidad con datos existentes.
+
