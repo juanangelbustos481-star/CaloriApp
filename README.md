@@ -19,7 +19,8 @@ Aplicación web progresiva para consultar información nutricional aproximada y 
 - React + TypeScript + Vite
 - Lucide React
 - Web App Manifest y Service Worker
-- Almacenamiento local del navegador (localStorage)\n- Supabase Auth y PostgreSQL con Row Level Security (sincronización opcional)
+- Almacenamiento local del navegador (localStorage)
+- Supabase Auth y PostgreSQL con Row Level Security (sincronización opcional)
 
 ## Requisitos
 - Node.js 20 o superior
@@ -43,7 +44,9 @@ Publica el sitio mediante HTTPS. Después abre la dirección en Chrome y utiliza
 ## Alcance de esta versión
 Esta es una primera versión funcional de interfaz y registro local. El catálogo contiene valores de ejemplo aproximados; no sustituye una base de datos nutricional verificada ni orientación profesional. La selección de una fotografía todavía no identifica automáticamente los alimentos. El reconocimiento por imagen y los servicios de servidor se encuentran preparados en etapas posteriores. Las cuentas y la sincronización opcional requieren conectar un proyecto propio de Supabase siguiendo la Etapa 18.
 
-Los datos guardados en localStorage permanecen en el navegador/dispositivo donde se registraron y pueden perderse si se borran los datos del navegador. Se recomienda descargar periódicamente un respaldo JSON y conservarlo en un lugar seguro. La restauración reemplaza los registros, favoritos y alimentos personalizados actuales después de pedir confirmación.\n\nLos valores nutricionales son aproximados y pueden variar según la preparación y el tamaño de la porción. La aplicación es una herramienta informativa de registro; no establece objetivos nutricionales ni sustituye orientación profesional. Los datos de cada dispositivo no se sincronizan automáticamente con otros equipos.
+Los datos guardados en localStorage permanecen en el navegador/dispositivo donde se registraron y pueden perderse si se borran los datos del navegador. Se recomienda descargar periódicamente un respaldo JSON y conservarlo en un lugar seguro. La restauración reemplaza los registros, favoritos y alimentos personalizados actuales después de pedir confirmación.
+
+Los valores nutricionales son aproximados y pueden variar según la preparación y el tamaño de la porción. La aplicación es una herramienta informativa de registro; no establece objetivos nutricionales ni sustituye orientación profesional. Los datos de cada dispositivo no se sincronizan automáticamente con otros equipos.
 
 
 ## Etapa 1: estabilidad y protección de registros
