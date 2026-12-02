@@ -305,3 +305,18 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Se ajustaron el encabezado, las tarjetas, los filtros y los diálogos para pantallas estrechas; los diálogos aparecen desde la parte inferior y mantienen desplazamiento interno.
 - Los campos de formulario en móvil usan tamaño de texto legible para evitar zoom automático del navegador.
 - Los cambios son de presentación y navegación: no alteran registros, claves de almacenamiento, respaldos ni servicios externos.
+
+
+## Etapa 23: seguridad y privacidad
+
+- La importación de respaldos JSON limita el archivo a 10 MB y comprueba el tamaño de las colecciones principales antes de procesarlas.
+- Los alimentos importados deben tener nombres y porciones acotados y valores numéricos finitos dentro de rangos razonables. Si la validación falla, no se reemplazan los datos actuales.
+- El endpoint de análisis fotográfico comprueba que el contenido sea una imagen JPEG, PNG o WebP codificada en Base64, con tamaño máximo y formato Base64 válido.
+- El endpoint del asistente valida el orden alternado de los mensajes, exige que la conversación empiece y termine con un mensaje del usuario y limita el tamaño total del contexto.
+- Las respuestas de ambos endpoints usan encabezados para impedir almacenamiento en caché y evitar interpretación de contenido como HTML.
+- Se agregó vercel.json con encabezados HTTP: protección contra MIME sniffing, bloqueo de iframes externos, política de referencia, permisos limitados para cámara/micrófono/geolocalización y HSTS para HTTPS.
+- La migración de Supabase mantiene Row Level Security: cada cuenta autenticada solo puede consultar, insertar y actualizar su propia fila.
+- No se agregaron secretos al repositorio. Las claves de OpenAI deben permanecer como variables privadas del servidor; las claves service_role de Supabase nunca deben exponerse en el navegador.
+- Los respaldos JSON contienen información personal de uso de la aplicación. Guárdalos en un lugar privado y no los compartas en chats o repositorios públicos.
+- localStorage no está cifrado por CaloriApp: cualquier persona con acceso al perfil del navegador o dispositivo podría acceder a los datos. Usa bloqueo del dispositivo y evita registrar información que no quieras guardar en ese equipo.
+- Estas medidas reducen errores y exposición accidental, pero no sustituyen límites de uso/rate limiting en el proveedor, revisión de despliegue ni una auditoría de seguridad independiente.
