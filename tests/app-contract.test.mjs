@@ -58,3 +58,14 @@ test('la sincronización protege los datos locales antes de restaurar y limita e
   assert.match(app, /new Blob\(\[remoteJson\]\).size>10\*1024\*1024/);
   assert.match(app, /máximo 10 MB/);
 });
+
+test('el panel de diagnóstico comprueba servicios sin modificar registros', () => {
+  assert.match(app, /const runDiagnostics = async/);
+  assert.match(app, /localStorage\.setItem\(testKey,'ok'\)/);
+  assert.match(app, /navigator\.onLine/);
+  assert.match(app, /getRegistration\(\)/);
+  assert.match(app, /select\('updated_at'\)\.limit\(1\)/);
+  assert.match(app, /Descargar respaldo actual/);
+  assert.match(app, /No se envían tus registros de comida durante el diagnóstico/);
+  assert.match(app, /activeTab==='Diagnóstico' \? diagnosticsPage/);
+});
