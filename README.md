@@ -200,3 +200,13 @@ El uso del análisis puede generar cargos en la cuenta del proveedor de IA. La c
 - Instrucciones de seguridad: no ofrece dietas restrictivas, metas de peso, objetivos calóricos personales ni diagnósticos. Para dudas clínicas o alergias remite a profesionales de salud.
 - Para activarlo, desplegar en Vercel y configurar la variable privada `OPENAI_API_KEY`. El uso de la API puede generar cargos; la configuración y facturación deben quedar bajo supervisión de una persona adulta.
 - El chat no estará disponible en una vista previa estática o en `npm run dev` sin un entorno que ejecute las funciones de Vercel.
+
+
+## Etapa 15: preferencias alimentarias
+
+- Nueva pestaña **Preferencias** para registrar alimentos que gustan, ingredientes que se prefieren evitar y alergias que se desean tener presentes.
+- El recetario prioriza coincidencias con gustos y oculta recetas que coinciden con ingredientes evitados o grupos de alérgenos reconocidos.
+- La información se guarda únicamente en el almacenamiento local del navegador; no se envía al endpoint del asistente.
+- El respaldo JSON se actualiza a versión 6 e incluye las preferencias. Los respaldos anteriores siguen siendo compatibles y se importan con preferencias vacías.
+- Se pueden quitar preferencias individualmente o borrar todo el perfil desde el panel.
+- **Límite importante:** el filtro es orientativo, no garantiza que una receta sea segura, no detecta contaminación cruzada y no reemplaza etiquetas, fabricantes ni asesoría profesional. No debe usarse como único control ante una alergia.
