@@ -120,12 +120,36 @@ export default function App() {
   const importBackup = async (file?: File) => {
     if (!file) return;
     try {
-      const data = JSON.parse(await file.text());
-      if (data.app !== 'CaloriApp' || !Array.isArray(data.meals) || !Array.isArray(data.favorites) || !Array.isArray(data.customFoods)) throw new Error('Formato no válido');
+      const data: unknown = JSON.parse(await file.text());
+      const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
+      const validFood = (value: unknown): value is Food => {
+        if (!isRecord(value)) return false;
+        return typeof value.name === 'string' && value.name.trim().length > 0 &&
+          typeof value.portion === 'string' && value.portion.trim().length > 0 &&
+          ['calories', 'protein', 'carbs', 'fat'].every(key => typeof value[key] === 'number' && Number.isFinite(value[key]) && (value[key] as number) >= 0);
+      };
+      if (!isRecord(data) || data.app !== 'CaloriApp' || !Array.isArray(data.meals) || !Array.isArray(data.favorites) || !Array.isArray(data.customFoods)) {
+        throw new Error('Formato no válido');
+      }
+      const validTypes = ['Desayuno', 'Colación', 'Comida', 'Cena'];
+      const normalizedMeals: Meal[] = data.meals.map((item: unknown) => {
+        if (!isRecord(item) || !validFood(item) || typeof item.id !== 'number' || !Number.isFinite(item.id) ||
+          typeof item.type !== 'string' || !validTypes.includes(item.type)) throw new Error('Registro no válido');
+        return { ...item, id: item.id, type: item.type, time: typeof item.time === 'string' ? item.time : '', date: typeof item.date === 'string' ? item.date : '' };
+      });
+      if (!data.customFoods.every(validFood) || !data.favorites.every((item: unknown) => typeof item === 'string')) {
+        throw new Error('Datos de alimentos o favoritos no válidos');
+      }
+      const normalizedCustomFoods = data.customFoods as Food[];
+      const normalizedFavorites = data.favorites as string[];
       if (!confirm('Restaurar este respaldo reemplazará los registros, favoritos y alimentos personalizados actuales. ¿Continuar?')) return;
-      setMeals(data.meals); setFavorites(data.favorites); setCustomFoods(data.customFoods);
+      setMeals(normalizedMeals);
+      setFavorites(normalizedFavorites);
+      setCustomFoods(normalizedCustomFoods);
       alert('Respaldo restaurado correctamente en este dispositivo.');
-    } catch { alert('No se pudo leer el respaldo. Selecciona un archivo JSON exportado desde CaloriApp.'); }
+    } catch {
+      alert('El respaldo contiene datos incompletos o no válidos. No se modificó tu información actual. Selecciona un JSON exportado desde CaloriApp.');
+    }
   };
   const exportCsv = () => {
     const rows = [['Fecha','Hora','Comida','Alimento','Calorías kcal','Proteína g','Carbohidratos g','Grasas g'], ...meals.map(m => [m.date || today(),m.time,m.type,m.name,String(m.calories),String(m.protein || 0),String(m.carbs || 0),String(m.fat || 0)])];
