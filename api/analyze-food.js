@@ -31,9 +31,9 @@ export default async function handler(req, res) {
     const prompt = [
       'Analiza la fotografía de comida para una aplicación informativa de registro de alimentos.',
       'Responde en español y devuelve únicamente un objeto JSON con la forma:',
-      '{"items":[{"name":"nombre del alimento","portion":"cantidad aproximada en unidades caseras y/o gramos","calories":0,"protein":0,"carbs":0,"fat":0,"confidence":0.0,"note":"breve explicación de incertidumbre"}]}.',
+      '{"items":[{"name":"nombre del alimento","portion":"descripción de la porción","amount":150,"unit":"g","calories":0,"protein":0,"carbs":0,"fat":0,"confidence":0.0,"note":"breve explicación de incertidumbre"}]}.',
       'Identifica como máximo 8 alimentos que realmente puedas distinguir.',
-      'Estima cantidades visibles y valores nutricionales aproximados para esas cantidades, no por 100 g salvo que lo indiques.',
+      'Estima la cantidad visible con un número amount y una unidad unit. Usa g para sólidos pesables, ml para líquidos, pieza para unidades contables o porción si no es posible estimar gramos o mililitros. Los valores nutricionales deben corresponder exactamente a amount y unit, no a 100 g salvo que amount sea 100.',
       'Usa números no negativos; confidence debe estar entre 0 y 1.',
       'Si no puedes identificar comida con claridad, devuelve {"items":[]}.',
       'No inventes ingredientes ocultos, marcas, recetas exactas ni tamaños precisos.',
@@ -82,6 +82,8 @@ export default async function handler(req, res) {
     const clean = items.map(item => ({
       name: String(item.name || 'Alimento').slice(0, 90),
       portion: String(item.portion || 'Porción aproximada').slice(0, 100),
+      amount: Math.max(0.1, Math.min(10000, Number(item.amount) || 100)),
+      unit: ['g', 'ml', 'pieza', 'porción'].includes(item.unit) ? item.unit : 'porción',
       calories: Math.max(0, Math.min(5000, Number(item.calories) || 0)),
       protein: Math.max(0, Math.min(500, Number(item.protein) || 0)),
       carbs: Math.max(0, Math.min(1000, Number(item.carbs) || 0)),
