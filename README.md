@@ -423,3 +423,13 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - La gráfica representa actividad de registro, no objetivos de alimentación, calorías recomendadas ni metas corporales.
 - Se añadieron pruebas de contrato para los rangos y la presentación accesible.
 - La información se calcula a partir de los datos locales existentes; no se modifica ni elimina ningún registro.
+
+## Etapa 34: revisión mejorada del reconocimiento fotográfico
+
+- Cada alimento detectado ahora muestra un indicador textual orientativo de coincidencia visual (alta, media o poco clara), sin presentarlo como una medición de exactitud.
+- La descripción de la porción y las observaciones de la estimación se pueden editar antes de guardar.
+- Se puede descartar individualmente una detección que no corresponda a lo que aparece en la fotografía.
+- La cantidad estimada conserva su unidad original; al cambiarla, los valores se recalculan proporcionalmente a la propuesta inicial. No se convierten unidades incompatibles automáticamente.
+- Se aclara que los ingredientes ocultos, la receta y la perspectiva pueden afectar los valores.
+- Se libera el recurso temporal de vista previa al cambiar o quitar la fotografía y se cierra el bitmap incluso si falla la preparación de la imagen.
+- Los resultados siguen requiriendo revisión humana y las estimaciones no son mediciones exactas ni metas personales.
