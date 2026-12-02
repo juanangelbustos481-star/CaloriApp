@@ -383,3 +383,13 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Si el navegador no permite registrar el service worker, la aplicación sigue cargando en modo web normal.
 - Se agregaron pruebas automáticas del manifiesto, registro, comprobación y activación del service worker.
 - La instalación requiere publicar el sitio en HTTPS (localhost sirve para pruebas). No se ha comprobado la instalación real en un teléfono o PC ni la publicación en una tienda de aplicaciones.
+
+## Etapa 30: experiencia de instalación
+
+- Se reemplazó el aviso emergente genérico por mensajes dentro de la interfaz para explicar el resultado o la disponibilidad de instalación.
+- El botón de instalación utiliza el evento nativo beforeinstallprompt cuando el navegador lo ofrece y comunica si el usuario aceptó o pospuso la instalación.
+- Se detecta cuando la aplicación ya se ejecuta en modo independiente y se escucha el evento appinstalled para reflejar el estado instalado.
+- La configuración incluye instrucciones para Android (Chrome/Edge), iPhone/iPad (Safari) y Windows (Edge/Chrome), además de la condición HTTPS.
+- Las instrucciones son alternativas manuales: el navegador puede cambiar sus menús y no todos ofrecen el evento de instalación automática.
+- Se añadieron pruebas de contrato para los estados, eventos e instrucciones visibles.
+- No se modifican los datos guardados ni las funciones de nutrición. La instalación real debe comprobarse en cada navegador/dispositivo después de publicar la app por HTTPS.
