@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Apple, Camera, Barcode, Droplets, BookOpen, ShoppingBasket, CalendarDays, ChevronLeft, ChartNoAxesColumn, ChevronRight, CircleHelp, Clock3, Download, Flame, Heart, Home, Leaf, Plus, Search, Settings, Sparkles, Utensils, X, Trash2, FileDown, Pencil, MessageCircle, Send, Bot, Bell, BellRing, Cloud, CloudUpload, CloudDownload, LogOut } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from './lib/supabase';
-import { escapeCsvCell, isRecord, isValidFood, readJsonStorage, serializeCsv, writeJsonStorage } from './lib/quality.js';
+import { isRecord, isValidFood, readJsonStorage, serializeCsv, writeJsonStorage } from './lib/quality.js';
 
 type Food = { name: string; portion: string; calories: number; protein: number; carbs: number; fat: number };
 type Meal = Food & { id: number; type: string; time: string; date: string };
@@ -84,7 +84,6 @@ const safeWrite = (key: string, value: unknown): boolean => {
   if (!saved) console.error('CaloriApp no pudo guardar los datos locales:', key);
   return saved;
 };
-const csvCell = (value: unknown): string => escapeCsvCell(value);
 const downloadCsv = (rows: unknown[][], filename: string): void => {
   const csv = serializeCsv(rows);
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
