@@ -64,3 +64,12 @@ Los datos guardados en localStorage permanecen en el navegador/dispositivo donde
 - Los alimentos personalizados existentes mantienen sus porciones guardadas; no se realiza ninguna migración destructiva.
 - Los valores del catálogo son aproximaciones orientativas y pueden variar según marca, receta, preparación y tamaño real de la porción.
 
+
+
+## Etapa 3: fotografía y vista previa
+
+- El formulario permite tomar una fotografía desde un dispositivo compatible o elegirla desde la galería.
+- Se muestra una vista previa antes de continuar y se puede quitar la imagen.
+- Se validan el tipo de archivo y un tamaño máximo de 10 MB.
+- La vista previa se mantiene local en la sesión; no se sube a un servidor ni se guarda en los registros.
+- El reconocimiento automático y la estimación asistida todavía no están activos; requerirán integrar un servicio de análisis de imágenes de forma segura, sin exponer claves privadas en el navegador.
