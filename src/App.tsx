@@ -521,7 +521,7 @@ export default function App() {
       if (!isRecord(rawPreferences) || !validPreferenceList(rawPreferences.likedFoods) || !validPreferenceList(rawPreferences.avoidFoods) || !validPreferenceList(rawPreferences.allergens)) throw new Error('Preferencias alimentarias no válidas');
       const normalizedPreferences: FoodPreferences = {likedFoods:rawPreferences.likedFoods.map(item=>item.trim()).slice(0,100),avoidFoods:rawPreferences.avoidFoods.map(item=>item.trim()).slice(0,100),allergens:rawPreferences.allergens.map(item=>item.trim()).slice(0,100)};
       const normalizedReminders: Reminder[] = (Array.isArray(data.reminders)?data.reminders:[]).map((item:unknown)=>{
-        if(!isRecord(item)||typeof item.id!=='number'||!Number.isFinite(item.id)||typeof item.label!=='string'||!item.label.trim()||item.label.length>60||typeof item.time!=='string'||!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(item.time)||typeof item.enabled!=='boolean') throw new Error('Recordatorio no válido');
+        if(!isRecord(item)||typeof item.id!=='number'||!Number.isFinite(item.id)||typeof item.label!=='string'||!item.label.trim()||item.label.length>60||typeof item.time!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(item.time)||typeof item.enabled!=='boolean') throw new Error('Recordatorio no válido');
         return {id:item.id,label:item.label.trim(),time:item.time,enabled:item.enabled};
       }).slice(0,20);
 
@@ -675,7 +675,7 @@ export default function App() {
 
   const addReminder = () => {
     const label=reminderLabel.trim();
-    if(!label||label.length>60||!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(reminderTime)){alert('Escribe un nombre de hasta 60 caracteres y una hora válida.');return;}
+    if(!label||label.length>60||!/^([01]\d|2[0-3]):[0-5]\d$/.test(reminderTime)){alert('Escribe un nombre de hasta 60 caracteres y una hora válida.');return;}
     if(reminders.length>=20){alert('Puedes guardar hasta 20 recordatorios.');return;}
     if(reminders.some(item=>item.time===reminderTime&&item.label.toLowerCase()===label.toLowerCase())){alert('Ese recordatorio ya existe.');return;}
     setReminders(current=>[...current,{id:Date.now(),label,time:reminderTime,enabled:true}]);
