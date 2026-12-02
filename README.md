@@ -342,3 +342,13 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - La sección reúne exportación CSV, descarga de respaldo JSON y restauración de respaldos. La administración de alimentos personalizados y el borrado local permanecen disponibles en la sección de datos.
 - Los ajustes de apariencia son específicos del navegador/dispositivo; no se incluyen en respaldos JSON ni en la sincronización de Supabase.
 - El restablecimiento de apariencia no borra información personal. El borrado de datos locales sigue siendo una acción separada y requiere confirmación.
+
+
+## Etapa 26: pruebas automáticas y control de calidad
+
+- Se extrajeron utilidades puras de validación de alimentos, lectura/escritura JSON local y generación CSV a `src/lib/quality.js`, manteniendo las mismas reglas de validación y almacenamiento que usa la aplicación.
+- Se agregó una suite con el ejecutor nativo `node:test`, sin añadir dependencias externas.
+- Las pruebas cubren objetos inválidos, límites y valores numéricos de alimentos, JSON corrupto o almacenamiento bloqueado, escritura fallida, neutralización de fórmulas CSV, escape de comillas, BOM UTF-8 y saltos de línea CRLF.
+- Se agregó el comando `npm test` y el flujo de GitHub Actions ahora ejecuta las pruebas antes de compilar con TypeScript y Vite.
+- Para ejecutar localmente: `npm test`; para validar la aplicación completa: `npm run build`.
+- Esta etapa automatiza pruebas unitarias de utilidades críticas. No reemplaza pruebas manuales de cámara, permisos, Supabase, navegación real ni pruebas en dispositivos físicos.
