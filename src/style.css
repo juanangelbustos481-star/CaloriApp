@@ -6,3 +6,5 @@
 
 /* Ajuste de porciones */
 .portion-input{max-width:150px}.portion-hint{font-size:10px;color:#8d9a86;margin:6px 0 12px}
+
+.backup-import{position:relative;overflow:hidden}.backup-import input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
