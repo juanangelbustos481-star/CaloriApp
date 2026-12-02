@@ -142,3 +142,14 @@ El uso del análisis puede generar cargos en la cuenta del proveedor de IA. La c
 - Los datos se guardan localmente en la clave `caloriapp-water-entries`.
 - Se actualizó el respaldo JSON a la versión 2 para incluir el historial de agua. La importación sigue aceptando respaldos anteriores sin ese campo.
 - No impone objetivos diarios ni recomendaciones rígidas de consumo; es una herramienta de registro personal.
+
+
+## Etapa 10: calendario de actividad
+
+- Nueva pestaña **Calendario** en la navegación de escritorio y móvil.
+- Vista mensual con controles para cambiar de mes y regresar al día actual.
+- Cada fecha indica cuántos alimentos y cuántos mililitros de bebidas se registraron.
+- Al seleccionar un día, muestra los alimentos con hora, tipo y porción, además de los registros de bebidas y su suma.
+- Resumen del mes con días que tuvieron actividad, alimentos registrados y volumen de bebidas anotado.
+- Los datos se consultan directamente de los registros locales existentes; no se duplican ni se modifican al navegar por el calendario.
+- El calendario no calcula metas ni califica los días: solo organiza la actividad guardada.
