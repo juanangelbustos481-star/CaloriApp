@@ -37,5 +37,5 @@ export function escapeCsvCell(value) {
 }
 
 export function serializeCsv(rows) {
-  return '\uFEFF' + rows.map(row => row.map(escapeCsvCell).join(',')).join('\\r\\n');
+  return '\uFEFF' + rows.map(row => row.map(escapeCsvCell).join(',')).join('\r\n');
 }
