@@ -38,3 +38,15 @@ test('las operaciones asíncronas exponen su estado de carga y evitan envíos du
   assert.match(app, /aria-busy={cloudBusy}/);
   assert.match(app, /disabled=\{cloudBusy/);
 });
+
+test('la instalación PWA tiene instrucciones por plataforma y estado accesible', () => {
+  assert.match(app, /beforeinstallprompt/);
+  assert.match(app, /appinstalled/);
+  assert.match(app, /display-mode: standalone/);
+  assert.match(app, /userChoice/);
+  assert.match(app, /Android · Chrome o Edge/);
+  assert.match(app, /iPhone o iPad · Safari/);
+  assert.match(app, /Windows · Edge o Chrome/);
+  assert.match(app, /role="status" aria-live="polite"/);
+  assert.match(app, /Instalar CaloriApp/);
+});
