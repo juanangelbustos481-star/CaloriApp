@@ -270,3 +270,16 @@ El uso del análisis puede generar cargos en la cuenta del proveedor de IA. La c
 - Después de guardar o restaurar, actualiza la fecha conocida en la pantalla.
 - La sincronización continúa siendo manual: no combina registros automáticamente ni reemplaza datos sin confirmación.
 - La comprobación depende de que Supabase esté configurado y accesible; conserva respaldos JSON independientes como medida adicional.
+
+
+## Etapa 20: accesibilidad y navegación
+
+- Se agregó un enlace visible al recibir foco para saltar directamente al contenido principal.
+- Se identificaron las regiones principales de navegación y el área de contenido.
+- Se añadieron nombres accesibles a controles que antes dependían solo de iconos o textos emergentes.
+- Las ventanas de edición, registro y creación se identifican como diálogos y quedan asociadas a sus títulos.
+- Los controles muestran un indicador claro al navegar con teclado.
+- Se respeta la preferencia del sistema para reducir animaciones y transiciones.
+- Se añadió soporte de foco en modos de alto contraste y límites de altura/desplazamiento para diálogos en pantallas pequeñas.
+
+Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no sustituyen una auditoría completa con lectores de pantalla y pruebas manuales en distintos dispositivos.
