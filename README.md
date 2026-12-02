@@ -295,3 +295,13 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - La interfaz muestra si el dispositivo tiene conexión. Los registros y herramientas locales siguen dependiendo del almacenamiento del navegador; las funciones de IA, consultas de códigos de barras y sincronización en la nube necesitan internet.
 - Esta etapa no borra ni migra `localStorage`, no modifica los respaldos JSON y no cambia la sincronización manual.
 - El funcionamiento offline depende de que la aplicación se haya abierto previamente con conexión y de que el navegador conserve su caché. No sustituye la descarga periódica de un respaldo JSON.
+
+
+## Etapa 22: experiencia móvil y navegación adaptable
+
+- La barra inferior móvil muestra accesos directos a Inicio, Alimentos, Recetas y Compras.
+- El botón **Más** abre un panel desplegable con el resto de las secciones; la sección seleccionada queda resaltada y el panel se cierra al navegar.
+- La navegación móvil usa áreas táctiles más amplias, respeta el espacio seguro inferior de dispositivos con gestos y permite desplazarse por el menú cuando hay muchas secciones.
+- Se ajustaron el encabezado, las tarjetas, los filtros y los diálogos para pantallas estrechas; los diálogos aparecen desde la parte inferior y mantienen desplazamiento interno.
+- Los campos de formulario en móvil usan tamaño de texto legible para evitar zoom automático del navegador.
+- Los cambios son de presentación y navegación: no alteran registros, claves de almacenamiento, respaldos ni servicios externos.
