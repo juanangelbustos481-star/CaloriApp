@@ -42,6 +42,11 @@ test('el manifiesto conserva la configuración instalable de CaloriApp', async (
   assert.equal(manifest.name, 'CaloriApp');
   assert.equal(manifest.start_url, '/');
   assert.equal(manifest.display, 'standalone');
+  assert.equal(manifest.scope, '/');
+  assert.equal(manifest.prefer_related_applications, false);
+  assert.equal(manifest.theme_color, '#628e45');
+  assert.equal(manifest.orientation, 'any');
+  assert.equal(manifest.icons[0].purpose, 'any');
   assert.ok(manifest.icons.some(icon => icon.src === '/icon.svg'));
 });
 
@@ -49,6 +54,7 @@ test('el service worker se publica y excluye APIs del caché estático', async (
   const response = await get('/sw.js');
   assert.equal(response.status, 200);
   const source = await response.text();
+  assert.match(source, /caloriapp-shell-v4/);
   assert.match(source, /addEventListener\('install'/);
   assert.match(source, /addEventListener\('fetch'/);
   assert.match(source, /startsWith\('\/api\/'\)/);
