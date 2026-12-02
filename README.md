@@ -362,3 +362,13 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - También valida propiedades clave del manifiesto instalable y que el service worker mantenga fuera del caché estático las rutas API.
 - Comandos: `npm test`, `npm run build` y `npm run test:smoke`.
 - Estas comprobaciones automatizadas verifican estructura, accesibilidad declarada y recursos servidos; no simulan clics reales ni sustituyen pruebas manuales en Android, Windows o navegadores físicos.
+
+
+## Etapa 28: refinamiento de experiencia y accesibilidad
+
+- Los errores de análisis fotográfico, consulta de códigos de barras y asistente educativo se anuncian como alertas para lectores de pantalla.
+- Las acciones asíncronas de análisis, asistente y respaldo en la nube exponen su estado ocupado mediante `aria-busy` y mantienen los controles deshabilitados mientras trabajan para evitar envíos repetidos.
+- Se reforzó el indicador visible de foco para navegación con teclado y se uniformó el aspecto de controles deshabilitados.
+- Se respeta también la preferencia de reducción de movimiento del sistema operativo.
+- Los cambios son de interacción y presentación: no alteran registros, almacenamiento, respaldos, autenticación ni servicios externos.
+- La validación automática comprueba los contratos de accesibilidad y estados de carga; no sustituye pruebas manuales con teclado, lector de pantalla y dispositivos físicos.
