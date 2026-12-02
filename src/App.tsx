@@ -18,7 +18,39 @@ const foods: Food[] = [
   { name: 'Leche entera', portion: '1 taza', calories: 149, protein: 7.7, carbs: 11.7, fat: 7.9 },
   { name: 'Naranja', portion: '1 pieza mediana', calories: 62, protein: 1.2, carbs: 15.4, fat: 0.2 },
   { name: 'Papa cocida', portion: '1 pieza mediana', calories:  potatoCalories(), protein: 4, carbs: 37, fat: 0.2 },
-  { name: 'Queso panela', portion: '40 g', calories: 104, protein: 8, carbs: 1, fat: 7 }
+  { name: 'Queso panela', portion: '40 g', calories: 104, protein: 8, carbs: 1, fat: 7 },
+  { name: 'Tortilla de harina', portion: '1 pieza mediana', calories: 140, protein: 4, carbs: 24, fat: 3.5 },
+  { name: 'Tostada horneada', portion: '1 pieza', calories: 60, protein: 1.5, carbs: 12, fat: 1 },
+  { name: 'Bolillo', portion: '½ pieza', calories: 135, protein: 4.5, carbs: 27, fat: 1 },
+  { name: 'Pan integral', portion: '1 rebanada', calories: 80, protein: 4, carbs: 14, fat: 1.2 },
+  { name: 'Pasta cocida', portion: '1 taza', calories: 220, protein: 8, carbs: 43, fat: 1.3 },
+  { name: 'Camote cocido', portion: '½ taza', calories: 90, protein: 2, carbs: 21, fat: 0.1 },
+  { name: 'Elote cocido', portion: '½ taza de granos', calories: 77, protein: 2.5, carbs: 17, fat: 1.2 },
+  { name: 'Nopales cocidos', portion: '1 taza', calories: 22, protein: 1.5, carbs: 4, fat: 0.1 },
+  { name: 'Jitomate', portion: '1 pieza mediana', calories: 22, protein: 1.1, carbs: 4.8, fat: 0.2 },
+  { name: 'Pepino', portion: '1 taza', calories: 16, protein: 0.7, carbs: 3.8, fat: 0.1 },
+  { name: 'Zanahoria', portion: '1 pieza mediana', calories: 25, protein: 0.6, carbs: 6, fat: 0.1 },
+  { name: 'Brócoli cocido', portion: '1 taza', calories: 55, protein: 3.7, carbs: 11.2, fat: 0.6 },
+  { name: 'Espinaca cocida', portion: '½ taza', calories: 21, protein: 2.7, carbs: 3.4, fat: 0.2 },
+  { name: 'Mango', portion: '1 taza en cubos', calories: 99, protein: 1.4, carbs: 25, fat: 0.6 },
+  { name: 'Papaya', portion: '1 taza en cubos', calories: 62, protein: 0.7, carbs: 16, fat: 0.4 },
+  { name: 'Fresas', portion: '1 taza', calories: 49, protein: 1, carbs: 12, fat: 0.5 },
+  { name: 'Piña', portion: '1 taza en cubos', calories: 82, protein: 0.9, carbs: 21.6, fat: 0.2 },
+  { name: 'Atún en agua', portion: '½ lata escurrida (65 g)', calories: 75, protein: 17, carbs: 0, fat: 0.5 },
+  { name: 'Salmón cocido', portion: '100 g', calories: 206, protein: 22, carbs: 0, fat: 12 },
+  { name: 'Carne de res cocida', portion: '100 g', calories: 217, protein: 26, carbs: 0, fat: 12 },
+  { name: 'Carne de cerdo cocida', portion: '100 g', calories: 242, protein: 27, carbs: 0, fat: 14 },
+  { name: 'Queso Oaxaca', portion: '30 g', calories: 90, protein: 6, carbs: 1, fat: 7 },
+  { name: 'Requesón', portion: '½ taza', calories: 110, protein: 14, carbs: 5, fat: 3 },
+  { name: 'Frijoles refritos', portion: '½ taza', calories: 120, protein: 6, carbs: 18, fat: 3 },
+  { name: 'Lentejas cocidas', portion: '½ taza', calories: 115, protein: 9, carbs: 20, fat: 0.4 },
+  { name: 'Tamal de elote', portion: '1 pieza mediana', calories: 230, protein: 5, carbs: 38, fat: 7 },
+  { name: 'Taco al pastor', portion: '1 taco mediano', calories: 150, protein: 9, carbs: 14, fat: 7 },
+  { name: 'Quesadilla de queso', portion: '1 pieza mediana', calories: 280, protein: 12, carbs: 28, fat: 13 },
+  { name: 'Enchiladas de pollo', portion: '2 piezas', calories: 390, protein: 25, carbs: 35, fat: 17 },
+  { name: 'Sopa de verduras', portion: '1 taza', calories: 80, protein: 3, carbs: 14, fat: 2 },
+  { name: 'Agua de jamaica endulzada', portion: '1 vaso (240 ml)', calories: 90, protein: 0, carbs: 23, fat: 0 },
+  { name: 'Café con leche', portion: '1 taza (240 ml)', calories: 55, protein: 3, carbs: 6, fat: 2 }
 ];
 function potatoCalories() { return 161; }
 const today = () => new Date().toLocaleDateString('en-CA');
@@ -35,11 +67,11 @@ const safeWrite = (key: string, value: unknown): boolean => {
 const csvCell = (value: unknown): string => {
   let text = String(value ?? '');
   // Evita que hojas de cálculo interpreten texto aportado por el usuario como fórmulas.
-  if (/^[\\s]*[=+\\-@]/.test(text)) text = "'" + text;
+  if (/^[\s]*[=+\-@]/.test(text)) text = "'" + text;
   return '"' + text.replace(/"/g, '""') + '"';
 };
 const downloadCsv = (rows: unknown[][], filename: string): void => {
-  const csv = '\\uFEFF' + rows.map(row => row.map(csvCell).join(',')).join('\\r\\n');
+  const csv = '\uFEFF' + rows.map(row => row.map(csvCell).join(',')).join('\r\n');
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
   const link = document.createElement('a');
   link.href = url;
@@ -74,6 +106,7 @@ export default function App() {
   const [historyDate, setHistoryDate] = useState('');
   const [historyType, setHistoryType] = useState('Todas');
   const [customName, setCustomName] = useState('');
+  const [customPortion, setCustomPortion] = useState('1 porción (especificar)');
   const [customCalories, setCustomCalories] = useState('');
   const [customProtein, setCustomProtein] = useState('');
   const [customCarbs, setCustomCarbs] = useState('');
@@ -149,9 +182,11 @@ export default function App() {
       return;
     }
     const [calories, protein, carbs, fat] = values;
-    const item: Food = { name, portion: 'Porción personalizada', calories, protein, carbs, fat };
+    const portion = customPortion.trim();
+    if (!portion) { alert('Describe la cantidad de referencia, por ejemplo: 1 taza o 100 g.'); return; }
+    const item: Food = { name, portion, calories, protein, carbs, fat };
     setCustomFoods(current => [...current.filter(f => f.name.toLowerCase() !== name.toLowerCase()), item]);
-    setCustomName(''); setCustomCalories(''); setCustomProtein(''); setCustomCarbs(''); setCustomFat(''); setShowCustom(false); setQuery('');
+    setCustomName(''); setCustomPortion('1 porción (especificar)'); setCustomCalories(''); setCustomProtein(''); setCustomCarbs(''); setCustomFat(''); setShowCustom(false); setQuery('');
   };
   const exportBackup = () => {
     const payload = { app: 'CaloriApp', version: 1, exportedAt: new Date().toISOString(), meals, favorites, customFoods };
@@ -244,6 +279,6 @@ export default function App() {
     <nav className="mobile-nav">{nav.map(([label,Icon])=><button key={label} className={activeTab===label?'mobile-nav-item active':'mobile-nav-item'} onClick={()=>setActiveTab(label)}><Icon size={19}/><span>{label}</span></button>)}</nav>
     {editingMeal&&<div className="modal-backdrop" onClick={()=>setEditingMeal(null)}><div className="modal edit-meal-modal" onClick={e=>e.stopPropagation()}><div className="modal-head"><div><span className="eyebrow">TU HISTORIAL</span><h2>Editar registro</h2></div><button className="close-btn" onClick={()=>setEditingMeal(null)}><X/></button></div><label className="field-label">Nombre del alimento</label><input className="form-input" value={editName} onChange={e=>setEditName(e.target.value)}/><label className="field-label">Tipo de comida</label><select value={editType} onChange={e=>setEditType(e.target.value)}><option>Desayuno</option><option>Colación</option><option>Comida</option><option>Cena</option></select><label className="field-label">Porción / cantidad</label><input className="form-input" value={editPortion} onChange={e=>setEditPortion(e.target.value)}/><div className="macro-inputs edit-macros"><div><label className="field-label">Calorías (kcal)</label><input className="form-input" type="number" min="0" step="any" value={editCalories} onChange={e=>setEditCalories(e.target.value)}/></div><div><label className="field-label">Proteína (g)</label><input className="form-input" type="number" min="0" step="any" value={editProtein} onChange={e=>setEditProtein(e.target.value)}/></div><div><label className="field-label">Carbohidratos (g)</label><input className="form-input" type="number" min="0" step="any" value={editCarbs} onChange={e=>setEditCarbs(e.target.value)}/></div><div><label className="field-label">Grasas (g)</label><input className="form-input" type="number" min="0" step="any" value={editFat} onChange={e=>setEditFat(e.target.value)}/></div></div><button className="primary-btn save-food-btn" disabled={!editName.trim()||!editPortion.trim()} onClick={saveMealEdit}>Guardar cambios</button><p className="disclaimer">Los cambios se guardan en este dispositivo. Los datos nutricionales siguen siendo aproximados.</p></div></div>}
     {showAdd&&<div className="modal-backdrop" onClick={()=>setShowAdd(false)}><div className="modal" onClick={e=>e.stopPropagation()}><div className="modal-head"><div><span className="eyebrow">AGREGA A TU DÍA</span><h2>Registrar alimento</h2></div><button className="close-btn" onClick={()=>setShowAdd(false)}><X/></button></div><label className="field-label">Tipo de comida</label><select value={mealType} onChange={e=>setMealType(e.target.value)}><option>Desayuno</option><option>Colación</option><option>Comida</option><option>Cena</option></select><label className="field-label">Cantidad de porciones</label><input className="form-input portion-input" type="number" min="0.25" max="20" step="0.25" value={portionCount} onChange={e=>setPortionCount(e.target.value)} /><p className="portion-hint">Los valores nutricionales se multiplican según la cantidad indicada.</p><label className="field-label">Buscar alimento</label><div className="search-box"><Search size={17}/><input autoFocus placeholder="Ej. manzana, huevo, arroz..." value={query} onChange={e=>setQuery(e.target.value)}/></div><div className="modal-results">{results.map(f=><button className="food-result" key={f.name} onClick={()=>addFood(f)}><span>🍽️</span><div><b>{f.name}</b><small>{f.portion}</small></div><strong>{f.calories} kcal</strong><Plus size={16}/></button>)}</div><div className="photo-area"><Camera size={19}/><div><b>¿Quieres usar una fotografía?</b><small>Por ahora puedes seleccionar una foto; el reconocimiento automático se añadirá en otra etapa.</small><input type="file" accept="image/*" capture="environment" onChange={e=>setPhotoName(e.target.files?.[0]?.name||'')}/>{photoName&&<small>Imagen seleccionada: {photoName}</small>}</div></div><p className="disclaimer">Los valores son aproximados y no representan una meta nutricional personal.</p></div></div>}
-    {showCustom&&<div className="modal-backdrop" onClick={()=>setShowCustom(false)}><div className="modal custom-modal" onClick={e=>e.stopPropagation()}><div className="modal-head"><div><span className="eyebrow">TU CATÁLOGO</span><h2>Crear alimento</h2></div><button className="close-btn" onClick={()=>setShowCustom(false)}><X/></button></div><label className="field-label">Nombre del alimento</label><input className="form-input" value={customName} onChange={e=>setCustomName(e.target.value)} placeholder="Ej. Sopa de verduras"/><label className="field-label">Calorías aproximadas por porción</label><input className="form-input" type="number" min="0" value={customCalories} onChange={e=>setCustomCalories(e.target.value)} placeholder="Ej. 120"/><div className="macro-inputs"><div><label className="field-label">Proteína (g)</label><input className="form-input" type="number" min="0" value={customProtein} onChange={e=>setCustomProtein(e.target.value)} placeholder="0"/></div><div><label className="field-label">Carbohidratos (g)</label><input className="form-input" type="number" min="0" value={customCarbs} onChange={e=>setCustomCarbs(e.target.value)} placeholder="0"/></div><div><label className="field-label">Grasas (g)</label><input className="form-input" type="number" min="0" value={customFat} onChange={e=>setCustomFat(e.target.value)} placeholder="0"/></div></div><button className="primary-btn save-food-btn" disabled={!customName.trim()||customCalories===''||Number(customCalories)<0} onClick={saveCustomFood}><Plus size={17}/> Guardar alimento</button><p className="disclaimer">Introduce datos aproximados de una porción. Puedes modificarlos creando de nuevo el alimento.</p></div></div>}
+    {showCustom&&<div className="modal-backdrop" onClick={()=>setShowCustom(false)}><div className="modal custom-modal" onClick={e=>e.stopPropagation()}><div className="modal-head"><div><span className="eyebrow">TU CATÁLOGO</span><h2>Crear alimento</h2></div><button className="close-btn" onClick={()=>setShowCustom(false)}><X/></button></div><label className="field-label">Nombre del alimento</label><input className="form-input" value={customName} onChange={e=>setCustomName(e.target.value)} placeholder="Ej. Sopa de verduras"/><label className="field-label">Cantidad de referencia</label><input className="form-input" value={customPortion} onChange={e=>setCustomPortion(e.target.value)} placeholder="Ej. 1 taza, 100 g o 1 pieza"/><label className="field-label">Calorías aproximadas para esa cantidad</label><input className="form-input" type="number" min="0" value={customCalories} onChange={e=>setCustomCalories(e.target.value)} placeholder="Ej. 120"/><div className="macro-inputs"><div><label className="field-label">Proteína (g)</label><input className="form-input" type="number" min="0" value={customProtein} onChange={e=>setCustomProtein(e.target.value)} placeholder="0"/></div><div><label className="field-label">Carbohidratos (g)</label><input className="form-input" type="number" min="0" value={customCarbs} onChange={e=>setCustomCarbs(e.target.value)} placeholder="0"/></div><div><label className="field-label">Grasas (g)</label><input className="form-input" type="number" min="0" value={customFat} onChange={e=>setCustomFat(e.target.value)} placeholder="0"/></div></div><button className="primary-btn save-food-btn" disabled={!customName.trim()||!customPortion.trim()||customCalories===''||Number(customCalories)<0} onClick={saveCustomFood}><Plus size={17}/> Guardar alimento</button><p className="disclaimer">Introduce datos aproximados de una porción. Puedes modificarlos creando de nuevo el alimento.</p></div></div>}
   </div>;
 }
