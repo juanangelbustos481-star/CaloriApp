@@ -28,3 +28,13 @@
 .photo-preview{display:flex;flex-direction:column;gap:8px;margin-top:8px;max-width:100%}
 .photo-preview img{display:block;width:100%;max-width:260px;max-height:220px;object-fit:contain;object-position:left center;border:1px solid #dce6d5;border-radius:10px;background:#fff}
 .photo-preview .outline-btn{align-self:flex-start;padding:7px 10px;font-size:11px}
+
+.photo-results{display:flex;flex-direction:column;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #dce6d5}
+.photo-results> b{font-size:12px;color:#425b3e}
+.photo-result{display:flex;flex-direction:column;gap:7px;padding:12px;background:#fff;border:1px solid #e3eadc;border-radius:11px}
+.photo-result .field-label{margin:0}
+.photo-result .form-input{min-width:0}
+.photo-result small{font-size:10px;line-height:1.5;color:#788774}
+.photo-result .outline-btn{align-self:flex-start;padding:8px 11px;font-size:11px}
+.photo-result .macro-inputs{grid-template-columns:1fr 1fr}
+.photo-preview .primary-btn{align-self:flex-start}
