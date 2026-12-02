@@ -566,7 +566,7 @@ export default function App() {
       } catch {
         results.push({label:'Generación de archivos',status:'error',detail:'No se pudo preparar un archivo descargable en este navegador.'});
       }
-      if(!isSupabaseConfigured) {
+      if(!isSupabaseConfigured || !supabase) {
         results.push({label:'Supabase',status:'warning',detail:'No está configurado. Los registros locales y los respaldos JSON siguen disponibles.'});
       } else if(!online) {
         results.push({label:'Supabase',status:'warning',detail:'No se comprobó porque el dispositivo aparece sin conexión.'});
