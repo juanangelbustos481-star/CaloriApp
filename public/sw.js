@@ -1,4 +1,4 @@
-const CACHE = 'caloriapp-shell-v3';
+const CACHE = 'caloriapp-shell-v4';
 const CORE = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
