@@ -19,7 +19,7 @@ Aplicación web progresiva para consultar información nutricional aproximada y 
 - React + TypeScript + Vite
 - Lucide React
 - Web App Manifest y Service Worker
-- Almacenamiento local del navegador (localStorage)
+- Almacenamiento local del navegador (localStorage)\n- Supabase Auth y PostgreSQL con Row Level Security (sincronización opcional)
 
 ## Requisitos
 - Node.js 20 o superior
@@ -41,7 +41,7 @@ npm run preview
 Publica el sitio mediante HTTPS. Después abre la dirección en Chrome y utiliza el menú del navegador para seleccionar **Instalar aplicación** o **Agregar a pantalla de inicio**. La opción de instalación automática aparece cuando el navegador cumple sus criterios.
 
 ## Alcance de esta versión
-Esta es una primera versión funcional de interfaz y registro local. El catálogo contiene valores de ejemplo aproximados; no sustituye una base de datos nutricional verificada ni orientación profesional. La selección de una fotografía todavía no identifica automáticamente los alimentos. El reconocimiento por imagen, cuentas, sincronización entre dispositivos y backend se implementarán en etapas posteriores.
+Esta es una primera versión funcional de interfaz y registro local. El catálogo contiene valores de ejemplo aproximados; no sustituye una base de datos nutricional verificada ni orientación profesional. La selección de una fotografía todavía no identifica automáticamente los alimentos. El reconocimiento por imagen y los servicios de servidor se encuentran preparados en etapas posteriores. Las cuentas y la sincronización opcional requieren conectar un proyecto propio de Supabase siguiendo la Etapa 18.
 
 Los datos guardados en localStorage permanecen en el navegador/dispositivo donde se registraron y pueden perderse si se borran los datos del navegador. Se recomienda descargar periódicamente un respaldo JSON y conservarlo en un lugar seguro. La restauración reemplaza los registros, favoritos y alimentos personalizados actuales después de pedir confirmación.\n\nLos valores nutricionales son aproximados y pueden variar según la preparación y el tamaño de la porción. La aplicación es una herramienta informativa de registro; no establece objetivos nutricionales ni sustituye orientación profesional. Los datos de cada dispositivo no se sincronizan automáticamente con otros equipos.
 
@@ -231,3 +231,28 @@ El uso del análisis puede generar cargos en la cuenta del proveedor de IA. La c
 - Los recordatorios se guardan localmente en `caloriapp-reminders` y se incluyen en el respaldo JSON versión 7. Los respaldos anteriores se siguen aceptando y comienzan con una lista de recordatorios vacía.
 - La comprobación se realiza mientras la aplicación permanece abierta o ejecutándose en segundo plano en la pestaña. Al cerrar completamente la app o el navegador, los avisos no se ejecutan; para notificaciones fiables con la app cerrada se necesita un servicio push de servidor.
 - La aplicación evita repetir el mismo aviso más de una vez al día por recordatorio en el mismo navegador.
+
+
+## Etapa 18: cuentas opcionales y respaldo privado en la nube
+
+- Se agregó una pestaña **Nube** con acceso mediante enlace mágico enviado por correo; CaloriApp no solicita ni almacena contraseñas.
+- Se incorporó el cliente oficial de Supabase y la autenticación conserva la sesión en el navegador.
+- La sincronización es manual: **Guardar respaldo** sube una copia completa de los datos del dispositivo y **Restaurar desde la nube** descarga la copia después de pedir confirmación. No se sincroniza ni sobrescribe información automáticamente.
+- Cada cuenta tiene una sola fila en `public.user_app_data`. La migración `supabase/migrations/202612020001_cloud_sync.sql` habilita Row Level Security (RLS) y permite a cada usuario consultar, insertar y actualizar únicamente su propia fila.
+- El respaldo JSON ahora es versión 8 e incluye el historial de análisis fotográficos (resultados y estimaciones, no imágenes originales). La importación sigue aceptando respaldos anteriores.
+- Los datos locales siguen funcionando sin Supabase. La cuenta y la nube son opcionales; conserva también un respaldo JSON independiente.
+- La nube contiene registros de alimentos, favoritos, alimentos personalizados, resultados de fotos, agua, recetas favoritas, listas, plan semanal, preferencias y recordatorios. No se guardan imágenes originales ni conversaciones del asistente.
+
+### Configurar Supabase
+
+1. Crea un proyecto en Supabase y abre **SQL Editor**.
+2. Copia y ejecuta el contenido de `supabase/migrations/202612020001_cloud_sync.sql`.
+3. En **Project Settings → API**, copia la Project URL y la Publishable key (o la clave anon heredada).
+4. En el despliegue de Vercel agrega estas variables públicas de cliente:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_PUBLISHABLE_KEY`
+5. En **Authentication → URL Configuration**, registra la URL de CaloriApp como Site URL y Redirect URL.
+6. Vuelve a desplegar. En desarrollo local, crea `.env.local` usando `.env.example` como guía y reinicia Vite.
+7. Abre CaloriApp → **Nube**, solicita el enlace por correo y ábrelo en el mismo navegador. Después puedes guardar o restaurar una copia.
+
+**Seguridad:** nunca uses la clave `service_role` en el navegador, en GitHub ni en una variable `VITE_`. La Publishable/anon key está diseñada para el cliente y la protección real de las filas depende de RLS. No desactives RLS. Configura límites de autenticación y correo en Supabase. La sincronización envía información personal de los registros a un servicio externo y solo ocurre al pulsar el botón; úsala únicamente si estás de acuerdo con ese almacenamiento y con ayuda de una persona adulta de confianza. La política RLS evita que una cuenta lea la fila de otra, pero no sustituye la seguridad de la cuenta de correo ni una copia de respaldo adicional.
