@@ -73,3 +73,21 @@ Los datos guardados en localStorage permanecen en el navegador/dispositivo donde
 - Se validan el tipo de archivo y un tamaño máximo de 10 MB.
 - La vista previa se mantiene local en la sesión; no se sube a un servidor ni se guarda en los registros.
 - El reconocimiento automático y la estimación asistida todavía no están activos; requerirán integrar un servicio de análisis de imágenes de forma segura, sin exponer claves privadas en el navegador.
+
+
+## Etapa 4: análisis inteligente de fotografías
+
+- Se agregó una función de servidor en `api/analyze-food.js` para analizar una imagen con un modelo de visión.
+- El navegador reduce la imagen antes de enviarla y solo la transmite cuando la persona pulsa **Identificar alimentos**.
+- El servidor usa la variable privada `OPENAI_API_KEY`; la clave nunca se coloca en el código del navegador.
+- La respuesta propone alimentos, porciones y estimaciones de energía y macronutrientes. La interfaz permite editar los resultados y agregarlos individualmente al registro.
+- Las imágenes no se guardan en el servidor ni en el historial de CaloriApp.
+- Las cantidades y nutrientes son estimaciones visuales. La persona debe revisarlas; no se deben tratar como mediciones exactas ni como metas alimentarias.
+
+### Configuración del servicio
+
+Esta ruta de servidor está preparada para despliegue en Vercel. En el proyecto de Vercel, agrega la variable de entorno `OPENAI_API_KEY` en **Settings → Environment Variables** y vuelve a desplegar. No uses variables con prefijo `VITE_` para secretos ni pegues la clave en archivos del repositorio.
+
+Para desarrollo local con las funciones de Vercel, utiliza `npx vercel dev` después de vincular el proyecto y configurar la variable en el entorno local de Vercel. El comando `npm run dev` de Vite por sí solo no ejecuta la función `/api`.
+
+El uso del análisis puede generar cargos en la cuenta del proveedor de IA. Configura límites de uso y supervisa el consumo antes de publicar la función. La función devuelve errores si falta la clave o si el servicio no está disponible.
