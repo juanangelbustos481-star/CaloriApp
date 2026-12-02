@@ -17,10 +17,10 @@ const foods: Food[] = [
   { name: 'Frijoles de olla', portion: '½ taza', calories: 114, protein: 7.5, carbs: 20, fat: 0.5 },
   { name: 'Leche entera', portion: '1 taza', calories: 149, protein: 7.7, carbs: 11.7, fat: 7.9 },
   { name: 'Naranja', portion: '1 pieza mediana', calories: 62, protein: 1.2, carbs: 15.4, fat: 0.2 },
-  { name: 'Papa cocida', portion: '1 pieza mediana', calories:  картоCalories(), protein: 4, carbs: 37, fat: 0.2 },
+  { name: 'Papa cocida', portion: '1 pieza mediana', calories:  potatoCalories(), protein: 4, carbs: 37, fat: 0.2 },
   { name: 'Queso panela', portion: '40 g', calories: 104, protein: 8, carbs: 1, fat: 7 }
 ];
-function картоCalories() { return 161; }
+function potatoCalories() { return 161; }
 const today = () => new Date().toLocaleDateString('en-CA');
 const safeRead = <T,>(key: string, fallback: T): T => { try { const value = localStorage.getItem(key); return value ? JSON.parse(value) as T : fallback; } catch { return fallback; } };
 
