@@ -42,7 +42,7 @@ npm run preview
 Publica el sitio mediante HTTPS. Después abre la dirección en Chrome y utiliza el menú del navegador para seleccionar **Instalar aplicación** o **Agregar a pantalla de inicio**. La opción de instalación automática aparece cuando el navegador cumple sus criterios.
 
 ## Alcance de esta versión
-Esta es una primera versión funcional de interfaz y registro local. El catálogo contiene valores de ejemplo aproximados; no sustituye una base de datos nutricional verificada ni orientación profesional. La selección de una fotografía todavía no identifica automáticamente los alimentos. El reconocimiento por imagen y los servicios de servidor se encuentran preparados en etapas posteriores. Las cuentas y la sincronización opcional requieren conectar un proyecto propio de Supabase siguiendo la Etapa 18.
+CaloriApp incluye registro local, análisis visual opcional, asistente educativo y herramientas de planificación. El análisis fotográfico y el asistente requieren configurar el servicio de servidor y su clave privada. Los valores del catálogo y del análisis visual son aproximados; no sustituyen una base nutricional verificada ni orientación profesional. Las cuentas y la sincronización opcional requieren conectar un proyecto propio de Supabase siguiendo la Etapa 18.
 
 Los datos guardados en localStorage permanecen en el navegador/dispositivo donde se registraron y pueden perderse si se borran los datos del navegador. Se recomienda descargar periódicamente un respaldo JSON y conservarlo en un lugar seguro. La restauración reemplaza los registros, favoritos y alimentos personalizados actuales después de pedir confirmación.
 
