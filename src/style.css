@@ -118,3 +118,48 @@
 .water-entry small{font-size:10px;color:#929d8e}
 .water-note{margin:18px 0 0;padding:13px;border-radius:10px;background:#f7f8f4;color:#849080;font-size:10px;line-height:1.6}
 @media(max-width:560px){.water-summary{padding:18px}.water-summary strong{font-size:26px}.water-custom-row>div{flex-direction:column}.water-custom-row .form-input{max-width:none}.water-custom-row .primary-btn{justify-content:center}.water-history-heading{align-items:flex-start}.water-quick-actions .outline-btn{flex:1;justify-content:center}}
+
+
+.calendar-page{max-width:1050px}
+.calendar-heading{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+.calendar-heading h3{margin:0 0 5px}
+.calendar-heading p{margin:0;color:#879283;font-size:12px;line-height:1.5}
+.calendar-heading-icon{width:46px;height:46px;border-radius:14px;background:#eff5e8;color:#679348;display:grid;place-items:center;flex-shrink:0}
+.calendar-month-bar{display:flex;align-items:center;gap:10px;margin:8px 0 16px}
+.calendar-month-bar h4{font:800 17px Manrope;text-transform:capitalize;color:#354b35;margin:0 auto 0 2px}
+.calendar-arrow{width:35px;height:35px;border:1px solid #e8eee3;background:#fff;border-radius:10px;color:#5f7957;display:grid;place-items:center;cursor:pointer}
+.calendar-arrow:hover,.calendar-today-btn:hover{background:#eff6e8}
+.calendar-today-btn{border:1px solid #dce8d3;background:#f7faf3;color:#5d8347;border-radius:9px;padding:8px 12px;font-size:11px;font-weight:700;cursor:pointer}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.calendar-weekday{text-align:center;color:#9aa394;font-size:10px;font-weight:700;padding:8px 0}
+.calendar-day{min-height:76px;border:1px solid #edf0e9;background:#fff;border-radius:10px;padding:8px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;cursor:pointer;color:#425341}
+.calendar-day:hover{border-color:#bdd4ae;background:#f9fcf6}
+.calendar-day>span{font-size:13px;font-weight:700}
+.calendar-day.outside{background:#fafbf9;color:#c0c8bc}
+.calendar-day.selected{border:2px solid #76a257;background:#f1f7eb;padding:7px}
+.calendar-day.is-today>span{color:#5b923d}
+.calendar-day small{display:flex;flex-direction:column;gap:3px;font-size:9px;line-height:1.2}
+.calendar-day small i{font-style:normal;color:#668e4e;white-space:nowrap}
+.calendar-legend{display:flex;gap:17px;flex-wrap:wrap;margin:13px 0 18px;color:#879283;font-size:10px}
+.calendar-legend span{display:flex;align-items:center;gap:6px}
+.legend-meal,.legend-water{width:8px;height:8px;border-radius:50%;background:#83a967}
+.legend-water{background:#65a9bd}
+.calendar-month-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:15px;border-radius:12px;background:#f7f9f4;margin-bottom:22px}
+.calendar-month-summary>div{display:flex;flex-direction:column;gap:4px}
+.calendar-month-summary b{font:800 19px Manrope;color:#45613e}
+.calendar-month-summary small{font-size:10px;color:#8a9685}
+.calendar-selected-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.calendar-selected-heading h4{font:700 15px Manrope;text-transform:capitalize;color:#354b35;margin:0 0 4px}
+.calendar-selected-heading p{font-size:10px;color:#8a9685;margin:0}
+.calendar-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.calendar-detail-card{border:1px solid #edf0e9;border-radius:12px;padding:14px;min-width:0}
+.calendar-detail-card h5{display:flex;align-items:center;gap:7px;font:700 12px Manrope;color:#506a49;margin:0 0 10px}
+.calendar-detail-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid #f0f2ed}
+.calendar-detail-row>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.calendar-detail-row b{font-size:11px;color:#4b5d48}
+.calendar-detail-row small{font-size:9px;color:#909b8d;line-height:1.4}
+.calendar-detail-row strong{font-size:10px;color:#6d895b;white-space:nowrap}
+.calendar-empty{font-size:10px;color:#9aa394;line-height:1.5}
+.calendar-water-total{border-top:1px solid #edf0e9;padding-top:10px;text-align:right;color:#438ba0;font-size:11px;font-weight:700}
+@media(max-width:700px){.calendar-day{min-height:62px;padding:6px;gap:5px}.calendar-day.selected{padding:5px}.calendar-day small{font-size:8px}.calendar-detail-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.calendar-grid{gap:3px}.calendar-day{min-height:54px;padding:4px;border-radius:7px}.calendar-day.selected{padding:3px}.calendar-day>span{font-size:11px}.calendar-day small{font-size:7px}.calendar-month-summary{padding:11px;gap:6px}.calendar-month-summary b{font-size:15px}.calendar-month-summary small{font-size:9px}.calendar-month-bar{gap:6px}}
