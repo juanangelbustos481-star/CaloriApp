@@ -226,7 +226,7 @@ export default function App() {
         if (localStorage.getItem(firedKey)==='1') return;
         try {
           new Notification('CaloriApp · '+reminder.label,{body:'Es el horario que configuraste. Puedes abrir CaloriApp cuando te venga bien.',icon:'/icon.svg',tag:firedKey});
-          setActivityNotices(current=>[{id:Date.now()+reminder.id,type:'info',title:'Recordatorio enviado',message:reminder.label+' · '+reminder.time,date:now.toISOString(),read:false},...current].slice(0,100));
+          setActivityNotices(current=>[{id:Date.now()+reminder.id,type:'info' as const,title:'Recordatorio enviado',message:reminder.label+' · '+reminder.time,date:now.toISOString(),read:false},...current].slice(0,100));
           localStorage.setItem(firedKey,'1');
         } catch (error) { console.warn('No se pudo mostrar el recordatorio:',error); }
       });
