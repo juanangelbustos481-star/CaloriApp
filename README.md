@@ -220,3 +220,14 @@ El uso del análisis puede generar cargos en la cuenta del proveedor de IA. La c
 - Desglosa los registros por desayuno, colación, comida y cena.
 - Permite descargar un CSV con la comparación mensual.
 - Las estadísticas son descriptivas: no establecen objetivos, límites ni calificaciones de alimentación.
+
+
+## Etapa 17: recordatorios locales configurables
+
+- Nueva pestaña **Recordatorios** para crear hasta 20 avisos diarios con nombre y hora local del dispositivo.
+- Incluye ideas rápidas para registrar una comida, hacer una pausa para tomar agua o revisar el menú semanal.
+- Cada aviso se puede activar, pausar o eliminar individualmente.
+- La app solicita permiso de notificaciones solo después de que la persona pulsa el botón correspondiente; no solicita permiso automáticamente al abrir.
+- Los recordatorios se guardan localmente en `caloriapp-reminders` y se incluyen en el respaldo JSON versión 7. Los respaldos anteriores se siguen aceptando y comienzan con una lista de recordatorios vacía.
+- La comprobación se realiza mientras la aplicación permanece abierta o ejecutándose en segundo plano en la pestaña. Al cerrar completamente la app o el navegador, los avisos no se ejecutan; para notificaciones fiables con la app cerrada se necesita un servicio push de servidor.
+- La aplicación evita repetir el mismo aviso más de una vez al día por recordatorio en el mismo navegador.
