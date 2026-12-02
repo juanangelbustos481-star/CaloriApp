@@ -210,3 +210,13 @@ El uso del análisis puede generar cargos en la cuenta del proveedor de IA. La c
 - El respaldo JSON se actualiza a versión 6 e incluye las preferencias. Los respaldos anteriores siguen siendo compatibles y se importan con preferencias vacías.
 - Se pueden quitar preferencias individualmente o borrar todo el perfil desde el panel.
 - **Límite importante:** el filtro es orientativo, no garantiza que una receta sea segura, no detecta contaminación cruzada y no reemplaza etiquetas, fabricantes ni asesoría profesional. No debe usarse como único control ante una alergia.
+
+
+## Etapa 16: estadísticas comparativas y reportes
+
+- La pestaña **Progreso** permite elegir el mes que se desea consultar.
+- Compara el mes elegido con el mes calendario anterior: registros de alimentos, días con actividad y agua registrada.
+- Conserva la gráfica de actividad de los últimos siete días y añade el resumen de agua registrado en ese periodo.
+- Desglosa los registros por desayuno, colación, comida y cena.
+- Permite descargar un CSV con la comparación mensual.
+- Las estadísticas son descriptivas: no establecen objetivos, límites ni calificaciones de alimentación.
