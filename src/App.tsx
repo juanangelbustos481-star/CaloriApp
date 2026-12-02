@@ -106,9 +106,19 @@ export default function App() {
   };
   const toggleFavorite = (name: string) => setFavorites(current => current.includes(name) ? current.filter(item => item !== name) : [...current, name]);
   const saveCustomFood = () => {
-    const name = customName.trim(), calories = Number(customCalories);
-    if (!name || customCalories === '' || !Number.isFinite(calories) || calories < 0) return;
-    const item: Food = { name, portion: 'Porción personalizada', calories, protein: Number(customProtein) || 0, carbs: Number(customCarbs) || 0, fat: Number(customFat) || 0 };
+    const name = customName.trim();
+    const rawValues = [customCalories, customProtein, customCarbs, customFat];
+    if (!name || customCalories.trim() === '') {
+      alert('Escribe el nombre del alimento y sus calorías aproximadas.');
+      return;
+    }
+    const values = rawValues.map(value => value.trim() === '' ? 0 : Number(value));
+    if (values.some(value => !Number.isFinite(value) || value < 0)) {
+      alert('Revisa los datos nutricionales: deben ser números iguales o mayores que cero.');
+      return;
+    }
+    const [calories, protein, carbs, fat] = values;
+    const item: Food = { name, portion: 'Porción personalizada', calories, protein, carbs, fat };
     setCustomFoods(current => [...current.filter(f => f.name.toLowerCase() !== name.toLowerCase()), item]);
     setCustomName(''); setCustomCalories(''); setCustomProtein(''); setCustomCarbs(''); setCustomFat(''); setShowCustom(false); setQuery('');
   };
