@@ -101,3 +101,13 @@ El uso del análisis puede generar cargos en la cuenta del proveedor de IA. La c
 - Por privacidad y espacio, las fotografías originales no se guardan: solo se conservan los resultados textuales del análisis.
 - Los registros se almacenan en el dispositivo mediante la clave `caloriapp-photo-history`; no se sincronizan entre dispositivos.
 - La cantidad estimada puede expresarse en gramos, mililitros o medidas caseras y se puede corregir antes de agregar el alimento.
+
+
+## Etapa 6: cantidades editables y recálculo nutricional
+
+- El análisis visual ahora devuelve una cantidad numérica y una unidad: gramos (g), mililitros (ml), piezas o porción.
+- La pantalla permite modificar la cantidad estimada antes de agregar el alimento.
+- Al cambiar la cantidad, energía y macronutrientes se recalculan proporcionalmente respecto de la cantidad inicial estimada por la IA.
+- Se conserva la edición manual de los valores nutricionales por si la preparación real difiere de la estimación.
+- El servicio de análisis solicita valores correspondientes a la cantidad estimada visible y no presupone que todo alimento equivale a 100 g.
+- El cálculo proporcional es una aproximación matemática; no corrige diferencias de receta, densidad, ingredientes ocultos ni métodos de cocción.
