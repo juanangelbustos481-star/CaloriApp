@@ -80,3 +80,17 @@ test('el panel principal ofrece gráficas de actividad con rangos interactivos',
   assert.match(app, /Momentos registrados/);
   assert.match(app, /no una meta de alimentación/);
 });
+
+test('la revisión fotográfica permite corregir porción, observaciones y descartar detecciones', () => {
+  assert.match(app, /photoConfidenceLabel/);
+  assert.match(app, /Coincidencia visual poco clara; revisa el alimento/);
+  assert.match(app, /Descripción de la porción/);
+  assert.match(app, /updatePhotoResult\(index,'portion'/);
+  assert.match(app, /Observaciones de la estimación/);
+  assert.match(app, /updatePhotoResult\(index,'note'/);
+  assert.match(app, /removePhotoResult/);
+  assert.match(app, /Descartar/);
+  assert.match(app, /Agregar al registro/);
+  assert.match(app, /bitmap\.close\(\)/);
+  assert.match(app, /URL\.revokeObjectURL\(photoPreview\)/);
+});
