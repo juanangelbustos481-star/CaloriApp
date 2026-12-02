@@ -1,10 +1,21 @@
-const CACHE = 'caloriapp-v2';
+const CACHE = 'caloriapp-shell-v3';
 const CORE = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(CORE))
+      .then(async (cache) => {
+        await Promise.all(CORE.map(async (url) => {
+          try {
+            const response = await fetch(url, { cache: 'reload' });
+            if (response.ok && response.type === 'basic') {
+              await cache.put(url, response);
+            }
+          } catch {
+            // Un recurso opcional que falle no debe impedir instalar la PWA.
+          }
+        }));
+      })
       .then(() => self.skipWaiting())
   );
 });
@@ -20,6 +31,21 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+const isCacheableAppAsset = (url) => {
+  if (url.origin !== self.location.origin) return false;
+  if (url.pathname === '/api' || url.pathname.startsWith('/api/')) return false;
+  if (url.pathname === '/manifest.webmanifest' || url.pathname === '/icon.svg') return true;
+  return url.pathname.startsWith('/assets/');
+};
+
+const cacheSafeResponse = async (request, response) => {
+  if (!response || !response.ok || response.type !== 'basic') return;
+  const cacheControl = response.headers.get('Cache-Control') || '';
+  if (/no-store|private/i.test(cacheControl)) return;
+  const cache = await caches.open(CACHE);
+  await cache.put(request, response.clone());
+};
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
@@ -27,33 +53,32 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Para navegar, intenta obtener la versión más reciente y usa la app guardada si no hay red.
+  // El HTML se solicita primero a la red; la copia guardada sirve como respaldo.
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE).then((cache) => cache.put('/index.html', copy));
+        .then(async (response) => {
+          if (response.ok && response.type === 'basic') {
+            const cache = await caches.open(CACHE);
+            await cache.put('/index.html', response.clone());
           }
           return response;
         })
-        .catch(() => caches.match('/index.html').then((cached) => cached || caches.match('/')))
+        .catch(async () => (await caches.match('/index.html')) || (await caches.match('/')))
     );
     return;
   }
 
-  // Para archivos locales, prioriza la caché y guarda respuestas correctas.
+  // Solo se guardan archivos estáticos versionados de la propia aplicación.
+  // Nunca se cachean APIs, Supabase, OpenAI, Open Food Facts ni datos dinámicos.
+  if (!isCacheableAppAsset(url)) return;
+
   event.respondWith(
-    caches.match(request).then((cached) => {
+    caches.match(request).then(async (cached) => {
       if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response.ok && response.type === 'basic') {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put(request, copy));
-        }
-        return response;
-      });
+      const response = await fetch(request);
+      await cacheSafeResponse(request, response);
+      return response;
     })
   );
 });
