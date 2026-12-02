@@ -72,7 +72,7 @@ Los datos guardados en localStorage permanecen en el navegador/dispositivo donde
 - Se muestra una vista previa antes de continuar y se puede quitar la imagen.
 - Se validan el tipo de archivo y un tamaño máximo de 10 MB.
 - La vista previa se mantiene local en la sesión; no se sube a un servidor ni se guarda en los registros.
-- El reconocimiento automático y la estimación asistida todavía no están activos; requerirán integrar un servicio de análisis de imágenes de forma segura, sin exponer claves privadas en el navegador.
+- La vista previa se mantiene local hasta que la persona solicita el análisis. La etapa 4 agrega el envío explícito a un servicio de IA y la revisión de sus propuestas.
 
 
 ## Etapa 4: análisis inteligente de fotografías
@@ -81,7 +81,7 @@ Los datos guardados en localStorage permanecen en el navegador/dispositivo donde
 - El navegador reduce la imagen antes de enviarla y solo la transmite cuando la persona pulsa **Identificar alimentos**.
 - El servidor usa la variable privada `OPENAI_API_KEY`; la clave nunca se coloca en el código del navegador.
 - La respuesta propone alimentos, porciones y estimaciones de energía y macronutrientes. La interfaz permite editar los resultados y agregarlos individualmente al registro.
-- Las imágenes no se guardan en el servidor ni en el historial de CaloriApp.
+- CaloriApp no guarda las imágenes en su propio historial ni en una base de datos. Al solicitar el análisis, la imagen se transmite al proveedor de IA para procesarla y queda sujeta a sus políticas de tratamiento y retención.
 - Las cantidades y nutrientes son estimaciones visuales. La persona debe revisarlas; no se deben tratar como mediciones exactas ni como metas alimentarias.
 
 ### Configuración del servicio
@@ -90,4 +90,4 @@ Esta ruta de servidor está preparada para despliegue en Vercel. En el proyecto 
 
 Para desarrollo local con las funciones de Vercel, utiliza `npx vercel dev` después de vincular el proyecto y configurar la variable en el entorno local de Vercel. El comando `npm run dev` de Vite por sí solo no ejecuta la función `/api`.
 
-El uso del análisis puede generar cargos en la cuenta del proveedor de IA. Configura límites de uso y supervisa el consumo antes de publicar la función. La función devuelve errores si falta la clave o si el servicio no está disponible.
+El uso del análisis puede generar cargos en la cuenta del proveedor de IA. La configuración de la clave y la facturación debe gestionarla la persona adulta responsable del proyecto. Antes de publicar la función, configura límites de uso y protección contra solicitudes automatizadas en Vercel. No subas fotografías que incluyan rostros, documentos u otra información privada. La función devuelve errores si falta la clave o si el servicio no está disponible.
