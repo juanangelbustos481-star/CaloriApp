@@ -495,3 +495,58 @@ button:disabled{cursor:not-allowed}
   .activity-title-row{flex-direction:column;gap:3px}
   .activity-title-row time{order:1}
 }
+
+
+/* Etapa 25: configuración general y accesibilidad visual */
+.settings-heading-icon{background:#edf2fb;color:#637da9}
+.settings-section{margin-top:22px;padding-top:18px;border-top:1px solid #edf0e9}
+.settings-section-title h4{margin:0 0 5px;color:#435642;font:700 13px Manrope}
+.settings-section-title p{margin:0;color:#899487;font-size:10px;line-height:1.5}
+.settings-setting,.settings-toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid #f0f2ed}
+.settings-setting>div:first-child,.settings-toggle>span{display:flex;flex-direction:column;gap:4px}
+.settings-setting b,.settings-toggle b{color:#53664e;font-size:11px}
+.settings-setting small,.settings-toggle small{color:#929c8e;font-size:10px;line-height:1.5}
+.accent-options{display:flex;gap:9px;flex-wrap:wrap}
+.accent-choice{min-width:54px;display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid transparent;border-radius:9px;background:#fafbf8;padding:7px;cursor:pointer}
+.accent-choice>span{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 2px white,0 0 0 3px #e2e8dc}
+.accent-choice.selected{border-color:#cbdcbe;background:#f1f7ec}
+.accent-choice small{font-size:9px;color:#778372}
+.settings-toggle input{width:19px;height:19px;accent-color:#628e45;flex-shrink:0}
+.settings-reset{margin-top:12px;font-size:10px}
+.settings-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.settings-shortcuts>button{display:flex;align-items:center;gap:10px;min-width:0;padding:13px;border:1px solid #e9eee4;border-radius:11px;background:#fff;color:#71866a;text-align:left;cursor:pointer}
+.settings-shortcuts>button>span{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.settings-shortcuts b{color:#53664e;font-size:10px}
+.settings-shortcuts small{color:#929c8e;font-size:9px;line-height:1.4}
+.settings-shortcuts>button:hover{background:#f8faf5;border-color:#dce7d4}
+.settings-data-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+.settings-data-actions .outline-btn{margin:0;min-height:42px}
+.settings-privacy-note{margin-top:14px;padding:13px;border-radius:10px;background:#f5f8f1;color:#75866c}
+.settings-privacy-note b{font:700 10px Manrope}
+.settings-privacy-note p{margin:5px 0 0;font-size:9px;line-height:1.65}
+.accent-ocean .primary-btn,.accent-ocean .download-btn{background:#3f7f91;box-shadow:0 5px 13px #3f7f9120}
+.accent-ocean .primary-btn:hover,.accent-ocean .download-btn:hover{background:#326879}
+.accent-ocean .nav-item.active,.accent-ocean .nav-item:hover,.accent-ocean .mobile-nav-item.active{background:#eaf3f6;color:#3f7f91}
+.accent-ocean .brand-icon{background:#eaf3f6;color:#3f7f91}
+.accent-violet .primary-btn,.accent-violet .download-btn{background:#7864a8;box-shadow:0 5px 13px #7864a820}
+.accent-violet .primary-btn:hover,.accent-violet .download-btn:hover{background:#65528f}
+.accent-violet .nav-item.active,.accent-violet .nav-item:hover,.accent-violet .mobile-nav-item.active{background:#f1eef8;color:#7864a8}
+.accent-violet .brand-icon{background:#f1eef8;color:#7864a8}
+.accent-amber .primary-btn,.accent-amber .download-btn{background:#b88642;box-shadow:0 5px 13px #b8864220}
+.accent-amber .primary-btn:hover,.accent-amber .download-btn:hover{background:#9c6e31}
+.accent-amber .nav-item.active,.accent-amber .nav-item:hover,.accent-amber .mobile-nav-item.active{background:#fbf3e7;color:#a87936}
+.accent-amber .brand-icon{background:#fbf3e7;color:#a87936}
+.high-contrast{color:#17251a}
+.high-contrast .panel,.high-contrast .stat-card,.high-contrast .activity-item{border-color:#b6c2ae}
+.high-contrast .panel p,.high-contrast .settings-section-title p,.high-contrast .settings-toggle small,.high-contrast .settings-setting small{color:#596653}
+.high-contrast .nav-item,.high-contrast .mobile-nav-item{color:#4b5c47}
+.compact-mode .panel,.compact-mode .stat-card{padding:13px}
+.compact-mode .settings-section{margin-top:15px;padding-top:13px}
+.compact-mode .settings-setting,.compact-mode .settings-toggle{padding:10px 0}
+.compact-mode .meal-row{padding:7px 0}
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+@media(max-width:620px){
+  .settings-shortcuts,.settings-data-actions{grid-template-columns:1fr}
+  .settings-setting{align-items:flex-start;flex-direction:column}
+  .accent-options{width:100%;justify-content:space-between}
+}
