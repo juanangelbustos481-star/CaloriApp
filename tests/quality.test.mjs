@@ -49,5 +49,6 @@ test('neutraliza fórmulas CSV y escapa comillas', () => {
 });
 
 test('genera CSV con BOM UTF-8 y saltos CRLF', () => {
-  assert.equal(serializeCsv([['nombre', 'valor'], ['Manzana', 95]]), '\uFEFF"nombre","valor"\\r\\n"Manzana","95"');
+  const expected = '\uFEFF"nombre","valor"' + '\r\n' + '"Manzana","95"';
+  assert.equal(serializeCsv([['nombre', 'valor'], ['Manzana', 95]]), expected);
 });
