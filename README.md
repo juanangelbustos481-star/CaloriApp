@@ -372,3 +372,14 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Se respeta también la preferencia de reducción de movimiento del sistema operativo.
 - Los cambios son de interacción y presentación: no alteran registros, almacenamiento, respaldos, autenticación ni servicios externos.
 - La validación automática comprueba los contratos de accesibilidad y estados de carga; no sustituye pruebas manuales con teclado, lector de pantalla y dispositivos físicos.
+
+
+## Etapa 29: instalación y actualización de la PWA
+
+- Se unificó el color del navegador con el color principal del manifiesto.
+- El manifiesto declara explícitamente el ámbito de la app, modo independiente, orientación adaptable y preferencia por instalación web.
+- Se versionó el shell offline a `caloriapp-shell-v4`; al activar la nueva versión se limpian cachés antiguas de CaloriApp.
+- La aplicación solicita al navegador comprobar si hay una versión nueva del service worker. Cuando una versión nueva toma el control de una página que ya estaba controlada, la página se recarga una sola vez para usar los archivos actualizados. La primera instalación no fuerza una recarga.
+- Si el navegador no permite registrar el service worker, la aplicación sigue cargando en modo web normal.
+- Se agregaron pruebas automáticas del manifiesto, registro, comprobación y activación del service worker.
+- La instalación requiere publicar el sitio en HTTPS (localhost sirve para pruebas). No se ha comprobado la instalación real en un teléfono o PC ni la publicación en una tienda de aplicaciones.
