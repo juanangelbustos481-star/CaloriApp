@@ -559,3 +559,11 @@ test('el resumen mensual calcula y muestra macronutrientes y los incluye en el C
   assert.match(app, /Carbohidratos registrados \(g\)/);
   assert.match(app, /Grasas registradas \(g\)/);
 });
+
+
+test('el CSV mensual incluye el detalle cronológico de alimentos y sus macronutrientes', () => {
+  assert.match(app, /Detalle de registros del mes seleccionado/);
+  assert.match(app, /monthlyMeals\.slice\(\)\.sort/);
+  assert.match(app, /'Fecha','Hora','Comida','Alimento','Porción','Energía aprox\. kcal','Proteína g','Carbohidratos g','Grasas g'/);
+  assert.match(app, /caloriapp-reporte-mensual\.csv/);
+});
