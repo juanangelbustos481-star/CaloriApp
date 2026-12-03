@@ -94,3 +94,10 @@ test('la revisión fotográfica permite corregir porción, observaciones y desca
   assert.match(app, /bitmap\.close\(\)/);
   assert.match(app, /URL\.revokeObjectURL\(photoPreview\)/);
 });
+
+test('el registro de comida permite agregar varios alimentos antes de terminar', () => {
+  assert.match(app, /const addFood = \(food: Food, keepModalOpen = false\)/);
+  assert.match(app, /onClick=\{\(\)=>addFood\(f,true\)\}/);
+  assert.match(app, /Puedes agregar varios alimentos al mismo registro/);
+  assert.match(app, /Terminar registro/);
+});
