@@ -861,3 +861,27 @@ button[aria-busy="true"]{cursor:progress;position:relative}
 }
 
 .history-period-quick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.history-period-quick .outline-btn[aria-pressed=true]{background:#eaf3df;border-color:#8eaf75;color:#456b34;font-weight:700}@media(max-width:600px){.history-period-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.history-period-quick .outline-btn{justify-content:center;min-height:40px}}
+
+
+/* Etapa 65: controles de fotografía e historial más cómodos en móvil */
+@media(max-width:650px){
+  .modal-backdrop{align-items:end;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .modal{width:100%;max-height:calc(100dvh - 16px);padding:17px 14px;border-radius:18px 18px 12px 12px;overscroll-behavior:contain}
+  .modal-head{position:sticky;top:-17px;z-index:2;padding:10px 0 12px;margin:0 0 12px;background:#fff}
+  .modal-head h2{font-size:19px}
+  .photo-area{align-items:stretch;flex-direction:column;gap:9px;padding:14px}
+  .photo-area>svg{width:23px;height:23px}
+  .photo-area input{width:100%;min-height:42px;padding:8px 0;font-size:14px}
+  .photo-preview{width:100%}
+  .photo-preview img{max-width:100%;max-height:260px;object-position:center}
+  .photo-preview .outline-btn,.photo-preview .primary-btn{align-self:stretch;width:100%;min-height:44px}
+  .photo-result{padding:11px}
+  .photo-result .outline-btn{align-self:stretch;min-height:42px}
+  .photo-history-actions{align-items:stretch;flex-direction:column}
+  .photo-history-actions .filter-clear{min-height:42px}
+  .photo-history-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px}
+  .photo-history-head>div{grid-column:1/-1}
+  .photo-history-head>.outline-btn,.photo-history-head>.filter-clear{width:100%;min-height:42px;justify-content:center}
+  .photo-history-item{gap:8px}
+  .photo-history-item>span{white-space:nowrap}
+}
