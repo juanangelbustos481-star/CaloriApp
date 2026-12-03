@@ -879,16 +879,42 @@ export default function App() {
       const rawPreferences = data.foodPreferences === undefined ? {likedFoods:[],avoidFoods:[],allergens:[]} : data.foodPreferences;
       if (!isRecord(rawPreferences) || !validPreferenceList(rawPreferences.likedFoods) || !validPreferenceList(rawPreferences.avoidFoods) || !validPreferenceList(rawPreferences.allergens)) throw new Error('Preferencias alimentarias no válidas');
       const normalizedPreferences: FoodPreferences = {likedFoods:rawPreferences.likedFoods.map(item=>item.trim()).slice(0,100),avoidFoods:rawPreferences.avoidFoods.map(item=>item.trim()).slice(0,100),allergens:rawPreferences.allergens.map(item=>item.trim()).slice(0,100)};
-      const validPhotoHistory = (item:unknown): item is Record<string,unknown> => isRecord(item) && typeof item.id==='number' && Number.isFinite(item.id) && typeof item.date==='string' && typeof item.filename==='string' && Array.isArray(item.items) && item.items.length<=8 && item.items.every(validFood);
-      const normalizedPhotoHistory: PhotoHistoryEntry[] = Array.isArray(data.photoHistory) && data.photoHistory.every(validPhotoHistory) ? (data.photoHistory as Record<string,unknown>[]).slice(-50).map(entry=>({
-        id:entry.id as number,date:entry.date as string,filename:(entry.filename as string).slice(0,255),
-        items:(entry.items as Record<string,unknown>[]).map(item=>{
-          const amount=typeof item.amount==='number'&&item.amount>0?item.amount:100;
-          const unit=['g','ml','pieza','porción'].includes(String(item.unit))?item.unit as PhotoFood['unit']:'porción';
-          return {name:item.name as string,portion:item.portion as string,calories:item.calories as number,protein:item.protein as number,carbs:item.carbs as number,fat:item.fat as number,confidence:typeof item.confidence==='number'?Math.max(0,Math.min(1,item.confidence)):0,note:typeof item.note==='string'?item.note:'Estimación guardada anteriormente.',amount,unit,referenceAmount:typeof item.referenceAmount==='number'&&item.referenceAmount>0?item.referenceAmount:amount,referenceCalories:typeof item.referenceCalories==='number'?item.referenceCalories:item.calories as number,referenceProtein:typeof item.referenceProtein==='number'?item.referenceProtein:item.protein as number,referenceCarbs:typeof item.referenceCarbs==='number'?item.referenceCarbs:item.carbs as number,referenceFat:typeof item.referenceFat==='number'?item.referenceFat:item.fat as number};
-        })
-      })) : [];
-      if(data.photoHistory!==undefined && (!Array.isArray(data.photoHistory)||!data.photoHistory.every(validPhotoHistory))) throw new Error('Historial de fotografías no válido');
+      const validPhotoHistory = (item: unknown): item is Record<string, unknown> =>
+        isRecord(item) &&
+        typeof item.id === 'number' && Number.isFinite(item.id) &&
+        typeof item.date === 'string' && Number.isFinite(Date.parse(item.date)) &&
+        typeof item.filename === 'string' && item.filename.length <= 255 &&
+        Array.isArray(item.items) && item.items.length <= 8 &&
+        item.items.every((food: unknown) => isRecord(food) && isValidFood(food));
+      const normalizedPhotoHistory: PhotoHistoryEntry[] = Array.isArray(data.photoHistory) && data.photoHistory.every(validPhotoHistory)
+        ? (data.photoHistory as Record<string, unknown>[]).slice(-50).map(entry => ({
+            id: entry.id as number,
+            date: entry.date as string,
+            filename: photoText(entry.filename, 'fotografia', 255),
+            items: (entry.items as Record<string, unknown>[]).map(item => {
+              const amount = boundedPhotoNumber(item.amount, 100, 0.1, 10000);
+              const calories = boundedPhotoNumber(item.calories, 0, 0, 5000);
+              const protein = boundedPhotoNumber(item.protein, 0, 0, 500);
+              const carbs = boundedPhotoNumber(item.carbs, 0, 0, 500);
+              const fat = boundedPhotoNumber(item.fat, 0, 0, 500);
+              return {
+                name: photoText(item.name, 'Alimento identificado', 120),
+                portion: photoText(item.portion, 'Porción estimada', 120),
+                calories, protein, carbs, fat,
+                confidence: boundedPhotoNumber(item.confidence, 0, 0, 1),
+                note: photoText(item.note, 'Estimación guardada anteriormente.', 300),
+                amount,
+                unit: (typeof item.unit === 'string' && ['g', 'ml', 'pieza', 'porción'].includes(item.unit) ? item.unit : 'porción') as PhotoFood['unit'],
+                referenceAmount: boundedPhotoNumber(item.referenceAmount, amount, 0.1, 10000),
+                referenceCalories: boundedPhotoNumber(item.referenceCalories, calories, 0, 5000),
+                referenceProtein: boundedPhotoNumber(item.referenceProtein, protein, 0, 500),
+                referenceCarbs: boundedPhotoNumber(item.referenceCarbs, carbs, 0, 500),
+                referenceFat: boundedPhotoNumber(item.referenceFat, fat, 0, 500)
+              };
+            })
+          }))
+        : [];
+      if (data.photoHistory !== undefined && (!Array.isArray(data.photoHistory) || !data.photoHistory.every(validPhotoHistory))) throw new Error('Historial de fotografías no válido');
       const normalizedReminders: Reminder[] = (Array.isArray(data.reminders)?data.reminders:[]).map((item:unknown)=>{
         if(!isRecord(item)||typeof item.id!=='number'||!Number.isFinite(item.id)||typeof item.label!=='string'||!item.label.trim()||item.label.length>60||typeof item.time!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(item.time)||typeof item.enabled!=='boolean') throw new Error('Recordatorio no válido');
         return {id:item.id,label:item.label.trim(),time:item.time,enabled:item.enabled};
