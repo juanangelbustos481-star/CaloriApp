@@ -672,3 +672,28 @@ button[aria-busy="true"]{cursor:progress;position:relative}
     width: 100%;
   }
 }
+
+
+/* Etapa 39: búsqueda y ordenamiento del historial */
+.history-filters-advanced {
+  grid-template-columns: minmax(180px, 1.5fr) repeat(3, minmax(125px, 1fr)) auto;
+}
+.history-filters-advanced .history-search-field {
+  min-width: 0;
+}
+.history-filters-advanced input[type="search"] {
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .history-filters-advanced {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .history-filters-advanced {
+    grid-template-columns: 1fr;
+  }
+  .history-filters-advanced .filter-clear {
+    grid-column: auto;
+  }
+}
