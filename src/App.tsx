@@ -570,7 +570,7 @@ export default function App() {
         confidence: boundedPhotoNumber(item.confidence, 0, 0, 1),
         note: photoText(item.note, 'Estimación aproximada', 300),
         amount: boundedPhotoNumber(item.amount, 100, 0.1, 10000),
-        unit: (['g', 'ml', 'pieza', 'porción'].includes(item.unit) ? item.unit : 'porción') as PhotoFood['unit'],
+        unit: (typeof item.unit === 'string' && ['g', 'ml', 'pieza', 'porción'].includes(item.unit) ? item.unit : 'porción') as PhotoFood['unit'],
         referenceAmount: boundedPhotoNumber(item.amount, 100, 0.1, 10000),
         referenceCalories: boundedPhotoNumber(item.calories, 0, 0, 5000),
         referenceProtein: boundedPhotoNumber(item.protein, 0, 0, 500),
