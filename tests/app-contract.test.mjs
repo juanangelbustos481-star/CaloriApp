@@ -368,5 +368,5 @@ test('las plantillas semanales conservan notas opcionales y aceptan plantillas a
   assert.match(app, /entry\.note===undefined \|\| \(typeof entry\.note==='string' && entry\.note\.length<=200\)/);
   assert.match(app, /recipeId:entry\.recipeId,note:entry\.note/);
   assert.match(app, /completed:false,note:entry\.note/);
-  assert.match(app, /Las plantillas se incluyen en los respaldos JSON/);
+  assert.match(app, /data\.mealPlanTemplates/);
 });
