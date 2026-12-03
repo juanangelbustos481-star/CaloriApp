@@ -609,3 +609,21 @@ test('el estado de conexión se anuncia de forma accesible al cambiar entre onli
   assert.match(app, /role="status" aria-live="polite" aria-atomic="true"/);
   assert.match(app, /Sin conexión · funciones locales disponibles/);
 });
+
+
+test('los controles interactivos muestran un indicador de foco visible para teclado', () => {
+  assert.match(css, /:where\(button,a,input,select,textarea,\[tabindex\]\):focus-visible/);
+  assert.match(css, /outline:3px solid #77a94f/);
+});
+
+test('la interfaz móvil respeta las áreas seguras del dispositivo', () => {
+  assert.match(css, /padding-top:max\(16px,env\(safe-area-inset-top\)\)/);
+  assert.match(css, /env\(safe-area-inset-bottom\)/);
+  assert.match(css, /max-height:calc\(100dvh/);
+});
+
+test('se respeta la preferencia del sistema para reducir movimiento', () => {
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.match(css, /animation-duration:\.01ms!important/);
+  assert.match(css, /transition-duration:\.01ms!important/);
+});
