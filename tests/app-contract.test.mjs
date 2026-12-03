@@ -394,3 +394,8 @@ test('se pueden agregar varios productos por líneas, omitiendo vacíos y duplic
   assert.match(app, /aria-label="Productos de compra, uno por línea"/);
   assert.match(app, /onClick=\{addShoppingItemsBulk\}/);
 });
+
+test('la búsqueda de compras usa un normalizador inicializado antes del render', () => {
+  assert.match(app, /const filteredShoppingItems = useMemo[\s\S]*?foodSearchText\(shoppingSearch\)/);
+  assert.doesNotMatch(app, /normalizeFoodText/);
+});
