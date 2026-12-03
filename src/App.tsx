@@ -563,15 +563,19 @@ export default function App() {
     }
   };
   const updatePhotoResult = (index: number, field: 'name' | 'portion' | 'note' | 'calories' | 'protein' | 'carbs' | 'fat', value: string) => {
-    setPhotoResults(current => current.map((item, i) => i === index ? {
-      ...item,
-      [field]: field === 'name' || field === 'portion' || field === 'note' ? value : Math.max(0, Number(value) || 0)
-    } : item));
+    setPhotoResults(current => current.map((item, i) => {
+      if (i !== index) return item;
+      if (field === 'name' || field === 'portion' || field === 'note') return { ...item, [field]: value };
+      const numericValue = Math.max(0, Math.min(field === 'calories' ? 5000 : 500, Number(value) || 0));
+      const referenceValue = numericValue * Math.max(0.1, item.referenceAmount) / Math.max(0.1, item.amount);
+      const referenceField = field === 'calories' ? 'referenceCalories' : field === 'protein' ? 'referenceProtein' : field === 'carbs' ? 'referenceCarbs' : 'referenceFat';
+      return { ...item, [field]: numericValue, [referenceField]: referenceValue };
+    }));
   };
   const removePhotoResult = (index:number) => setPhotoResults(current => current.filter((_,i)=>i!==index));
   const photoConfidenceLabel = (confidence:number) => confidence >= 0.75 ? 'Coincidencia visual orientativa alta' : confidence >= 0.45 ? 'Coincidencia visual orientativa media' : 'Coincidencia visual poco clara; revisa el alimento';
   const updatePhotoAmount = (index: number, value: string) => {
-    const amount = Math.max(0, Math.min(10000, Number(value) || 0));
+    const amount = Math.max(0.1, Math.min(10000, Number(value) || 0.1));
     setPhotoResults(current => current.map((item, i) => {
       if (i !== index) return item;
       const factor = amount / Math.max(0.1, item.referenceAmount);
