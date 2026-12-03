@@ -627,3 +627,25 @@ test('se respeta la preferencia del sistema para reducir movimiento', () => {
   assert.match(css, /animation-duration:\.01ms!important/);
   assert.match(css, /transition-duration:\.01ms!important/);
 });
+
+
+test('la selección de fotografías valida formato y tamaño antes del análisis', () => {
+  assert.match(app, /file\.type\.startsWith\('image\/'\)/);
+  assert.match(app, /file\.size > 10 \* 1024 \* 1024/);
+  assert.match(app, /URL\.createObjectURL\(file\)/);
+  assert.match(app, /URL\.revokeObjectURL\(photoPreview\)/);
+});
+
+test('el análisis de fotografías reduce el tamaño y valida la respuesta recibida', () => {
+  assert.match(app, /1280 \/ Math\.max\(bitmap\.width, bitmap\.height\)/);
+  assert.match(app, /canvas\.toDataURL\('image\/jpeg', 0\.78\)/);
+  assert.match(app, /payload\.items\.filter\(\(item: unknown\): item is Record<string, unknown> => isRecord\(item\)\)/);
+  assert.match(app, /boundedPhotoNumber\(item\.calories, 0, 0, 5000\)/);
+  assert.match(app, /boundedPhotoNumber\(item\.confidence, 0, 0, 1\)/);
+  assert.match(app, /photoText\(item\.name, 'Alimento identificado', 120\)/);
+});
+
+test('el historial de fotografías conserva un máximo de 50 análisis', () => {
+  assert.match(app, /setPhotoHistory\(current => \[\{ id: Date\.now\(\), date: new Date\(\)\.toISOString\(\), filename: photoFile\.name, items: candidates \}, \.\.\.current\]\.slice\(0, 50\)\)/);
+  assert.match(app, /safeRead<PhotoHistoryEntry\[]>\('caloriapp-photo-history', \[\]\)/);
+});
