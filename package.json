@@ -7,7 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "node --test tests/quality.test.mjs tests/app-contract.test.mjs tests/pwa-config.test.mjs",
+    "test": "node --test tests/quality.test.mjs tests/app-contract.test.mjs tests/pwa-config.test.mjs tests/analyze-food-api.test.mjs tests/nutrition-assistant-api.test.mjs",
     "test:smoke": "node --test tests/pwa-smoke.test.mjs"
   },
   "dependencies": {

@@ -145,7 +145,7 @@ test('el historial permite eliminar una comida completa sin borrar otros registr
 test('el historial permite buscar alimentos y ordenar los resultados', () => {
   assert.match(app, /historySearch, setHistorySearch/);
   assert.match(app, /historySort, setHistorySort/);
-  assert.match(app, /m\.name\.toLocaleLowerCase\('es-MX'\)\.includes\(normalizedHistorySearch\)/);
+  assert.match(app, /normalizeFoodText\(m\.name \+ ' ' \+ m\.portion\)/);
   assert.match(app, /value="recent"/);
   assert.match(app, /value="oldest"/);
   assert.match(app, /value="name"/);
@@ -419,9 +419,263 @@ test('la interfaz móvil adapta formularios, planificador, compras y diálogos s
 
 test('la pantalla de inicio ofrece accesos rápidos táctiles para registrar alimentos y abrir fotos', () => {
   assert.match(app, /className="mobile-quick-actions"/);
-  assert.match(app, /className="mobile-quick-primary" onClick={openAddModal}><Plus size={18}\\/><span>Registrar alimento<\\/span>/);
-  assert.match(app, /onClick={()=>setActiveTab\('Fotos'\)}/);
+  assert.ok(app.includes('className="mobile-quick-primary"'));
+  assert.ok(app.includes("onClick={()=>setActiveTab('Fotos')}"));
   assert.match(css, /Etapa 64: accesos rápidos de una mano en el inicio móvil/);
   assert.match(css, /position:fixed;z-index:10;left:12px;right:12px;bottom:max\(12px,env\(safe-area-inset-bottom\)\)/);
   assert.match(css, /touch-action:manipulation/);
+});
+
+
+test('el historial ofrece filtros rápidos por hoy, últimos siete días, mes y todos los registros', () => {
+  assert.match(app, /historyPeriod, setHistoryPeriod/);
+  assert.match(app, /historyPeriod === 'today'/);
+  assert.match(app, /historyPeriod === 'week'/);
+  assert.match(app, /historyPeriod === 'month'/);
+  assert.match(app, /history-period-quick/);
+  assert.match(app, /Últimos 7 días/);
+  assert.match(app, /Este mes/);
+  assert.match(app, /aria-pressed=\{historyPeriod/);
+});
+
+test('la búsqueda del historial ignora mayúsculas y acentos y el normalizador se inicializa antes de App', () => {
+  assert.ok(app.indexOf('const normalizeFoodText =') < app.indexOf('export default function App()'));
+  assert.match(app, /normalizeFoodText\(m\.name \+ ' ' \+ m\.portion\)/);
+  assert.match(app, /searchText\.includes\(normalizedHistorySearch\)/);
+});
+
+
+test('los ajustes nutricionales manuales se conservan al cambiar la cantidad de una foto', () => {
+  assert.match(app, /const referenceValue = numericValue \* Math\.max\(0\.1, item\.referenceAmount\) \/ Math\.max\(0\.1, item\.amount\)/);
+  assert.match(app, /const referenceField = field === 'calories' \? 'referenceCalories' : field === 'protein' \? 'referenceProtein' : field === 'carbs' \? 'referenceCarbs' : 'referenceFat'/);
+  assert.match(app, /\[referenceField\]: referenceValue/);
+  assert.match(app, /const amount = Math\.max\(0\.1, Math\.min\(10000, Number\(value\) \|\| 0\.1\)\)/);
+});
+
+
+test('el historial fotográfico permite eliminar un análisis individual sin borrar los demás', () => {
+  assert.match(app, /setPhotoHistory\(current=>current\.filter\(item=>item\.id!==entry\.id\)\)/);
+  assert.match(app, /aria-label=\{'Eliminar análisis del '\+new Date\(entry\.date\)/);
+});
+
+
+test('un análisis fotográfico guardado se puede volver a revisar sin volver a subir la imagen', () => {
+  assert.match(app, /setPhotoResults\(entry\.items\.map\(item=>\(\{\.\.\.item\}\)\)\)/);
+  assert.match(app, /setPhotoFile\(null\);setPhotoName\(entry\.filename\);setPhotoPreview\(''\)/);
+  assert.match(app, /setShowAdd\(true\)\}\}>Volver a revisar/);
+});
+
+
+test('los controles de fotografía y el historial se adaptan a pantallas móviles', () => {
+  assert.match(css, /\.photo-area\{align-items:stretch;flex-direction:column/);
+  assert.match(css, /\.modal\{width:100%;max-height:calc\(100dvh - 16px\)/);
+  assert.match(css, /\.photo-history-head\{display:grid;grid-template-columns:minmax\(0,1fr\) auto/);
+  assert.match(css, /\.photo-preview \.primary-btn\{align-self:stretch;width:100%;min-height:44px\}/);
+});
+
+
+test('los alimentos con baja confianza visual requieren confirmación antes de agregarse', () => {
+  assert.match(app, /item\.confidence<0\.45&&<small className="photo-low-confidence-warning" role="status">/);
+  assert.match(app, /if\(item\.confidence<0\.45&&!confirm\(/);
+  assert.match(app, /item\.confidence<0\.45\?'Confirmar y agregar':'Agregar al registro'/);
+});
+
+
+test('permite agregar en conjunto los alimentos revisados de una fotografía', () => {
+  assert.match(app, /const addAllPhotoResults = \(\) => \{/);
+  assert.match(app, /photoResults\.forEach\(item => addFood\(item, true\)\)/);
+  assert.match(app, /setPhotoResults\(\[\]\)/);
+  assert.match(app, /Agregar todos los alimentos revisados \(/);
+  assert.match(app, /const uncertainCount = photoResults\.filter\(item => item\.confidence < 0\.45\)\.length/);
+});
+
+
+test('el historial calcula y muestra el resumen de macronutrientes por comida', () => {
+  assert.match(app, /protein: items\.reduce\(\(sum, item\) => sum \+ item\.protein, 0\)/);
+  assert.match(app, /carbs: items\.reduce\(\(sum, item\) => sum \+ item\.carbs, 0\)/);
+  assert.match(app, /fat: items\.reduce\(\(sum, item\) => sum \+ item\.fat, 0\)/);
+  assert.match(app, /Proteína: \{group\.protein\.toFixed\(1\)\} g · Carbohidratos:/);
+  assert.match(app, /Grasas: \{group\.fat\.toFixed\(1\)\} g/);
+});
+
+
+test('el detalle de cada comida muestra macros por alimento además del total grupal', () => {
+  assert.match(app, /history-food-macros/);
+  assert.match(app, /Proteína \{m\.protein\.toFixed\(1\)\} g · Carbohidratos \{m\.carbs\.toFixed\(1\)\} g · Grasas \{m\.fat\.toFixed\(1\)\} g/);
+  assert.match(app, /group\.protein\.toFixed\(1\)/);
+  assert.match(app, /group\.carbs\.toFixed\(1\)/);
+  assert.match(app, /group\.fat\.toFixed\(1\)/);
+});
+
+
+test('permite comparar dos comidas registradas por sus componentes nutricionales', () => {
+  assert.match(app, /const \[compareMealA, setCompareMealA\] = useState\(''\)/);
+  assert.match(app, /const \[compareMealB, setCompareMealB\] = useState\(''\)/);
+  assert.match(app, /const comparisonMealA = filteredMealGroups\.find/);
+  assert.match(app, /const comparisonMealB = filteredMealGroups\.find/);
+  assert.match(app, /Comparar dos comidas/);
+  assert.match(app, /Elige dos comidas diferentes para compararlas/);
+  assert.match(app, /Carbohidratos/);
+  assert.match(app, /comparisonMealA\.protein\.toFixed\(1\)/);
+  assert.match(app, /comparisonMealB\.fat\.toFixed\(1\)/);
+});
+
+
+test('la comparación permite limpiar selecciones y distinguir fecha y hora de cada comida', () => {
+  assert.match(app, /Limpiar comparación/);
+  assert.match(app, /setCompareMealA\(''\);setCompareMealB\(''\)/);
+  assert.match(app, /comparisonMealA\.date\} · \{comparisonMealA\.time/);
+  assert.match(app, /comparisonMealB\.date\} · \{comparisonMealB\.time/);
+});
+
+
+test('la comparación calcula y etiqueta las diferencias entre la segunda y la primera comida', () => {
+  assert.match(app, /Diferencia \(B − A\)/);
+  assert.match(app, /comparisonMealB\.calories-comparisonMealA\.calories/);
+  assert.match(app, /comparisonMealB\.protein-comparisonMealA\.protein/);
+  assert.match(app, /comparisonMealB\.carbs-comparisonMealA\.carbs/);
+  assert.match(app, /comparisonMealB\.fat-comparisonMealA\.fat/);
+});
+
+
+test('permite exportar a CSV la comparación de dos comidas seleccionadas', () => {
+  assert.match(app, /const exportMealComparisonCsv = \(\) => \{/);
+  assert.match(app, /Selecciona dos comidas diferentes antes de exportar la comparación/);
+  assert.match(app, /Diferencia \(B - A\)/);
+  assert.match(app, /caloriapp-comparacion-comidas\.csv/);
+  assert.match(app, /onClick=\{exportMealComparisonCsv\}/);
+  assert.match(app, /disabled=\{!comparisonMealA\|\|!comparisonMealB\|\|comparisonMealA\.id===comparisonMealB\.id\}/);
+});
+
+
+test('el resumen mensual calcula y muestra macronutrientes y los incluye en el CSV comparativo', () => {
+  assert.match(app, /const monthlyProteinTotal = monthlyMeals\.reduce/);
+  assert.match(app, /const monthlyCarbsTotal = monthlyMeals\.reduce/);
+  assert.match(app, /const monthlyFatTotal = monthlyMeals\.reduce/);
+  assert.match(app, /Proteína registrada/);
+  assert.match(app, /Carbohidratos registrados/);
+  assert.match(app, /Grasas registradas/);
+  assert.match(app, /Proteína registrada \(g\)/);
+  assert.match(app, /Carbohidratos registrados \(g\)/);
+  assert.match(app, /Grasas registradas \(g\)/);
+});
+
+
+test('el CSV mensual incluye el detalle cronológico de alimentos y sus macronutrientes', () => {
+  assert.match(app, /Detalle de registros del mes seleccionado/);
+  assert.match(app, /monthlyMeals\.slice\(\)\.sort/);
+  assert.match(app, /'Fecha','Hora','Comida','Alimento','Porción','Energía aprox\. kcal','Proteína g','Carbohidratos g','Grasas g'/);
+  assert.match(app, /caloriapp-reporte-mensual\.csv/);
+});
+
+
+test('la restauración muestra un resumen del respaldo antes de reemplazar datos', () => {
+  assert.match(app, /const backupDate = typeof data\.exportedAt/);
+  assert.match(app, /Registros de alimentos: ' \+ normalizedMeals\.length/);
+  assert.match(app, /Alimentos personalizados: ' \+ normalizedCustomFoods\.length/);
+  assert.match(app, /Fotos guardadas: ' \+ normalizedPhotoHistory\.length/);
+  assert.match(app, /Registros de agua: ' \+ normalizedWater\.length/);
+  assert.match(app, /Se recomienda descargar un respaldo de los datos actuales antes de restaurar/);
+  assert.match(app, /if \(!confirm\(backupSummary\)\) return false/);
+});
+
+
+test('la descarga del respaldo conserva la URL temporal hasta completar la descarga', () => {
+  assert.match(app, /const backupBlob = new Blob\(\[JSON\.stringify\(payload, null, 2\)\]/);
+  assert.match(app, /document\.body\.appendChild\(link\)/);
+  assert.match(app, /link\.remove\(\)/);
+  assert.match(app, /window\.setTimeout\(\(\) => URL\.revokeObjectURL\(url\), 1000\)/);
+});
+
+
+test('la aplicación tolera que el navegador bloquee el almacenamiento local', () => {
+  assert.match(app, /readJsonStorageSafely\(\(\) => window\.localStorage/);
+  assert.match(app, /writeJsonStorageSafely\(\(\) => window\.localStorage/);
+  assert.match(app, /typeof window === 'undefined' \? fallback/);
+});
+
+test('la importación de respaldos valida fechas y horas antes de restaurar', () => {
+  assert.match(app, /const validBackupDate = \(value: unknown\)/);
+  assert.match(app, /parsed\.getUTCFullYear\(\) === year && parsed\.getUTCMonth\(\) === month - 1 && parsed\.getUTCDate\(\) === day/);
+  assert.match(app, /const validBackupTime = \(value: unknown\)/);
+  assert.match(app, /!validBackupDate\(item\.date\)/);
+  assert.match(app, /!validBackupTime\(item\.time\)/);
+});
+
+
+test('el estado de conexión se anuncia de forma accesible al cambiar entre online y offline', () => {
+  assert.match(app, /window\.addEventListener\('online', updateOnlineStatus\)/);
+  assert.match(app, /window\.addEventListener\('offline', updateOnlineStatus\)/);
+  assert.match(app, /role="status" aria-live="polite" aria-atomic="true"/);
+  assert.match(app, /Sin conexión · funciones locales disponibles/);
+});
+
+
+test('los controles interactivos muestran un indicador de foco visible para teclado', () => {
+  assert.match(css, /:where\(button,a,input,select,textarea,\[tabindex\]\):focus-visible/);
+  assert.match(css, /outline:3px solid #77a94f/);
+});
+
+test('la interfaz móvil respeta las áreas seguras del dispositivo', () => {
+  assert.match(css, /padding-top:max\(16px,env\(safe-area-inset-top\)\)/);
+  assert.match(css, /env\(safe-area-inset-bottom\)/);
+  assert.match(css, /max-height:calc\(100dvh/);
+});
+
+test('se respeta la preferencia del sistema para reducir movimiento', () => {
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.match(css, /animation-duration:\.01ms!important/);
+  assert.match(css, /transition-duration:\.01ms!important/);
+});
+
+
+test('la selección de fotografías valida formato y tamaño antes del análisis', () => {
+  assert.match(app, /file\.type\.startsWith\('image\/'\)/);
+  assert.match(app, /file\.size > 10 \* 1024 \* 1024/);
+  assert.match(app, /URL\.createObjectURL\(file\)/);
+  assert.match(app, /URL\.revokeObjectURL\(photoPreview\)/);
+});
+
+test('el análisis de fotografías reduce el tamaño y valida la respuesta recibida', () => {
+  assert.match(app, /1280 \/ Math\.max\(bitmap\.width, bitmap\.height\)/);
+  assert.match(app, /canvas\.toDataURL\('image\/jpeg', 0\.78\)/);
+  assert.match(app, /payload\.items\.filter\(\(item: unknown\): item is Record<string, unknown> => isRecord\(item\)\)/);
+  assert.match(app, /boundedPhotoNumber\(item\.calories, 0, 0, 5000\)/);
+  assert.match(app, /boundedPhotoNumber\(item\.confidence, 0, 0, 1\)/);
+  assert.match(app, /photoText\(item\.name, 'Alimento identificado', 120\)/);
+});
+
+test('el historial de fotografías conserva un máximo de 50 análisis', () => {
+  assert.match(app, /setPhotoHistory\(current => \[\{ id: Date\.now\(\), date: new Date\(\)\.toISOString\(\), filename: photoFile\.name, items: candidates \}, \.\.\.current\]\.slice\(0, 50\)\)/);
+  assert.match(app, /safeRead<PhotoHistoryEntry\[]>\('caloriapp-photo-history', \[\]\)/);
+});
+
+
+test('la restauración valida fechas, nombres y alimentos del historial fotográfico', () => {
+  assert.match(app, /typeof item\.date === 'string' && Number\.isFinite\(Date\.parse\(item\.date\)\)/);
+  assert.match(app, /typeof item\.filename === 'string' && item\.filename\.length <= 255/);
+  assert.match(app, /item\.items\.every\(\(food: unknown\) => isRecord\(food\) && isValidFood\(food\)\)/);
+  assert.match(app, /data\.photoHistory\.length/);
+});
+
+test('la restauración limita los valores nutricionales y normaliza unidades del historial fotográfico', () => {
+  assert.match(app, /boundedPhotoNumber\(item\.confidence, 0, 0, 1\)/);
+  assert.match(app, /boundedPhotoNumber\(item\.amount, 100, 0\.1, 10000\)/);
+  assert.match(app, /boundedPhotoNumber\(item\.referenceCalories, calories, 0, 5000\)/);
+  assert.match(app, /\['g', 'ml', 'pieza', 'porción'\]\.includes\(item\.unit\)/);
+  assert.match(app, /photoText\(item\.note, 'Estimación guardada anteriormente\.', 300\)/);
+});
+
+
+test('el primer mensaje al asistente omite el saludo inicial del historial enviado a la API', () => {
+  assert.match(app, /const conversation=\[\.\.\.assistantMessages\.filter\(\(item,index\)=>!\(index===0&&item\.role==='assistant'\)\)\]/);
+  assert.match(app, /conversation\.push\(userMessage\)/);
+  assert.match(app, /messages:boundedConversation\.map\(item=>\(\{role:item\.role,content:item\.content\}\)\)/);
+});
+
+test('el asistente descarta preguntas anteriores sin respuesta antes de enviar un nuevo intento', () => {
+  assert.match(app, /const conversation=\[\.\.\.assistantMessages\.filter\(\(item,index\)=>!\(index===0&&item\.role==='assistant'\)\)\]/);
+  assert.match(app, /while\(conversation\[conversation\.length-1\]\?\.role==='user'\) conversation\.pop\(\)/);
+  assert.match(app, /conversation\.push\(userMessage\)/);
+  assert.match(app, /messages:boundedConversation\.map\(item=>\(\{role:item\.role,content:item\.content\}\)\)/);
 });

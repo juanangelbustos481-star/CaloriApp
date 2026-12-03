@@ -859,3 +859,105 @@ button[aria-busy="true"]{cursor:progress;position:relative}
   .main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
   .mobile-menu-panel{bottom:max(76px,calc(64px + env(safe-area-inset-bottom)));max-height:calc(100dvh - 100px)}
 }
+
+.history-period-quick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.history-period-quick .outline-btn[aria-pressed=true]{background:#eaf3df;border-color:#8eaf75;color:#456b34;font-weight:700}@media(max-width:600px){.history-period-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.history-period-quick .outline-btn{justify-content:center;min-height:40px}}
+
+
+/* Etapa 65: controles de fotografía e historial más cómodos en móvil */
+@media(max-width:650px){
+  .modal-backdrop{align-items:end;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .modal{width:100%;max-height:calc(100dvh - 16px);padding:17px 14px;border-radius:18px 18px 12px 12px;overscroll-behavior:contain}
+  .modal-head{position:sticky;top:-17px;z-index:2;padding:10px 0 12px;margin:0 0 12px;background:#fff}
+  .modal-head h2{font-size:19px}
+  .photo-area{align-items:stretch;flex-direction:column;gap:9px;padding:14px}
+  .photo-area>svg{width:23px;height:23px}
+  .photo-area input{width:100%;min-height:42px;padding:8px 0;font-size:14px}
+  .photo-preview{width:100%}
+  .photo-preview img{max-width:100%;max-height:260px;object-position:center}
+  .photo-preview .outline-btn,.photo-preview .primary-btn{align-self:stretch;width:100%;min-height:44px}
+  .photo-result{padding:11px}
+  .photo-result .outline-btn{align-self:stretch;min-height:42px}
+  .photo-history-actions{align-items:stretch;flex-direction:column}
+  .photo-history-actions .filter-clear{min-height:42px}
+  .photo-history-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px}
+  .photo-history-head>div{grid-column:1/-1}
+  .photo-history-head>.outline-btn,.photo-history-head>.filter-clear{width:100%;min-height:42px;justify-content:center}
+  .photo-history-item{gap:8px}
+  .photo-history-item>span{white-space:nowrap}
+}
+
+
+/* Etapa 66: aviso claro para identificaciones visuales inciertas */
+.photo-low-confidence-warning{display:block;padding:9px 11px;border:1px solid #ead9a8;border-radius:9px;background:#fff9e9;color:#795d22;font-size:11px;line-height:1.5}
+
+
+.photo-add-all-btn{width:100%;margin:4px 0 12px}
+
+
+.history-meal-nutrition{display:flex;flex-direction:column;gap:3px;min-width:0}
+.history-meal-nutrition>span{font-size:11px;color:var(--muted)}
+.history-meal-nutrition>b{font-size:15px}
+.history-meal-nutrition>small{font-size:11px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+
+
+.history-food-macros{display:block;margin-top:3px;font-size:10px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.history-meal-group-items .meal-row{align-items:center}
+@media(max-width:560px){.history-food-macros{font-size:10px}.history-meal-group-items .meal-row{align-items:flex-start}}
+
+
+.history-compare-panel{margin:18px 0;padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+.history-compare-panel h4{margin:0 0 5px;font-size:15px}
+.history-compare-panel p{margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.5}
+.history-compare-selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.history-compare-selects label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600}
+.history-compare-selects select{width:100%;min-width:0;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--background);color:var(--text)}
+.history-compare-hint{margin-top:12px!important;padding:9px;border-radius:8px;background:var(--surface-2);color:var(--text)!important}
+.history-compare-table{margin-top:14px;overflow-x:auto}
+.history-compare-row{display:grid;grid-template-columns:minmax(105px,1.2fr) repeat(3,minmax(85px,1fr));gap:10px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--border);font-size:12px}
+.history-compare-row>*{min-width:0;overflow-wrap:anywhere}
+.history-compare-row strong{text-align:center;font-variant-numeric:tabular-nums}
+.history-compare-heading{font-weight:700;background:var(--surface-2);border-radius:8px}
+.history-compare-heading b:not(:first-child){text-align:center}
+@media(max-width:560px){.history-compare-panel{padding:12px}.history-compare-selects{grid-template-columns:1fr}.history-compare-row{grid-template-columns:minmax(88px,1.1fr) repeat(3,minmax(76px,1fr));gap:6px;font-size:11px;padding:9px 3px}}
+
+.history-compare-reset{margin-top:10px;min-height:38px}
+.history-compare-heading small{display:block;margin-top:3px;font-size:10px;font-weight:400;color:var(--muted)}
+.history-compare-reset:disabled{opacity:.5;cursor:not-allowed}
+
+.history-compare-heading b:last-child{color:var(--muted)}
+.history-compare-row strong:last-child{font-variant-numeric:tabular-nums}
+
+
+.month-macro-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.month-macro-summary>div{display:flex;flex-direction:column;gap:4px;min-width:0;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.month-macro-summary b{font-size:15px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.month-macro-summary span{font-size:11px;color:var(--muted);line-height:1.4}
+@media(max-width:560px){.month-macro-summary{grid-template-columns:1fr;gap:7px}.month-macro-summary>div{padding:10px}.month-macro-summary b{font-size:14px}}
+
+
+/* Etapas 86–89: accesibilidad, movimiento reducido y áreas seguras en móviles */
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid #77a94f;
+  outline-offset:3px;
+}
+@media(max-width:650px){
+  .main{
+    padding-top:max(16px,env(safe-area-inset-top));
+    padding-bottom:calc(88px + env(safe-area-inset-bottom));
+  }
+  .mobile-menu-panel{
+    max-height:calc(100vh - 24px);
+    max-height:calc(100dvh - max(24px,env(safe-area-inset-top)) - env(safe-area-inset-bottom));
+  }
+  .mobile-nav{
+    padding-bottom:max(7px,env(safe-area-inset-bottom));
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}

@@ -54,7 +54,7 @@ test('el service worker se publica y excluye APIs del caché estático', async (
   const response = await get('/sw.js');
   assert.equal(response.status, 200);
   const source = await response.text();
-  assert.match(source, /caloriapp-shell-v4/);
+  assert.match(source, /caloriapp-shell-v5/);
   assert.match(source, /addEventListener\('install'/);
   assert.match(source, /addEventListener\('fetch'/);
   assert.match(source, /startsWith\('\/api\/'\)/);

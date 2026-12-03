@@ -1,4 +1,4 @@
-const CACHE = 'caloriapp-shell-v4';
+const CACHE = 'caloriapp-shell-v5';
 const CORE = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -42,9 +42,18 @@ const cacheSafeResponse = async (request, response) => {
   if (!response || !response.ok || response.type !== 'basic') return;
   const cacheControl = response.headers.get('Cache-Control') || '';
   if (/no-store|private/i.test(cacheControl)) return;
-  const cache = await caches.open(CACHE);
-  await cache.put(request, response.clone());
+  try {
+    const cache = await caches.open(CACHE);
+    await cache.put(request, response.clone());
+  } catch {
+    // Un fallo de cuota o almacenamiento no debe bloquear el recurso de red.
+  }
 };
+
+const offlineFallback = () => new Response(
+  '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CaloriApp sin conexión</title><body style="font-family:system-ui,sans-serif;padding:2rem;line-height:1.5"><h1>CaloriApp</h1><p>No se pudo cargar la aplicación sin conexión en este dispositivo.</p><p>Conéctate a internet y vuelve a intentarlo. Tus datos guardados localmente no se han eliminado.</p></body></html>',
+  { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } }
+);
 
 self.addEventListener('fetch', (event) => {
   const request = event.request;
@@ -59,12 +68,16 @@ self.addEventListener('fetch', (event) => {
       fetch(request)
         .then(async (response) => {
           if (response.ok && response.type === 'basic') {
-            const cache = await caches.open(CACHE);
-            await cache.put('/index.html', response.clone());
+            try {
+              const cache = await caches.open(CACHE);
+              await cache.put('/index.html', response.clone());
+            } catch {
+              // La respuesta de red se entrega aunque no pueda actualizarse la caché.
+            }
           }
           return response;
         })
-        .catch(async () => (await caches.match('/index.html')) || (await caches.match('/')))
+        .catch(async () => (await caches.match('/index.html')) || (await caches.match('/')) || offlineFallback())
     );
     return;
   }
