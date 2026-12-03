@@ -130,3 +130,15 @@ test('el historial permite eliminar una comida completa sin borrar otros registr
   assert.match(app, /Esta acción no se puede deshacer/);
   assert.match(app, /Eliminar comida completa/);
 });
+
+
+test('el historial permite buscar alimentos y ordenar los resultados', () => {
+  assert.match(app, /historySearch, setHistorySearch/);
+  assert.match(app, /historySort, setHistorySort/);
+  assert.match(app, /m\.name\.toLocaleLowerCase\('es-MX'\)\.includes\(normalizedHistorySearch\)/);
+  assert.match(app, /value="recent"/);
+  assert.match(app, /value="oldest"/);
+  assert.match(app, /value="name"/);
+  assert.match(app, /Buscar alimento/);
+  assert.match(app, /Limpiar filtros/);
+});
