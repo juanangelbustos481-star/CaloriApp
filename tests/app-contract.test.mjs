@@ -112,3 +112,12 @@ test('el historial agrupa los alimentos de una misma comida y conserva compatibi
   assert.match(app, /mealGroupId: typeof item\.mealGroupId === 'string'/);
   assert.match(app, /version: 9/);
 });
+
+
+test('el historial permite repetir una comida completa como un nuevo registro independiente', () => {
+  assert.match(app, /const repeatMealGroup = \(group: \{items: Meal\[\]; type: string\}\)/);
+  assert.match(app, /mealGroupId: groupId/);
+  assert.match(app, /setMeals\(current => \[\.\.\.current, \.\.\.copies\]\)/);
+  assert.match(app, /Repetir esta comida/);
+  assert.match(app, /setHistoryDate\(''\)/);
+});
