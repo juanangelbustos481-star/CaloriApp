@@ -1195,13 +1195,16 @@ export default function App() {
     if(message.length>1200){setAssistantError('Escribe un mensaje de hasta 1,200 caracteres.');return;}
     const userMessage:AssistantMessage={id:Date.now(),role:'user',content:message};
     const recent=[...assistantMessages,userMessage].slice(-12);
-    const conversation=[...assistantMessages.filter((item,index)=>!(index===0&&item.role==='assistant')),userMessage].slice(-12);
+    const conversation=[...assistantMessages.filter((item,index)=>!(index===0&&item.role==='assistant'))];
+    while(conversation[conversation.length-1]?.role==='user') conversation.pop();
+    conversation.push(userMessage);
+    const boundedConversation=conversation.slice(-12);
     setAssistantMessages(recent);
     setAssistantInput('');
     setAssistantError('');
     setAssistantLoading(true);
     try{
-      const response=await fetch('/api/nutrition-assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:conversation.map(item=>({role:item.role,content:item.content}))})});
+      const response=await fetch('/api/nutrition-assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:boundedConversation.map(item=>({role:item.role,content:item.content}))})});
       const data=await response.json();
       if(!response.ok) throw new Error(typeof data.error==='string'?data.error:'No se pudo obtener una respuesta.');
       if(typeof data.reply!=='string'||!data.reply.trim()) throw new Error('El asistente devolvió una respuesta vacía.');
