@@ -492,3 +492,12 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Si se cambia el nombre, se actualiza también el nombre del favorito correspondiente.
 - Se evita crear alimentos duplicados frente al catálogo base o al catálogo personalizado; la comparación ignora mayúsculas y acentos.
 - Se añadió un acceso directo para crear alimentos desde Configuración y se mejoró la presentación en pantallas pequeñas.
+
+
+## Etapa 42: creador de recetas y cálculo por porción
+
+- Se agregó un creador para guardar recetas propias con nombre, categoría, tiempo, número de porciones e instrucciones.
+- Los ingredientes se eligen del catálogo de alimentos y se registra cuántas porciones de referencia aporta cada uno.
+- CaloriApp suma las calorías, proteínas, carbohidratos y grasas estimadas de los ingredientes y muestra el cálculo total dividido entre las porciones indicadas.
+- Las recetas personalizadas se guardan localmente y pueden consultarse, eliminarse o enviarse a la lista de compras.
+- Las cifras son aproximadas: dependen de los datos del catálogo, las cantidades reales y la preparación.
