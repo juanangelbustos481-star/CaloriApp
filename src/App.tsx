@@ -949,7 +949,11 @@ export default function App() {
       ['Proteína registrada (g)',Number(monthlyProteinTotal.toFixed(1)),Number(previousProteinTotal.toFixed(1))],
       ['Carbohidratos registrados (g)',Number(monthlyCarbsTotal.toFixed(1)),Number(previousCarbsTotal.toFixed(1))],
       ['Grasas registradas (g)',Number(monthlyFatTotal.toFixed(1)),Number(previousFatTotal.toFixed(1))],
-      ...mealTypeSummary.map(item=>['Registros · '+item.type,item.count,previousMonthlyMeals.filter(meal=>meal.type===item.type).length])
+      ...mealTypeSummary.map(item=>['Registros · '+item.type,item.count,previousMonthlyMeals.filter(meal=>meal.type===item.type).length]),
+      [],
+      ['Detalle de registros del mes seleccionado'],
+      ['Fecha','Hora','Comida','Alimento','Porción','Energía aprox. kcal','Proteína g','Carbohidratos g','Grasas g'],
+      ...monthlyMeals.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.time||'').localeCompare(b.time||'')).map(meal=>[meal.date,meal.time,meal.type,meal.name,meal.portion,String(meal.calories),String(meal.protein||0),String(meal.carbs||0),String(meal.fat||0)])
     ];
     downloadCsv(rows,'caloriapp-reporte-mensual.csv');
   };
