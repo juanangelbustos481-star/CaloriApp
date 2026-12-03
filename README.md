@@ -519,3 +519,14 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Los ingredientes repetidos del mismo alimento y porción en recetas personalizadas se agrupan sumando sus cantidades.
 - También se eliminan nombres duplicados y se respetan los productos que ya estaban en la lista de compras.
 - Los cambios de un día o espacio del menú no modifican los demás espacios planificados.
+
+
+## Etapa 45: calendario de menú y reutilización de semanas
+
+- El calendario mensual ahora identifica también los días que tienen recetas planeadas, sin confundirlas con alimentos ya registrados.
+- El detalle de cada fecha muestra por separado alimentos registrados, bebidas y recetas programadas, incluyendo recetas personalizadas.
+- El resumen mensual incorpora el total de comidas planeadas y una leyenda visual propia.
+- El planificador permite copiar las siete jornadas de la semana anterior a la semana visible.
+- Antes de reemplazar espacios ya ocupados en la semana destino, solicita confirmación; las demás semanas permanecen intactas.
+- La copia conserva los identificadores de receta y genera identificadores nuevos para las entradas copiadas.
+- Se mantienen separados los datos planeados y el historial real de alimentos: copiar un menú no registra automáticamente alimentos consumidos.
