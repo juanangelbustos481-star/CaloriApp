@@ -1,0 +1,26 @@
+name: Validar CaloriApp
+
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar dependencias
+        run: npm install
+      - name: Ejecutar pruebas automáticas
+        run: npm test
+      - name: Verificar TypeScript y compilar
+        run: npm run build
+      - name: Probar paquete PWA servido
+        run: npm run test:smoke

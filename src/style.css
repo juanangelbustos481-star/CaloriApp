@@ -23,3 +23,745 @@
 
 /* Administración de alimentos personalizados */
 .custom-food-manager{margin:18px 0;padding:15px;border:1px solid #edf0e9;border-radius:13px;background:#fbfdf9}.custom-food-manager .panel-heading{margin-bottom:10px}.custom-food-manager .food-result{padding:9px 0;border-bottom:1px solid #edf0e9}.custom-food-manager .food-result:last-child{border-bottom:0}
+
+.photo-error{color:#b54736!important;font-weight:600}
+.photo-preview{display:flex;flex-direction:column;gap:8px;margin-top:8px;max-width:100%}
+.photo-preview img{display:block;width:100%;max-width:260px;max-height:220px;object-fit:contain;object-position:left center;border:1px solid #dce6d5;border-radius:10px;background:#fff}
+.photo-preview .outline-btn{align-self:flex-start;padding:7px 10px;font-size:11px}
+
+.photo-results{display:flex;flex-direction:column;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #dce6d5}
+.photo-results> b{font-size:12px;color:#425b3e}
+.photo-result{display:flex;flex-direction:column;gap:7px;padding:12px;background:#fff;border:1px solid #e3eadc;border-radius:11px}
+.photo-result .field-label{margin:0}
+.photo-result .form-input{min-width:0}
+.photo-result small{font-size:10px;line-height:1.5;color:#788774}
+.photo-result .outline-btn{align-self:flex-start;padding:8px 11px;font-size:11px}
+.photo-result .macro-inputs{grid-template-columns:1fr 1fr}
+.photo-preview .primary-btn{align-self:flex-start}
+
+.photo-history-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0;color:#81907b;font-size:11px}
+.photo-history-card{border:1px solid #e7ede1;border-radius:13px;padding:14px;margin:11px 0;background:#fff}
+.photo-history-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-bottom:10px;border-bottom:1px solid #edf1e9}
+.photo-history-head>div,.photo-history-item>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.photo-history-head b,.photo-history-item b{font-size:12px;color:#344a35}
+.photo-history-head small,.photo-history-item small{font-size:10px;color:#8b9689;overflow-wrap:anywhere}
+.photo-history-head>span{font-size:10px;color:#688e4d;white-space:nowrap}
+.photo-history-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #f0f2ed}
+.photo-history-item:last-child{border-bottom:0;padding-bottom:0}
+.photo-history-item>span{font-size:11px;font-weight:700;color:#668c4d;white-space:nowrap}
+@media(max-width:520px){.photo-history-actions{align-items:flex-start;flex-direction:column}.photo-history-card{padding:11px}}
+
+.amount-control{display:flex;align-items:center;gap:9px}
+.amount-control .form-input{flex:1;min-width:0}
+.amount-control>span{min-width:58px;padding:11px 13px;border:1px solid #e5ebdf;border-radius:9px;background:#f6f8f3;color:#59744c;font-size:12px;font-weight:700;text-align:center}
+.photo-result>small{line-height:1.45}
+
+
+.barcode-page{max-width:900px}
+.barcode-heading{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.barcode-heading h3{margin:0 0 5px}
+.barcode-heading p{margin:0;color:#879283;font-size:12px;line-height:1.5}
+.barcode-icon{width:48px;height:48px;border-radius:14px;background:#eff6e8;color:#628e45;display:grid;place-items:center;flex-shrink:0}
+.barcode-camera{display:flex;align-items:center;gap:14px;padding:19px;border:1.5px dashed #b9cba9;background:#f7faf3;border-radius:14px;color:#638b49;cursor:pointer;position:relative}
+.barcode-camera span{display:flex;flex-direction:column;gap:4px}
+.barcode-camera b{font-size:13px;color:#40583b}
+.barcode-camera small{font-size:11px;color:#879283}
+.barcode-camera input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.barcode-divider{display:flex;align-items:center;gap:12px;color:#9aa495;font-size:11px;margin:22px 0}
+.barcode-divider:before,.barcode-divider:after{content:"";height:1px;background:#edf0e9;flex:1}
+.barcode-input-row{display:flex;gap:10px}
+.barcode-input-row .form-input{flex:1;min-width:0}
+.barcode-input-row .primary-btn{white-space:nowrap}
+.barcode-status{font-size:12px;color:#688a50}
+.barcode-product{margin-top:20px;padding:19px;border:1px solid #e7eddf;border-radius:14px;background:#fbfcf9}
+.barcode-product-top{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
+.barcode-product-top h4{font:700 16px Manrope;margin:7px 0}
+.barcode-product-top small{font-size:11px;color:#879283}
+.barcode-kcal{font:800 22px Manrope;color:#5f8d43;white-space:nowrap}
+.barcode-kcal small{font:500 10px 'DM Sans';color:#82907d}
+.barcode-macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:17px 0}
+.barcode-macros span{display:flex;flex-direction:column;gap:5px;background:#f0f5e9;border-radius:9px;padding:11px;font-size:10px;color:#82907d}
+.barcode-macros b{font-size:13px;color:#40583b}
+.barcode-disclaimer,.barcode-source{font-size:11px;line-height:1.55;color:#879283}
+.barcode-disclaimer{margin:0 0 15px}
+.barcode-source{margin-top:20px}
+@media(max-width:560px){.barcode-heading{align-items:flex-start}.barcode-input-row{flex-direction:column}.barcode-input-row .primary-btn{justify-content:center}.barcode-macros{grid-template-columns:1fr 1fr}.barcode-product-top{flex-direction:column}}
+
+
+.water-page{max-width:900px}
+.water-heading{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.water-heading h3{margin:0 0 5px}
+.water-heading p{margin:0;color:#879283;font-size:12px;line-height:1.5}
+.water-icon{width:48px;height:48px;border-radius:14px;background:#e7f4f8;color:#398da8;display:grid;place-items:center;flex-shrink:0}
+.water-summary{display:flex;justify-content:space-between;align-items:center;padding:23px 25px;border-radius:15px;background:linear-gradient(110deg,#e8f5f7,#f3f8f4);margin-bottom:20px}
+.water-summary>div:first-child{display:flex;flex-direction:column;gap:5px}
+.water-summary span{font-size:12px;color:#66838a;font-weight:600}
+.water-summary strong{font:800 30px Manrope;color:#337e91}
+.water-summary strong small{font:600 13px 'DM Sans';color:#6e929a}
+.water-summary>div>small{font-size:11px;color:#78949a}
+.water-glass{font-size:43px}
+.water-add-panel{border:1px solid #e9eee4;border-radius:14px;padding:19px;margin-bottom:22px}
+.water-add-panel h4,.water-history-heading h4{margin:0 0 6px;font:700 15px Manrope;color:#344936}
+.water-add-panel>p{font-size:11px;color:#879283;line-height:1.55;margin:0 0 16px}
+.water-quick-actions{display:flex;gap:9px;flex-wrap:wrap}
+.water-quick-actions .outline-btn{margin:0;color:#397e91;border-color:#d5e8eb;background:#f6fbfc}
+.water-custom-row{margin-top:17px}
+.water-custom-row>div{display:flex;gap:9px}
+.water-custom-row .form-input{max-width:190px}
+.water-custom-row .primary-btn{white-space:nowrap}
+.water-history-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 12px}
+.water-list{display:flex;flex-direction:column;gap:8px}
+.water-entry{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #edf0e9;border-radius:11px}
+.water-entry-icon{width:35px;height:35px;border-radius:10px;background:#edf7f9;color:#398da8;display:grid;place-items:center}
+.water-entry>div{display:flex;flex-direction:column;gap:3px;flex:1}
+.water-entry b{font-size:13px;color:#40583b}
+.water-entry small{font-size:10px;color:#929d8e}
+.water-note{margin:18px 0 0;padding:13px;border-radius:10px;background:#f7f8f4;color:#849080;font-size:10px;line-height:1.6}
+@media(max-width:560px){.water-summary{padding:18px}.water-summary strong{font-size:26px}.water-custom-row>div{flex-direction:column}.water-custom-row .form-input{max-width:none}.water-custom-row .primary-btn{justify-content:center}.water-history-heading{align-items:flex-start}.water-quick-actions .outline-btn{flex:1;justify-content:center}}
+
+
+.calendar-page{max-width:1050px}
+.calendar-heading{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+.calendar-heading h3{margin:0 0 5px}
+.calendar-heading p{margin:0;color:#879283;font-size:12px;line-height:1.5}
+.calendar-heading-icon{width:46px;height:46px;border-radius:14px;background:#eff5e8;color:#679348;display:grid;place-items:center;flex-shrink:0}
+.calendar-month-bar{display:flex;align-items:center;gap:10px;margin:8px 0 16px}
+.calendar-month-bar h4{font:800 17px Manrope;text-transform:capitalize;color:#354b35;margin:0 auto 0 2px}
+.calendar-arrow{width:35px;height:35px;border:1px solid #e8eee3;background:#fff;border-radius:10px;color:#5f7957;display:grid;place-items:center;cursor:pointer}
+.calendar-arrow:hover,.calendar-today-btn:hover{background:#eff6e8}
+.calendar-today-btn{border:1px solid #dce8d3;background:#f7faf3;color:#5d8347;border-radius:9px;padding:8px 12px;font-size:11px;font-weight:700;cursor:pointer}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.calendar-weekday{text-align:center;color:#9aa394;font-size:10px;font-weight:700;padding:8px 0}
+.calendar-day{min-height:76px;border:1px solid #edf0e9;background:#fff;border-radius:10px;padding:8px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;cursor:pointer;color:#425341}
+.calendar-day:hover{border-color:#bdd4ae;background:#f9fcf6}
+.calendar-day>span{font-size:13px;font-weight:700}
+.calendar-day.outside{background:#fafbf9;color:#c0c8bc}
+.calendar-day.selected{border:2px solid #76a257;background:#f1f7eb;padding:7px}
+.calendar-day.is-today>span{color:#5b923d}
+.calendar-day small{display:flex;flex-direction:column;gap:3px;font-size:9px;line-height:1.2}
+.calendar-day small i{font-style:normal;color:#668e4e;white-space:nowrap}
+.calendar-legend{display:flex;gap:17px;flex-wrap:wrap;margin:13px 0 18px;color:#879283;font-size:10px}
+.calendar-legend span{display:flex;align-items:center;gap:6px}
+.legend-meal,.legend-water{width:8px;height:8px;border-radius:50%;background:#83a967}
+.legend-water{background:#65a9bd}
+.calendar-month-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:15px;border-radius:12px;background:#f7f9f4;margin-bottom:22px}
+.calendar-month-summary>div{display:flex;flex-direction:column;gap:4px}
+.calendar-month-summary b{font:800 19px Manrope;color:#45613e}
+.calendar-month-summary small{font-size:10px;color:#8a9685}
+.calendar-selected-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.calendar-selected-heading h4{font:700 15px Manrope;text-transform:capitalize;color:#354b35;margin:0 0 4px}
+.calendar-selected-heading p{font-size:10px;color:#8a9685;margin:0}
+.calendar-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.calendar-detail-card{border:1px solid #edf0e9;border-radius:12px;padding:14px;min-width:0}
+.calendar-detail-card h5{display:flex;align-items:center;gap:7px;font:700 12px Manrope;color:#506a49;margin:0 0 10px}
+.calendar-detail-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid #f0f2ed}
+.calendar-detail-row>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.calendar-detail-row b{font-size:11px;color:#4b5d48}
+.calendar-detail-row small{font-size:9px;color:#909b8d;line-height:1.4}
+.calendar-detail-row strong{font-size:10px;color:#6d895b;white-space:nowrap}
+.calendar-empty{font-size:10px;color:#9aa394;line-height:1.5}
+.calendar-water-total{border-top:1px solid #edf0e9;padding-top:10px;text-align:right;color:#438ba0;font-size:11px;font-weight:700}
+@media(max-width:700px){.calendar-day{min-height:62px;padding:6px;gap:5px}.calendar-day.selected{padding:5px}.calendar-day small{font-size:8px}.calendar-detail-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.calendar-grid{gap:3px}.calendar-day{min-height:54px;padding:4px;border-radius:7px}.calendar-day.selected{padding:3px}.calendar-day>span{font-size:11px}.calendar-day small{font-size:7px}.calendar-month-summary{padding:11px;gap:6px}.calendar-month-summary b{font-size:15px}.calendar-month-summary small{font-size:9px}.calendar-month-bar{gap:6px}}
+
+
+.recipes-page{max-width:1100px}
+.recipes-heading{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+.recipes-heading h3{margin:0 0 5px}
+.recipes-heading p{margin:0;color:#879283;font-size:12px;line-height:1.5}
+.recipes-heading-icon{width:46px;height:46px;border-radius:14px;background:#fff1e5;color:#bd8150;display:grid;place-items:center;flex-shrink:0}
+.recipes-tools{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:10px;margin-bottom:12px}
+.recipes-search{display:flex;align-items:center;gap:9px;padding:0 12px;border:1px solid #e8eee3;border-radius:10px;background:#fff;color:#91a087}
+.recipes-search input{width:100%;border:0;outline:0;padding:12px 0;background:transparent;font:12px 'DM Sans';color:#425341}
+.recipes-tools select{width:100%;min-width:0;border:1px solid #e8eee3;border-radius:10px;padding:0 11px;background:#fff;color:#5e6e59;font:12px 'DM Sans'}
+.recipes-count{font-size:10px;color:#98a191;margin:0 0 14px}
+.recipes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.recipe-card{border:1px solid #e9eee4;border-radius:14px;background:#fff;padding:16px;display:flex;flex-direction:column;min-width:0}
+.recipe-card-top{display:flex;align-items:center;justify-content:space-between}
+.recipe-category{display:inline-flex;align-items:center;padding:5px 9px;border-radius:20px;background:#f5f6ee;color:#758c5d;font-size:9px;font-weight:700}
+.recipe-favorite{border:0;background:#f8f9f6;color:#9aa593;border-radius:9px;width:33px;height:33px;display:grid;place-items:center;cursor:pointer}
+.recipe-favorite.active{color:#d77d76;background:#fff0ed}
+.recipe-card h4{font:700 15px Manrope;color:#344936;margin:12px 0 8px}
+.recipe-meta{display:flex;gap:13px;flex-wrap:wrap}
+.recipe-meta span{display:flex;align-items:center;gap:5px;color:#85927e;font-size:10px}
+.recipe-card>p{font-size:11px;line-height:1.55;color:#849080;margin:12px 0 16px;flex:1}
+.recipe-open-btn{border:0;background:#f2f7ed;color:#63884b;border-radius:9px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font:600 11px 'DM Sans';cursor:pointer}
+.recipe-open-btn:hover{background:#e9f2e0}
+.recipe-modal-backdrop{position:fixed;inset:0;background:#17231899;z-index:20;display:grid;place-items:center;padding:18px}
+.recipe-detail-modal{width:min(760px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:17px;padding:23px;box-shadow:0 18px 65px #18201835}
+.recipe-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;border-bottom:1px solid #edf0e9;padding-bottom:16px}
+.recipe-detail-head h3{font:800 21px Manrope;color:#344936;margin:9px 0 5px}
+.recipe-detail-head p{font-size:11px;color:#8b9787;margin:0}
+.recipe-close{border:0;background:#f3f5f0;color:#687763;width:35px;height:35px;border-radius:10px;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.recipe-detail-columns{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;padding:18px 0}
+.recipe-detail-columns h4{font:700 14px Manrope;color:#4e6945;margin:0 0 10px}
+.recipe-detail-columns ul,.recipe-detail-columns ol{padding-left:20px;margin:0}
+.recipe-detail-columns li{font-size:12px;line-height:1.65;color:#647160;padding:3px 0}
+.recipe-allergens{padding:12px;border-radius:10px;background:#fff8ed;color:#927347;font-size:10px;line-height:1.55}
+.recipe-allergens b{color:#876338}
+.recipe-note{font-size:11px;color:#7f8c78;line-height:1.55}
+.recipe-done-btn{margin-top:7px}
+@media(max-width:680px){.recipes-grid{grid-template-columns:1fr}.recipes-tools{grid-template-columns:1fr}.recipe-detail-columns{grid-template-columns:1fr;gap:16px}.recipe-detail-modal{padding:18px}}
+
+
+.shopping-heading-icon{background:#e8f3ed;color:#4f9471}
+.shopping-page{max-width:1000px}
+.shopping-create-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin:20px 0 14px}
+.shopping-create-row input,.shopping-save-controls input{min-width:0;border:1px solid #e7ede3;border-radius:10px;padding:12px 13px;background:#fff;color:#465744;font:12px 'DM Sans';outline-color:#9abd80}
+.shopping-create-row .primary-btn,.shopping-save-controls .primary-btn{display:flex;align-items:center;justify-content:center;gap:7px}
+.shopping-list-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px;color:#879381;font-size:11px;border-bottom:1px solid #edf0e9}
+.shopping-list-toolbar b{color:#4e6945}
+.text-action{border:0;background:transparent;color:#6d9455;font:600 11px 'DM Sans';cursor:pointer;padding:6px}
+.text-action:disabled{opacity:.4;cursor:not-allowed}
+.shopping-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:38px 15px;color:#94a18d}
+.shopping-empty h4{font:700 15px Manrope;color:#53664d;margin:12px 0 5px}
+.shopping-empty p{font-size:11px;line-height:1.6;max-width:340px;margin:0 0 15px}
+.shopping-items{display:flex;flex-direction:column}
+.shopping-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 4px;border-bottom:1px solid #eff2ec}
+.shopping-item-main{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+.shopping-item input[type=checkbox]{width:17px;height:17px;accent-color:#77a45a;flex-shrink:0}
+.shopping-edit-input{width:100%!important;min-width:0;border:1px solid #cbd8c2;border-radius:7px;padding:7px 8px;background:#fff;color:#50604d;font:inherit;font-size:12px}
+.shopping-item-name{font-size:12px;color:#50604d;overflow-wrap:anywhere}
+.shopping-item.checked .shopping-item-name{color:#a3ada0;text-decoration:line-through}
+.shopping-item-side{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.shopping-item-side small{font-size:9px;color:#96a18e;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shopping-item-side button,.archive-delete{border:0;background:transparent;color:#a2aa9c;padding:6px;cursor:pointer}
+.shopping-item-side button:hover,.archive-delete:hover{color:#d17870}
+.shopping-save-panel{margin-top:22px;padding:16px;border:1px solid #e9eee4;border-radius:13px;background:#fbfcf9}
+.shopping-save-panel h4,.shopping-archive-heading h4{font:700 13px Manrope;color:#4d6248;margin:0 0 5px}
+.shopping-save-panel p{font-size:10px;color:#929d8c;margin:0;line-height:1.5}
+.shopping-save-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-top:12px}
+.shopping-archive{margin-top:23px}
+.shopping-archive-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.shopping-archive-heading span{font-size:10px;color:#9aa593}
+.shopping-muted{font-size:11px;color:#9aa593}
+.shopping-archive-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 3px;border-bottom:1px solid #eff2ec}
+.shopping-archive-card>div:first-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.shopping-archive-card b{font-size:11px;color:#53634f;overflow-wrap:anywhere}
+.shopping-archive-card small{font-size:9px;color:#98a292}
+.shopping-archive-card>div:last-child{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.shopping-footnote{font-size:10px;color:#929d8c;line-height:1.6;margin-top:17px}
+@media(max-width:600px){.shopping-create-row,.shopping-save-controls{grid-template-columns:1fr}.shopping-create-row .primary-btn,.shopping-save-controls .primary-btn{min-height:42px}.shopping-list-toolbar{align-items:flex-start}.shopping-item-side small{max-width:85px}}
+
+
+.planner-page{max-width:1100px}
+.planner-heading-icon{background:#e9efff;color:#6882bd}
+.planner-week-toolbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin:18px 0}
+.planner-week-toolbar>div{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+.planner-week-toolbar>div>b{font:700 12px Manrope;color:#56674f}
+.planner-week-toolbar .text-action{font-size:10px}
+.planner-week-toolbar .outline-btn{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.planner-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.planner-day-card{border:1px solid #e9eee4;border-radius:13px;background:#fff;padding:14px;min-width:0}
+.planner-day-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.planner-day-heading>b{font:700 12px Manrope;color:#4f644a;text-transform:capitalize}
+.planner-day-heading>span{font-size:9px;font-weight:700;color:#648b4f;background:#eef6e8;border-radius:15px;padding:4px 8px}
+.planner-slot{display:grid;grid-template-columns:75px minmax(0,1fr) 26px;align-items:center;gap:7px;margin:8px 0}
+.planner-slot>span{font-size:10px;color:#879382}
+.planner-slot select{width:100%;min-width:0;border:1px solid #e9eee4;border-radius:8px;padding:8px 7px;background:#fbfcfa;color:#52624d;font:10px 'DM Sans'}
+.planner-remove{width:25px;height:25px;border:0;border-radius:7px;background:#fff1ef;color:#c17c75;display:grid;place-items:center;cursor:pointer}
+.planner-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:18px;padding:15px;border:1px solid #e9eee4;border-radius:12px;background:#fbfcf9}
+.planner-footer>b,.planner-footer div>b{font:700 12px Manrope;color:#52664c}
+.planner-footer p{font-size:10px;color:#929d8c;margin:5px 0 0;line-height:1.5}
+.planner-footer .primary-btn{display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.planner-footer .primary-btn:disabled{opacity:.45;cursor:not-allowed}
+.planner-note{font-size:10px;line-height:1.6;color:#929d8c;margin-top:13px}
+@media(max-width:720px){.planner-days{grid-template-columns:1fr}}
+@media(max-width:540px){.planner-week-toolbar{grid-template-columns:1fr 1fr;gap:8px}.planner-week-toolbar>div{grid-column:1/-1;grid-row:1}.planner-week-toolbar .outline-btn{justify-content:center;padding:9px 7px;font-size:10px}.planner-footer{align-items:stretch;flex-direction:column}.planner-footer .primary-btn{min-height:42px}.planner-slot{grid-template-columns:70px minmax(0,1fr) 26px}}
+
+
+.assistant-page{max-width:900px}
+.assistant-heading-icon{background:#eee9ff;color:#8069b8}
+.assistant-disclaimer{margin:16px 0;padding:12px 14px;border:1px solid #eee8dc;border-radius:11px;background:#fffaf0;color:#88764e;font-size:11px;line-height:1.6}
+.assistant-suggestions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0 16px}
+.assistant-suggestions>span{width:100%;font-size:10px;color:#8d9988}
+.assistant-suggestions button{border:1px solid #e7e9f2;border-radius:18px;background:#fff;padding:8px 11px;color:#69758d;font:10px 'DM Sans';cursor:pointer}
+.assistant-suggestions button:disabled{opacity:.5;cursor:wait}
+.assistant-chat{display:flex;flex-direction:column;gap:13px;max-height:460px;min-height:220px;overflow-y:auto;padding:15px;border:1px solid #edf0e8;border-radius:14px;background:#fbfcf9}
+.assistant-message{display:flex;align-items:flex-start;gap:9px;max-width:90%}
+.assistant-message p{margin:0;padding:11px 13px;border-radius:4px 13px 13px 13px;background:#fff;border:1px solid #edf0e8;color:#566452;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.assistant-message.user-message{align-self:flex-end;flex-direction:row-reverse}
+.assistant-message.user-message p{background:#eef3ff;border-color:#e2e9fa;color:#536486;border-radius:13px 4px 13px 13px}
+.assistant-avatar{width:29px;height:29px;flex:0 0 29px;display:grid;place-items:center;border-radius:50%;background:#e9efdf;color:#6c895a;font-size:10px;font-weight:700}
+.user-message .assistant-avatar{background:#e9eafa;color:#7b79ae}
+.assistant-compose{display:flex;align-items:stretch;gap:9px;margin-top:12px}
+.assistant-compose textarea{flex:1;min-width:0;resize:vertical;border:1px solid #e6ebdf;border-radius:11px;padding:12px;color:#53634e;font:12px 'DM Sans';background:#fff}
+.assistant-compose textarea:focus{outline:2px solid #dce8d2;border-color:#a8bd99}
+.assistant-compose .primary-btn{display:flex;align-items:center;justify-content:center;gap:6px;align-self:stretch}
+.assistant-compose .primary-btn:disabled{opacity:.45;cursor:not-allowed}
+.assistant-error{color:#b45d55;font-size:11px;margin:8px 0}
+.assistant-footnote{font-size:10px;color:#9aa394;line-height:1.5;margin-top:10px}
+@media(max-width:540px){.assistant-message{max-width:96%}.assistant-chat{padding:10px;max-height:52vh}.assistant-compose{flex-direction:column}.assistant-compose .primary-btn{min-height:42px}}
+
+
+.preferences-page{max-width:900px}
+.preferences-heading-icon{background:#f0ebff;color:#8170b3}
+.preferences-privacy{margin:16px 0;padding:13px 15px;border:1px solid #e6eddf;border-radius:12px;background:#f8fbf5}
+.preferences-privacy>b{display:flex;align-items:center;gap:7px;color:#627c53;font-size:12px}
+.preferences-privacy p{font-size:11px;line-height:1.6;color:#84917d;margin:7px 0 0}
+.preference-field{display:flex;flex-direction:column;gap:9px;padding:16px 0;border-bottom:1px solid #edf0e9}
+.preference-field>label{font:700 13px Manrope;color:#52654c}
+.preference-field textarea{width:100%;resize:vertical;border:1px solid #e5eadf;border-radius:10px;padding:11px 12px;background:#fff;color:#53634e;font:12px 'DM Sans'}
+.preference-field textarea:focus{outline:2px solid #e0ead7;border-color:#afc39f}
+.preference-field>.outline-btn{align-self:flex-start;padding:8px 12px}
+.preference-field>.outline-btn:disabled{opacity:.45;cursor:not-allowed}
+.preference-chips{display:flex;flex-wrap:wrap;gap:7px}
+.preference-chips button{display:inline-flex;align-items:center;gap:6px;border:1px solid #e6ebdf;border-radius:18px;padding:6px 10px;background:#f8faf5;color:#63765b;font:10px 'DM Sans';cursor:pointer}
+.preference-chips button:hover{background:#eef4e8}
+.preferences-warning{margin:5px 0 0;padding:11px 12px;border-radius:9px;background:#fff8eb;color:#96794b;font-size:10px;line-height:1.6}
+.preferences-clear{margin-top:15px;color:#a66b62}
+@media(max-width:540px){.preference-field>.outline-btn{width:100%;min-height:38px}.preferences-privacy{padding:11px}}
+
+
+.progress-month-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:15px}
+.progress-month-toolbar h4{margin:0 0 4px}
+.progress-month-toolbar p{margin:0;color:#899484;font-size:11px;text-transform:capitalize}
+.progress-month-toolbar label{display:flex;align-items:center;gap:8px;color:#75836e;font-size:11px}
+.progress-month-toolbar input{border:1px solid #e4eadd;border-radius:9px;padding:8px;background:#fff;color:#596b51;font:12px 'DM Sans'}
+.month-summary-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.progress-comparison{margin-top:18px;padding:14px 15px;border:1px solid #edf0e8;border-radius:12px;background:#fbfcf9}
+.progress-comparison h4{margin:0 0 10px;color:#5c7053;font:700 12px Manrope}
+.progress-compare-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid #edf0e8;color:#788474;font-size:11px}
+.progress-compare-row b{color:#52664a;font-size:12px;text-align:right}
+.progress-compare-row small{color:#9aa393;font-size:10px;font-weight:500}
+.progress-report-action{display:flex;justify-content:flex-end;margin-top:13px}
+.progress-report-action .outline-btn{display:inline-flex;align-items:center;gap:7px}
+.weekly-water-summary{margin-top:10px;padding:10px 12px;border-radius:9px;background:#f2f7ed;color:#718367;font-size:11px}
+.weekly-water-summary b{color:#58734c}
+@media(max-width:560px){.progress-month-toolbar{align-items:flex-start;flex-direction:column}.progress-month-toolbar label{width:100%;justify-content:space-between}.progress-month-toolbar input{flex:1;max-width:190px}.month-summary-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.progress-compare-row{align-items:flex-start}.progress-report-action .outline-btn{width:100%;justify-content:center}}
+
+
+.reminders-page{max-width:900px}
+.reminders-heading-icon{background:#fff2e6;color:#c28a4f}
+.reminder-permission{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0;padding:14px 15px;border:1px solid #e9eee3;border-radius:12px;background:#f9fbf7}
+.reminder-permission>div{display:flex;flex-direction:column;gap:4px}
+.reminder-permission b{color:#5e7155;font:700 12px Manrope}
+.reminder-permission small{color:#929c8c;font-size:10px}
+.reminder-permission .outline-btn{white-space:nowrap;padding:9px 12px}
+.reminder-permission .outline-btn:disabled{opacity:.55;cursor:default}
+.reminder-form{display:grid;grid-template-columns:minmax(0,1fr) 140px auto;align-items:end;gap:12px;padding:16px;border:1px solid #edf0e8;border-radius:13px;background:#fff}
+.reminder-form label{display:flex;flex-direction:column;gap:7px;color:#65765c;font:700 11px Manrope}
+.reminder-form input{width:100%;min-width:0;border:1px solid #e5eadf;border-radius:9px;padding:10px;background:#fff;color:#52644c;font:12px 'DM Sans'}
+.reminder-form input:focus{outline:2px solid #e1ead8;border-color:#b8c9ab}
+.reminder-form .primary-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;padding:10px 13px}
+.reminder-presets{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:13px 0 22px}
+.reminder-presets>span{color:#929c8c;font-size:10px}
+.reminder-presets button{border:1px solid #e7ecdf;border-radius:16px;padding:6px 10px;background:#f8faf5;color:#708166;font:10px 'DM Sans';cursor:pointer}
+.reminder-list-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.reminder-list-heading h4{margin:0;color:#5c7053;font:700 13px Manrope}
+.reminder-list-heading span{color:#9aa393;font-size:10px}
+.reminder-list{display:flex;flex-direction:column;gap:8px}
+.reminder-item{display:grid;grid-template-columns:88px minmax(0,1fr) auto 32px;align-items:center;gap:12px;padding:12px;border:1px solid #edf0e8;border-radius:11px;background:#fff}
+.reminder-disabled{opacity:.58}
+.reminder-clock{display:flex;align-items:center;gap:7px;color:#8a9b7e}
+.reminder-clock b{color:#586c4f;font-size:14px;font-variant-numeric:tabular-nums}
+.reminder-item-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.reminder-item-info b{overflow:hidden;text-overflow:ellipsis;color:#5b6d53;font-size:11px}
+.reminder-item-info small{color:#9aa393;font-size:9px}
+.reminder-toggle{display:flex;align-items:center;gap:6px;color:#7e8b75;font-size:10px;white-space:nowrap}
+.reminder-toggle input{accent-color:#87a477}
+.reminder-item .archive-delete{display:grid;place-items:center;border:0;background:transparent;color:#a9b09f;cursor:pointer}
+.reminder-disclaimer{margin-top:18px;padding:13px 14px;border-radius:11px;background:#fff8ed;color:#947b55}
+.reminder-disclaimer b{font:700 11px Manrope}
+.reminder-disclaimer p{margin:6px 0 0;font-size:10px;line-height:1.65}
+@media(max-width:620px){.reminder-form{grid-template-columns:minmax(0,1fr) 110px}.reminder-form .primary-btn{grid-column:1/-1;width:100%}.reminder-permission{align-items:flex-start;flex-direction:column}.reminder-item{grid-template-columns:78px minmax(0,1fr) 30px;gap:8px}.reminder-toggle{grid-column:2;grid-row:2}.reminder-item .archive-delete{grid-column:3;grid-row:1/3}.reminder-clock{grid-row:1/3;align-self:center}}
+
+
+.cloud-page{max-width:900px}
+.cloud-heading-icon{background:#eaf3ff;color:#5b83b8}
+.cloud-notice{margin:18px 0;padding:15px 16px;border:1px solid #e2ebf5;border-radius:12px;background:#f5f9ff;color:#617d9d}
+.cloud-notice b{font:700 12px Manrope}
+.cloud-notice p{margin:6px 0 0;font-size:11px;line-height:1.65}
+.cloud-setup-steps{display:flex;flex-direction:column;gap:11px;margin:18px 0;padding-left:23px;color:#65765c;font-size:11px;line-height:1.7}
+.cloud-setup-steps li{padding-left:4px}
+.cloud-setup-steps code,.cloud-small-note code{padding:2px 5px;border-radius:5px;background:#f0f3ec;color:#697b60;font-size:10px;overflow-wrap:anywhere}
+.cloud-small-note{color:#929c8c;font-size:10px;line-height:1.65}
+.cloud-login{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;margin:18px 0}
+.cloud-login label{display:flex;flex-direction:column;gap:7px;color:#65765c;font:700 11px Manrope}
+.cloud-login input{width:100%;min-width:0;border:1px solid #e5eadf;border-radius:9px;padding:11px;background:#fff;color:#52644c;font:12px 'DM Sans'}
+.cloud-login .primary-btn{white-space:nowrap;padding:11px 16px}
+.cloud-account{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid #e9eee3;border-radius:12px;background:#f9fbf7}
+.cloud-account>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cloud-account b{color:#5e7155;font:700 12px Manrope}
+.cloud-account small{color:#929c8c;font-size:10px;overflow-wrap:anywhere}
+.cloud-account .outline-btn{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.cloud-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:16px 0}
+.cloud-actions article{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;border:1px solid #edf0e8;border-radius:12px;background:#fff;color:#829775}
+.cloud-actions article>b{color:#5b6d53;font:700 12px Manrope}
+.cloud-actions article p{flex:1;margin:0;color:#929c8c;font-size:10px;line-height:1.6}
+.cloud-actions article button{margin-top:8px}
+.cloud-status{margin:14px 0;padding:12px 14px;border-radius:10px;background:#f0f6eb;color:#627b55;font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+.cloud-privacy{margin-top:18px;padding:14px 15px;border-radius:11px;background:#fff8ed;color:#947b55}
+.cloud-privacy b{font:700 11px Manrope}
+.cloud-privacy p{margin:6px 0 0;font-size:10px;line-height:1.7}
+@media(max-width:620px){.cloud-login{grid-template-columns:1fr}.cloud-login .primary-btn{width:100%}.cloud-actions{grid-template-columns:1fr}.cloud-account{align-items:flex-start;flex-direction:column}.cloud-account .outline-btn{width:100%;justify-content:center}}
+
+
+/* Etapa 19: fecha y estado de la copia remota */
+.cloud-metadata{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;padding:14px 16px;border:1px solid var(--border-color,#e7e7e7);border-radius:14px;background:var(--surface-soft,#fafafa)}
+.cloud-metadata>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cloud-metadata b{font-size:.9rem}
+.cloud-metadata small{color:var(--muted,#737373);overflow-wrap:anywhere}
+@media(max-width:560px){.cloud-metadata{align-items:stretch;flex-direction:column}.cloud-metadata .outline-btn{width:100%;justify-content:center}}
+
+
+/* Etapa 20: accesibilidad y navegación por teclado */
+.skip-link{position:fixed;z-index:10000;top:12px;left:12px;transform:translateY(-160%);padding:12px 16px;border-radius:10px;background:#182b25;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.2)}
+.skip-link:focus{transform:translateY(0);outline:3px solid #f0b84b;outline-offset:3px}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #287b63;outline-offset:3px}
+button:disabled{cursor:not-allowed}
+#main-content:focus{outline:none}
+#main-content{scroll-margin-top:18px}
+.modal[role="dialog"]{max-height:min(88vh,900px);overflow-y:auto;overscroll-behavior:contain}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(forced-colors:active){:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid Highlight;outline-offset:3px}}
+
+
+/* Etapa 21: estado de conexión y accesibilidad offline */
+.connection-status{display:inline-flex;align-items:center;gap:7px;margin-top:9px;font-size:11px;font-weight:600;color:#64834f}.connection-status>span{width:8px;height:8px;border-radius:50%;background:#70a653;display:inline-block}.connection-status.offline{color:#9a6a35}.connection-status.offline>span{background:#d49a4e}
+
+
+/* Etapa 22: navegación móvil compacta y objetivos táctiles */
+@media(max-width:650px){
+  .mobile-nav{display:flex;align-items:stretch;gap:3px;padding:7px 8px max(7px,env(safe-area-inset-bottom));min-height:62px;box-shadow:0 -5px 22px rgba(43,62,38,.08)}
+  .mobile-nav-item{flex:1 1 0;min-width:0;min-height:46px;padding:6px 3px;justify-content:center;gap:4px;border-radius:10px;font-size:9px;white-space:nowrap}
+  .mobile-nav-item span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .mobile-nav-item.active{background:#eff6e8}
+  .mobile-more-menu{position:absolute;right:8px;bottom:calc(100% + 9px);width:min(340px,calc(100vw - 16px));max-height:min(60vh,430px);overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px;border:1px solid #e7ede2;border-radius:16px;background:#fff;box-shadow:0 12px 35px rgba(35,54,31,.18)}
+  .mobile-more-item{display:flex;min-width:0;min-height:54px;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid transparent;border-radius:10px;background:#fbfcf9;color:#71806b;padding:7px 4px;font:600 10px 'DM Sans';cursor:pointer}
+  .mobile-more-item span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mobile-more-item.active{background:#eff6e8;border-color:#dce9d2;color:#56873c}
+  .main{padding-left:13px;padding-right:13px;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  .topbar{gap:10px;align-items:center}
+  .topbar>div{min-width:0}
+  .topbar h1{font-size:clamp(19px,5vw,22px);overflow-wrap:anywhere}
+  .download-btn{flex:0 0 42px;width:42px;height:42px;justify-content:center;padding:0}
+  .download-btn span{display:none}
+  .welcome-card{padding:20px 17px}
+  .welcome-card h2{max-width:270px;font-size:clamp(21px,6vw,25px)}
+  .stat-card,.panel{min-width:0}
+  .history-filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .history-filters>*{min-width:0}
+  .modal-backdrop{padding:10px;align-items:end}
+  .modal{width:100%;max-height:calc(92dvh - env(safe-area-inset-top));border-radius:18px 18px 12px 12px;padding:19px 16px}
+  .modal input,.modal select,.modal textarea,.form-input{font-size:16px}
+  .primary-btn,.outline-btn,.filter-clear,.download-btn,.mobile-nav-item,.mobile-more-item{touch-action:manipulation}
+  .primary-btn,.outline-btn,.filter-clear{min-height:42px}
+  .assistant-compose textarea,.preference-field textarea{font-size:16px}
+}
+@media(max-width:380px){
+  .mobile-more-menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mobile-nav-item{font-size:8px}
+  .main{padding-left:10px;padding-right:10px}
+  .stats-grid{gap:7px}
+  .stat-card{padding:10px}
+  .stat-number{font-size:20px}
+}
+
+
+/* Etapa 24: centro local de notificaciones y actividad */
+.activity-heading-icon{background:#fff1e8;color:#c27b4b}
+.activity-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px 0;padding:13px 15px;border:1px solid #edf0e8;border-radius:12px;background:#fbfcf9}
+.activity-toolbar>div:first-child{display:flex;flex-direction:column;gap:4px}
+.activity-toolbar b{color:#5b6d53;font:700 12px Manrope}
+.activity-toolbar small{color:#929c8c;font-size:10px}
+.activity-toolbar>div:last-child{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.activity-toolbar .outline-btn{min-height:36px;padding:8px 12px;font-size:10px}
+.activity-toolbar .text-action{font-size:10px}
+.activity-list{display:flex;flex-direction:column;gap:9px}
+.activity-item{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:start;gap:11px;padding:13px;border:1px solid #e9eee3;border-radius:12px;background:#fff}
+.activity-item.activity-read{background:#fbfcfa;opacity:.78}
+.activity-indicator{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#eef4e9;color:#78956a}
+.activity-success .activity-indicator{background:#eaf5e9;color:#5b9861}
+.activity-warning .activity-indicator{background:#fff5e7;color:#c28c3e}
+.activity-error .activity-indicator{background:#fff0ee;color:#c66c62}
+.activity-content{min-width:0}
+.activity-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.activity-title-row b{color:#586b50;font:700 11px Manrope}
+.activity-title-row time{flex-shrink:0;color:#9aa393;font-size:9px}
+.activity-content p{margin:6px 0;color:#778471;font-size:10px;line-height:1.6;overflow-wrap:anywhere}
+.activity-content small{color:#a0a99a;font-size:9px}
+.activity-actions{display:flex;align-items:center;gap:6px}
+.activity-actions .archive-delete{width:28px;height:28px;border:0;border-radius:7px;background:transparent;color:#9aa393;cursor:pointer}
+.activity-actions .archive-delete:hover{background:#f0f4ec;color:#627b55}
+.activity-note{margin-top:18px;padding:13px 15px;border-radius:11px;background:#f5f8f1;color:#75866c}
+.activity-note b{font:700 11px Manrope}
+.activity-note p{margin:6px 0 0;font-size:10px;line-height:1.65}
+@media(max-width:620px){
+  .activity-toolbar{align-items:stretch;flex-direction:column}
+  .activity-toolbar>div:last-child{align-items:stretch;flex-direction:column}
+  .activity-toolbar>div:last-child>*{width:100%;justify-content:center}
+  .activity-item{grid-template-columns:34px minmax(0,1fr) auto;gap:8px;padding:10px}
+  .activity-indicator{width:32px;height:32px}
+  .activity-title-row{flex-direction:column;gap:3px}
+  .activity-title-row time{order:1}
+}
+
+
+/* Etapa 25: configuración general y accesibilidad visual */
+.settings-heading-icon{background:#edf2fb;color:#637da9}
+.settings-section{margin-top:22px;padding-top:18px;border-top:1px solid #edf0e9}
+.settings-section-title h4{margin:0 0 5px;color:#435642;font:700 13px Manrope}
+.settings-section-title p{margin:0;color:#899487;font-size:10px;line-height:1.5}
+.settings-setting,.settings-toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid #f0f2ed}
+.settings-setting>div:first-child,.settings-toggle>span{display:flex;flex-direction:column;gap:4px}
+.settings-setting b,.settings-toggle b{color:#53664e;font-size:11px}
+.settings-setting small,.settings-toggle small{color:#929c8e;font-size:10px;line-height:1.5}
+.accent-options{display:flex;gap:9px;flex-wrap:wrap}
+.accent-choice{min-width:54px;display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid transparent;border-radius:9px;background:#fafbf8;padding:7px;cursor:pointer}
+.accent-choice>span{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 2px white,0 0 0 3px #e2e8dc}
+.accent-choice.selected{border-color:#cbdcbe;background:#f1f7ec}
+.accent-choice small{font-size:9px;color:#778372}
+.settings-toggle input{width:19px;height:19px;accent-color:#628e45;flex-shrink:0}
+.settings-reset{margin-top:12px;font-size:10px}
+.settings-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.settings-shortcuts>button{display:flex;align-items:center;gap:10px;min-width:0;padding:13px;border:1px solid #e9eee4;border-radius:11px;background:#fff;color:#71866a;text-align:left;cursor:pointer}
+.settings-shortcuts>button>span{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.settings-shortcuts b{color:#53664e;font-size:10px}
+.settings-shortcuts small{color:#929c8e;font-size:9px;line-height:1.4}
+.settings-shortcuts>button:hover{background:#f8faf5;border-color:#dce7d4}
+.settings-data-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+.settings-data-actions .outline-btn{margin:0;min-height:42px}
+.settings-privacy-note{margin-top:14px;padding:13px;border-radius:10px;background:#f5f8f1;color:#75866c}
+.settings-privacy-note b{font:700 10px Manrope}
+.settings-privacy-note p{margin:5px 0 0;font-size:9px;line-height:1.65}
+.accent-ocean .primary-btn,.accent-ocean .download-btn{background:#3f7f91;box-shadow:0 5px 13px #3f7f9120}
+.accent-ocean .primary-btn:hover,.accent-ocean .download-btn:hover{background:#326879}
+.accent-ocean .nav-item.active,.accent-ocean .nav-item:hover,.accent-ocean .mobile-nav-item.active{background:#eaf3f6;color:#3f7f91}
+.accent-ocean .brand-icon{background:#eaf3f6;color:#3f7f91}
+.accent-violet .primary-btn,.accent-violet .download-btn{background:#7864a8;box-shadow:0 5px 13px #7864a820}
+.accent-violet .primary-btn:hover,.accent-violet .download-btn:hover{background:#65528f}
+.accent-violet .nav-item.active,.accent-violet .nav-item:hover,.accent-violet .mobile-nav-item.active{background:#f1eef8;color:#7864a8}
+.accent-violet .brand-icon{background:#f1eef8;color:#7864a8}
+.accent-amber .primary-btn,.accent-amber .download-btn{background:#b88642;box-shadow:0 5px 13px #b8864220}
+.accent-amber .primary-btn:hover,.accent-amber .download-btn:hover{background:#9c6e31}
+.accent-amber .nav-item.active,.accent-amber .nav-item:hover,.accent-amber .mobile-nav-item.active{background:#fbf3e7;color:#a87936}
+.accent-amber .brand-icon{background:#fbf3e7;color:#a87936}
+.high-contrast{color:#17251a}
+.high-contrast .panel,.high-contrast .stat-card,.high-contrast .activity-item{border-color:#b6c2ae}
+.high-contrast .panel p,.high-contrast .settings-section-title p,.high-contrast .settings-toggle small,.high-contrast .settings-setting small{color:#596653}
+.high-contrast .nav-item,.high-contrast .mobile-nav-item{color:#4b5c47}
+.compact-mode .panel,.compact-mode .stat-card{padding:13px}
+.compact-mode .settings-section{margin-top:15px;padding-top:13px}
+.compact-mode .settings-setting,.compact-mode .settings-toggle{padding:10px 0}
+.compact-mode .meal-row{padding:7px 0}
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+@media(max-width:620px){
+  .settings-shortcuts,.settings-data-actions{grid-template-columns:1fr}
+  .settings-setting{align-items:flex-start;flex-direction:column}
+  .accent-options{width:100%;justify-content:space-between}
+}
+
+
+/* Etapa 28: estados de interacción y foco accesible */
+:where(button, input, select, textarea, a, [tabindex]):focus-visible{outline:3px solid var(--focus-ring, #477fbd);outline-offset:3px}
+:where(button, input, select, textarea):disabled{cursor:not-allowed;opacity:.58}
+button[aria-busy="true"]{cursor:progress;position:relative}
+[role="alert"]{scroll-margin-block:1rem}
+@media(prefers-reduced-motion:reduce){:where(*, *::before, *::after){scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Etapa 30: guía de instalación PWA */
+.install-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;border:1px solid #dfe8d8;border-radius:14px;background:#f8faf5}
+.install-card-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.install-card-copy b{font-size:13px;color:#43583b}
+.install-card-copy small,.install-help small{font-size:11px;line-height:1.6;color:#71806a}
+.install-card .primary-btn{width:auto;min-width:145px;margin:0}
+.install-feedback{margin:10px 0 0;padding:10px 12px;border-radius:9px;background:#edf5e8;color:#46643a;font-size:12px;line-height:1.5}
+.install-help{display:grid;gap:8px;margin-top:13px}
+.install-help p{margin:0;padding:10px 12px;border-radius:9px;background:#f7f8f5;color:#687663;font-size:11px;line-height:1.55}
+.install-help p b{color:#40543a}
+.install-help small{display:block;padding:2px 3px}
+@media(max-width:620px){.install-card{align-items:stretch;flex-direction:column}.install-card .primary-btn{width:100%}}
+
+/* Etapa 32: panel de diagnóstico */
+.diagnostics-toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 10px}
+.diagnostics-toolbar .primary-btn,.diagnostics-toolbar .outline-btn{width:auto;margin:0}
+.diagnostics-time{font-size:11px;color:#7a8673;margin:8px 0 14px}
+.diagnostics-list{display:grid;gap:10px;margin-top:16px}
+.diagnostic-item{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:11px;padding:13px;border:1px solid #e5eae1;border-radius:12px;background:#fbfcfa}
+.diagnostic-indicator{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:800;background:#e8f2e4;color:#426b37}
+.diagnostic-warning .diagnostic-indicator{background:#fff3d9;color:#946b1d}
+.diagnostic-error .diagnostic-indicator{background:#fde9e7;color:#a7443d}
+.diagnostic-item b{font-size:13px;color:#344332}
+.diagnostic-item p{margin:3px 0 0;font-size:11px;line-height:1.5;color:#74806e}
+.diagnostic-item>small{font-size:10px;font-weight:700;color:#527047}
+.diagnostic-warning>small{color:#946b1d}
+.diagnostic-error>small{color:#a7443d}
+.diagnostics-note{margin-top:18px;padding:13px 15px;border-radius:12px;background:#f3f6ef}
+.diagnostics-note b{font-size:12px;color:#40563a}
+.diagnostics-note p{margin:5px 0 0;font-size:11px;line-height:1.6;color:#6d7967}
+@media(max-width:620px){.diagnostics-toolbar{flex-direction:column}.diagnostics-toolbar button{width:100%!important}.diagnostic-item{grid-template-columns:28px minmax(0,1fr)}.diagnostic-item>small{grid-column:2}}
+
+/* Etapa 33: panel principal y gráficas interactivas */
+.welcome-card{background:radial-gradient(circle at 86% 28%,#f7f9e9 0,#e9f2df 38%,#e3efda 100%);border:1px solid #dce9d2;box-shadow:0 12px 30px #526d3b0b;transition:transform .22s ease,box-shadow .22s ease}
+.welcome-card:hover{box-shadow:0 16px 34px #526d3b14;transform:translateY(-2px)}
+.stat-card{box-shadow:0 5px 18px #526d3b08;transition:transform .2s ease,border-color .2s ease}
+.stat-card:hover{transform:translateY(-2px);border-color:#dce8d4}
+.dashboard-insights{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(230px,1fr);gap:14px;margin-top:15px}
+.dashboard-chart-card,.dashboard-moments-card{min-width:0;padding:19px;border:1px solid #e9eee4;border-radius:16px;background:linear-gradient(145deg,#fff 0%,#fbfcf9 100%);box-shadow:0 7px 22px #526d3b08}
+.dashboard-chart-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dashboard-kicker{font-size:9px;font-weight:800;letter-spacing:1.2px;color:#86a66b}
+.dashboard-chart-heading h3,.dashboard-moments-card h3{margin:5px 0 3px;font:800 16px Manrope;color:#354a34}
+.dashboard-chart-heading p,.dashboard-moments-card p{margin:0;color:#929c8d;font-size:10px;line-height:1.5}
+.dashboard-range{display:flex;gap:3px;padding:3px;border-radius:9px;background:#f0f4eb;flex:none}
+.dashboard-range button{border:0;background:transparent;padding:6px 9px;border-radius:7px;color:#819078;font:700 10px 'DM Sans';cursor:pointer}
+.dashboard-range button.active{background:#fff;color:#557c3e;box-shadow:0 1px 4px #3e5c301c}
+.dashboard-bars{height:145px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:12px;padding:15px 5px 0}
+.dashboard-bars-month{grid-template-columns:repeat(30,minmax(0,1fr));gap:3px;overflow-x:auto}
+.dashboard-bar-column{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-width:0}
+.dashboard-bar-track{height:100%;width:min(100%,25px);display:flex;align-items:flex-end;justify-content:center;border-radius:8px 8px 3px 3px;background:#f1f5ed;overflow:hidden}
+.dashboard-bar-track span{display:block;width:100%;min-height:3px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#a9c98b,#6f9a51);transition:height .35s ease}
+.dashboard-bar-column b{height:10px;font-size:9px;color:#698455}
+.dashboard-bar-column small{height:12px;font-size:9px;color:#9aa494;text-transform:capitalize}
+.dashboard-bars-month .dashboard-bar-track{width:100%;min-width:4px}
+.dashboard-bars-month .dashboard-bar-column small{font-size:8px}
+.dashboard-chart-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding-top:11px;border-top:1px solid #edf0e9;color:#84917d;font-size:10px}
+.dashboard-chart-foot button,.dashboard-link{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:#668a4b;font-size:10px;font-weight:700;cursor:pointer}
+.dashboard-moments-card{display:flex;flex-direction:column}
+.moment-list{display:grid;gap:13px;margin:20px 0 auto}
+.moment-row{display:grid;grid-template-columns:9px 1fr auto;align-items:center;gap:9px;color:#7c8975;font-size:11px}
+.moment-row b{color:#445b3d;font:800 13px Manrope}
+.moment-dot{width:8px;height:8px;border-radius:50%;background:#83a96a}
+.moment-dot-1{background:#e7ae7a}.moment-dot-2{background:#8bb5b0}.moment-dot-3{background:#b3a0cc}
+.dashboard-link{align-self:flex-start;margin-top:18px;padding:0}
+@media(max-width:900px){.dashboard-insights{grid-template-columns:1fr}.dashboard-moments-card{min-height:190px}}
+@media(max-width:620px){.welcome-card{padding:22px 20px;min-height:200px}.welcome-card h2{font-size:25px}.welcome-art{width:125px;height:130px;flex:none}.sun{width:115px;height:115px;right:0}.fruit{font-size:76px}.dashboard-chart-card,.dashboard-moments-card{padding:15px}.dashboard-chart-heading{flex-direction:column}.dashboard-range{align-self:flex-start}.dashboard-bars{gap:7px;height:125px}.dashboard-bars-month{gap:2px}.dashboard-chart-foot{align-items:flex-start;flex-direction:column}}
+
+/* Etapa 34: revisión detallada de alimentos detectados en fotografías */
+.photo-results-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.photo-results-heading>div{display:grid;gap:4px}
+.photo-results-heading>div>small{font-size:10px;color:#879181;line-height:1.5}
+.photo-review-tag{padding:6px 9px;border-radius:20px;background:#fff3dc;color:#8d6828;font-size:9px;font-weight:800;white-space:nowrap}
+.photo-result{position:relative}
+.photo-result-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.photo-confidence{display:inline-flex;padding:5px 8px;border-radius:20px;background:#eaf3e4;color:#557844;font-size:9px;font-weight:800}
+.photo-confidence-mid{background:#fff3dc;color:#8b6b2e}
+.photo-confidence-low{background:#fbe9e7;color:#a34d43}
+.photo-note-input{min-height:56px;resize:vertical;padding:10px 12px}
+.photo-result>.primary-btn{margin-top:12px}
+@media(max-width:520px){.photo-results-heading{align-items:flex-start;flex-direction:column}.photo-result-top{align-items:flex-start}.photo-review-tag{align-self:flex-start}}
+
+
+/* Historial agrupado por comida */
+.history-meal-group{background:#fbfcf9;border:1px solid #e7ede2;border-radius:14px;padding:12px;margin:10px 0}.history-meal-group-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 2px 10px;border-bottom:1px solid #e9eee5}.history-meal-group-head>div{display:flex;flex-direction:column;gap:4px}.history-meal-group-head b{font-size:13px;color:#43583c}.history-meal-group-head span{font-size:10px;color:#899584}.history-meal-group-head>strong{font-size:11px;color:#71836a;background:#edf3e8;border-radius:20px;padding:6px 9px}.history-meal-group-items .meal-row{border-bottom:1px solid #edf0e9;padding:10px 0;margin:0}.history-meal-group-items .meal-row:last-child{border-bottom:0}.history-meal-group-total{display:flex;justify-content:space-between;gap:10px;padding:10px 2px 0;color:#71806b;font-size:11px}.history-meal-group-total b{color:#526c45;font-size:12px}
+@media(max-width:650px){.history-meal-group{padding:9px}.history-meal-group-items .meal-row{flex-wrap:wrap}.history-meal-group-total{font-size:10px}}
+
+
+/* Etapa 37: acción para volver a registrar una comida */
+.history-meal-group-total .outline-btn {
+  margin-left: auto;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .history-meal-group-total {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .history-meal-group-total .outline-btn {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+
+/* Etapa 38: acciones del historial agrupado */
+.history-delete-group {
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .history-delete-group {
+    width: 100%;
+  }
+}
+
+
+/* Etapa 39: búsqueda y ordenamiento del historial */
+.history-filters-advanced {
+  grid-template-columns: minmax(180px, 1.5fr) repeat(3, minmax(125px, 1fr)) auto;
+}
+.history-filters-advanced .history-search-field {
+  min-width: 0;
+}
+.history-filters-advanced input[type="search"] {
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .history-filters-advanced {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .history-filters-advanced {
+    grid-template-columns: 1fr;
+  }
+  .history-filters-advanced .filter-clear {
+    grid-column: auto;
+  }
+}
+
+
+/* Etapa 40: filtros del catálogo y acciones ampliadas del historial */
+.catalog-filter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 16px;color:#71806b;font-size:12px}.catalog-filter-row label{font-weight:700}.catalog-filter-row select{min-width:190px;max-width:100%;padding:9px 12px;border:1px solid #dce5d7;border-radius:10px;background:#fff;color:#354332}.catalog-filter-row span{margin-left:auto;font-size:11px}.history-meal-group-total .outline-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}.history-meal-group-total .outline-btn svg{flex:none}.edit-meal-modal>p{font-size:12px;line-height:1.5;color:#788574;margin:0 0 12px}
+@media(max-width:560px){.catalog-filter-row{align-items:stretch}.catalog-filter-row select{flex:1;min-width:0}.catalog-filter-row span{width:100%;margin-left:0}.history-meal-group-total .outline-btn{width:100%;margin-left:0}}
+
+
+/* Etapa 41: administración de alimentos personalizados */
+.custom-food-manager .panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.custom-food-manager .panel-heading .outline-btn{display:inline-flex;align-items:center;gap:6px}.custom-food-manager .food-result{gap:9px}.custom-food-manager .food-result>div{min-width:0;flex:1}.custom-food-manager .food-result>div b{overflow-wrap:anywhere}.custom-food-manager .food-result .mini-action,.custom-food-manager .food-result .remove-btn{flex:none}
+@media(max-width:560px){.custom-food-manager .panel-heading{align-items:flex-start}.custom-food-manager .panel-heading .outline-btn{width:100%;justify-content:center}.custom-food-manager .food-result{flex-wrap:wrap}.custom-food-manager .food-result>div{min-width:calc(100% - 48px)}}
+
+
+/* Etapa 42: creador de recetas con cálculo por porción */
+.recipe-builder-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 12px;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}.recipe-builder-toolbar>div{display:grid;gap:3px}.recipe-builder-toolbar small,.recipe-builder>p{color:var(--muted);font-size:.82rem}.recipe-builder{display:grid;gap:12px;padding:16px;margin-bottom:18px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}.recipe-builder h4,.recipe-builder h5{margin:0}.recipe-builder-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.recipe-builder-fields label,.recipe-steps-field{display:grid;gap:6px;font-size:.86rem;font-weight:600}.recipe-ingredient-entry{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:8px}.recipe-draft-list{list-style:none;padding:0;margin:0;display:grid;gap:7px}.recipe-draft-list li{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:10px;background:var(--surface-2,var(--surface));font-size:.86rem}.recipe-draft-list li span{flex:1}.recipe-draft-list li b{white-space:nowrap}.recipe-steps-field textarea{resize:vertical}.custom-recipes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:12px 0 20px}.custom-recipe-card{display:flex;flex-direction:column;gap:10px}.custom-recipe-nutrition{padding:10px;border-radius:10px;background:var(--surface);font-size:.86rem}.custom-recipe-nutrition small{display:block;margin-top:5px;color:var(--muted);line-height:1.5}.custom-recipe-card details{font-size:.86rem}.custom-recipe-card details summary{cursor:pointer;font-weight:600}.custom-recipe-card details li{margin:5px 0}.custom-recipe-card .recipe-open-btn{margin-top:auto}
+@media(max-width:560px){.recipe-builder-fields{grid-template-columns:1fr}.recipe-ingredient-entry{grid-template-columns:minmax(0,1fr) 84px}.recipe-ingredient-entry button{grid-column:1/-1;justify-content:center}.recipe-builder-toolbar{align-items:flex-start;flex-direction:column}.recipe-builder-toolbar .primary-btn{width:100%;justify-content:center}}
+
+
+/* Etapa 43: edición de recetas guardadas */
+.custom-recipe-actions{display:flex;align-items:center;gap:7px}.recipe-quantity-edit{display:grid;gap:3px;min-width:92px;font-size:.72rem;color:var(--muted)}.recipe-quantity-edit input{width:88px;padding:6px 8px}.recipe-draft-list li>span{flex:1;min-width:100px}.recipe-builder-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}.recipe-builder-actions button{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:560px){.recipe-builder-actions{display:grid;grid-template-columns:1fr}.recipe-builder-actions button{justify-content:center}.recipe-draft-list li{flex-wrap:wrap}.recipe-draft-list li>span{flex-basis:100%}.recipe-quantity-edit{flex:1}}
+
+
+/* Etapa 44: menú semanal con recetas personalizadas */
+.planner-slot select{min-width:0;flex:1}.planner-slot optgroup{font-weight:700}.planner-footer{gap:16px;flex-wrap:wrap}.planner-footer>div{min-width:180px;flex:1}
+
+
+/* Etapa 45: calendario con menú planeado y reutilización semanal */
+.legend-plan{width:8px;height:8px;border-radius:50%;background:#a48bc8}
+.calendar-month-summary{grid-template-columns:repeat(4,minmax(0,1fr))}
+.planner-copy-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.planner-copy-toolbar small{font-size:10px;color:#879283;line-height:1.5}
+@media(max-width:700px){.calendar-month-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.planner-copy-toolbar{align-items:flex-start;flex-direction:column}}
+
+
+/* Etapa 46: estado de preparación de comidas planeadas */
+.planner-complete,.calendar-plan-status{border:1px solid var(--line,#dce5dc);background:var(--surface-soft,#f5f8f4);color:var(--text,#334);border-radius:9px;padding:7px 9px;font-size:11px;font-weight:650;cursor:pointer;white-space:nowrap}
+.planner-complete.is-complete,.calendar-plan-status.is-complete{background:#e8f5eb;border-color:#b9ddc1;color:#27633a}
+.planner-slot{flex-wrap:wrap}
+.calendar-plan-status{font-size:10px;padding:6px 8px}
+@media(max-width:520px){.planner-complete{font-size:10px;padding:6px}.calendar-plan-status{white-space:normal}}
+
+
+/* Etapa 47: plantillas reutilizables del menú semanal */
+.planner-template-panel{border:1px solid var(--line,#dce5dc);border-radius:15px;padding:15px;margin:0 0 18px;background:var(--surface,#fff)}
+.planner-template-heading,.planner-template-save,.planner-template-item,.planner-template-item>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.planner-template-heading>div,.planner-template-item>span{display:grid;gap:4px}.planner-template-heading small,.planner-template-item small,.planner-template-empty{font-size:11px;color:var(--muted,#788)}
+.planner-template-heading>span{font-size:11px;color:var(--muted,#788)}.planner-template-save{margin:12px 0}.planner-template-save .form-input{max-width:340px;min-width:0}.planner-template-list{display:grid;gap:8px}.planner-template-item{padding:10px 0;border-top:1px solid var(--line,#dce5dc)}.planner-template-item>div{justify-content:flex-end}.planner-template-empty{margin:8px 0 0}
+@media(max-width:560px){.planner-template-save{align-items:stretch;flex-direction:column}.planner-template-save .form-input{max-width:none}.planner-template-item{align-items:flex-start;flex-direction:column}.planner-template-item>div{width:100%;justify-content:flex-start}}
+
+
+/* Etapa 48: progreso y filtros de la lista de compras */
+.shopping-progress{margin:14px 0 12px;padding:12px 14px;border:1px solid var(--line,#dce5dc);border-radius:12px;background:var(--surface-soft,#f7f9f6)}
+.shopping-progress>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted,#788)}.shopping-progress>div:first-child b{color:var(--text,#334)}.shopping-progress-track{height:7px;margin-top:9px;overflow:hidden;border-radius:99px;background:var(--line,#dce5dc)}.shopping-progress-track span{display:block;height:100%;border-radius:inherit;background:var(--accent,#719b7c);transition:width .2s ease}
+.shopping-filter-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}.shopping-filter-tabs button{border:1px solid var(--line,#dce5dc);border-radius:999px;padding:7px 12px;background:var(--surface,#fff);color:var(--muted,#788);font-size:11px;cursor:pointer}.shopping-filter-tabs button.is-active{background:var(--accent-soft,#eaf2eb);border-color:var(--accent,#719b7c);color:var(--text,#334);font-weight:700}
+
+.shopping-sort-row{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0 0 12px;color:var(--muted,#788);font-size:11px}.shopping-sort-row select{border:1px solid var(--line,#dce5dc);border-radius:8px;padding:7px 9px;background:var(--surface,#fff);color:var(--text,#334);font:inherit}
+
+.shopping-archive-name-edit{width:min(100%,240px);border:1px solid var(--line,#dce5dc);border-radius:7px;padding:6px 8px;background:var(--surface,#fff);color:var(--text,#334);font:600 12px 'DM Sans'}
+
+.shopping-search-box{display:flex;align-items:center;gap:8px;margin:0 0 14px;padding:0 10px;border:1px solid var(--line,#dce5dc);border-radius:9px;background:var(--surface,#fff);color:var(--muted,#788)}.shopping-search-box input{flex:1;min-width:0;border:0;outline:0;padding:10px 0;background:transparent;color:var(--text,#334);font:inherit;font-size:12px}.shopping-search-box button{display:flex;align-items:center;border:0;background:transparent;color:var(--muted,#788);cursor:pointer}.shopping-search-empty{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:16px 4px;color:var(--muted,#788);font-size:12px}
+
+.planner-footer-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}.planner-footer-actions .outline-btn,.planner-footer-actions .primary-btn{display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}.planner-footer-actions button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:720px){.planner-footer-actions{width:100%;flex-direction:column}.planner-footer-actions button{width:100%}}
+
+.planner-slot{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:7px;margin:8px 0}.planner-slot-recipe{display:grid;grid-template-columns:75px minmax(0,1fr);align-items:center;gap:7px;min-width:0}.planner-slot-recipe>span{font-size:10px;color:#879382}.planner-slot-recipe select{width:100%;min-width:0;border:1px solid #e9eee4;border-radius:8px;padding:8px 7px;background:#fbfcfa;color:#52624d;font:10px 'DM Sans'}.planner-note-input{grid-column:1/-1;width:100%;min-width:0;border:1px solid var(--line,#dce5dc);border-radius:7px;padding:7px 9px;background:var(--surface,#fff);color:var(--text,#334);font:11px 'DM Sans'}.calendar-plan-note{font-style:italic;color:var(--muted,#788)}
+
+.shopping-bulk-panel{margin:12px 0 16px;padding:12px;border:1px solid var(--line,#dce5dc);border-radius:10px;background:var(--surface-soft,#f8faf7)}.shopping-bulk-panel summary{color:var(--accent,#719b7c);font-size:12px;font-weight:650;cursor:pointer}.shopping-bulk-panel p{margin:8px 0;color:var(--muted,#788);font-size:11px}.shopping-bulk-panel textarea{display:block;width:100%;box-sizing:border-box;resize:vertical;min-height:84px;padding:9px;border:1px solid var(--line,#dce5dc);border-radius:8px;background:var(--surface,#fff);color:var(--text,#334);font:12px 'DM Sans';line-height:1.5}.shopping-bulk-panel .outline-btn{margin-top:8px}.shopping-bulk-panel button:disabled{opacity:.45;cursor:not-allowed}
