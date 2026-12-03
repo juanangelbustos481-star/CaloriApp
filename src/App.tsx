@@ -235,6 +235,14 @@ export default function App() {
   const [customProtein, setCustomProtein] = useState('');
   const [customCarbs, setCustomCarbs] = useState('');
   const [customFat, setCustomFat] = useState('');
+  useEffect(() => {
+    if (!showMobileMore) return;
+    const handleMenuKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setShowMobileMore(false);
+    };
+    window.addEventListener('keydown', handleMenuKeyDown);
+    return () => window.removeEventListener('keydown', handleMenuKeyDown);
+  }, [showMobileMore]);
   useEffect(() => { safeWrite('caloriapp-meals', meals); }, [meals]);
   useEffect(() => { safeWrite('caloriapp-favorites', favorites); }, [favorites]);
   useEffect(() => { safeWrite('caloriapp-custom-foods', customFoods); }, [customFoods]);
