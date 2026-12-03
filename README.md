@@ -639,3 +639,10 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Al aplicar una plantilla, las notas se copian junto con la receta y cada comida comienza como pendiente.
 - Las plantillas antiguas sin notas siguen siendo válidas; las notas se validan con el mismo límite de 200 caracteres.
 - La copia de una semana anterior ya conserva sus notas y reinicia únicamente el estado de preparación.
+
+
+## Etapa 59: vaciar una semana del planificador
+
+- La acción Vaciar semana retira las comidas planeadas de los siete días visibles después de pedir confirmación.
+- Solo afecta la semana actual; las demás semanas, las plantillas y los registros de alimentos se conservan.
+- El botón se desactiva si la semana no contiene comidas planeadas.

@@ -370,3 +370,12 @@ test('las plantillas semanales conservan notas opcionales y aceptan plantillas a
   assert.match(app, /completed:false,note:entry\.note/);
   assert.match(app, /data\.mealPlanTemplates/);
 });
+
+test('vaciar el planificador solo elimina comidas de la semana visible tras confirmar', () => {
+  assert.match(app, /const clearPlanWeek = \(\) =>/);
+  assert.match(app, /const targetDates=new Set\(planWeekDays\.map\(day=>day\.key\)\)/);
+  assert.match(app, /¿Quitar las \$\{count\} comidas planeadas de la semana visible/);
+  assert.match(app, /setMealPlanEntries\(current=>current\.filter\(entry=>!targetDates\.has\(entry\.date\)\)\)/);
+  assert.match(app, /onClick=\{clearPlanWeek\} disabled=/);
+  assert.match(app, /Vaciar semana/);
+});
