@@ -299,3 +299,12 @@ test('los productos de compra se pueden renombrar sin cambiar su estado ni orige
   assert.match(app, /key===\"Enter\"/);
   assert.match(app, /key===\"Escape\"/);
 });
+
+test('la lista de compras permite ordenar alfabéticamente sin alterar el orden guardado por defecto', () => {
+  assert.match(app, /shoppingSort, setShoppingSort/);
+  assert.match(app, /filteredShoppingItems = useMemo/);
+  assert.match(app, /localeCompare\(b\.name,'es-MX',\{sensitivity:'base'\}\)/);
+  assert.match(app, /value="added">Orden de agregado/);
+  assert.match(app, /value="name">Nombre A-Z/);
+  assert.match(app, /filteredShoppingItems\.map/);
+});

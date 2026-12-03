@@ -577,3 +577,10 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Se impiden nombres vacíos y duplicados, ignorando mayúsculas y acentos.
 - Enter guarda el cambio y Escape lo cancela; también hay botones accesibles para guardar, cancelar y editar.
 - La información de nutrición y los registros de alimentos no se modifican.
+
+
+## Etapa 51: orden alfabético de productos
+
+- La lista de compras ahora se puede ordenar por nombre de producto, ignorando mayúsculas y acentos.
+- El selector funciona junto con los filtros de todos, pendientes y marcados.
+- El orden de agregado sigue siendo la opción inicial y el ordenamiento solo afecta la vista; no cambia los datos guardados.
