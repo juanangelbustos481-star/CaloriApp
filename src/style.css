@@ -919,3 +919,7 @@ button[aria-busy="true"]{cursor:progress;position:relative}
 .history-compare-heading{font-weight:700;background:var(--surface-2);border-radius:8px}
 .history-compare-heading b:not(:first-child){text-align:center}
 @media(max-width:560px){.history-compare-panel{padding:12px}.history-compare-selects{grid-template-columns:1fr}.history-compare-row{grid-template-columns:minmax(92px,1.1fr) repeat(2,minmax(78px,1fr));gap:6px;font-size:11px;padding:9px 3px}}
+
+.history-compare-reset{margin-top:10px;min-height:38px}
+.history-compare-heading small{display:block;margin-top:3px;font-size:10px;font-weight:400;color:var(--muted)}
+.history-compare-reset:disabled{opacity:.5;cursor:not-allowed}
