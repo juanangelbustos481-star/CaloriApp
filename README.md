@@ -600,3 +600,10 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - No se permiten nombres vacíos ni nombres duplicados al ignorar mayúsculas y acentos.
 - Enter guarda el nombre y Escape cancela la edición; los botones también permiten guardar o cancelar.
 - El cambio se conserva en los datos locales y en los respaldos existentes.
+
+
+## Etapa 54: confirmación al eliminar listas guardadas
+
+- Antes de eliminar una lista anterior, CaloriApp pide confirmación e identifica su nombre.
+- Si cancelas, la lista y sus productos guardados permanecen intactos.
+- Confirmar elimina solo esa lista del historial; los productos de la lista actual no cambian.

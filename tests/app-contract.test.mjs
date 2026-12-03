@@ -327,3 +327,10 @@ test('las listas guardadas se pueden renombrar sin alterar sus productos', () =>
   assert.match(app, /key===\"Enter\"/);
   assert.match(app, /key===\"Escape\"/);
 });
+
+test('eliminar una lista guardada pide confirmación con su nombre', () => {
+  assert.match(app, /const deleteShoppingArchive = \(archive:ShoppingListArchive\)/);
+  assert.match(app, /¿Eliminar la lista guardada /);
+  assert.match(app, /Sus productos guardados no se podrán recuperar/);
+  assert.match(app, /onClick=\{\(\)=>deleteShoppingArchive\(archive\)\}/);
+});
