@@ -821,9 +821,17 @@ export default function App() {
         throw new Error('Formato no válido');
       }
       const validTypes = ['Desayuno', 'Colación', 'Comida', 'Cena'];
+      const validBackupDate = (value: unknown) => {
+        if (typeof value !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+        const parsed = new Date(value + 'T00:00:00');
+        return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0,10) === value;
+      };
+      const validBackupTime = (value: unknown) => typeof value === 'string' && /^([01]\\d|2[0-3]):[0-5]\\d$/.test(value);
       const normalizedMeals: Meal[] = data.meals.map((item: unknown) => {
-        if (!isRecord(item) || !validFood(item) || typeof item.id !== 'number' || !Number.isFinite(item.id) ||
-          typeof item.type !== 'string' || !validTypes.includes(item.type)) throw new Error('Registro no válido');
+        if (!isRecord(item) || !isValidFood(item) || typeof item.id !== 'number' || !Number.isFinite(item.id) ||
+          typeof item.type !== 'string' || !validTypes.includes(item.type) ||
+          (item.date !== undefined && item.date !== '' && !validBackupDate(item.date)) ||
+          (item.time !== undefined && item.time !== '' && !validBackupTime(item.time))) throw new Error('Registro no válido');
         return {
           name: item.name as string,
           portion: item.portion as string,
