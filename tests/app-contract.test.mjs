@@ -536,3 +536,13 @@ test('la comparación calcula y etiqueta las diferencias entre la segunda y la p
   assert.match(app, /comparisonMealB\.carbs-comparisonMealA\.carbs/);
   assert.match(app, /comparisonMealB\.fat-comparisonMealA\.fat/);
 });
+
+
+test('permite exportar a CSV la comparación de dos comidas seleccionadas', () => {
+  assert.match(app, /const exportMealComparisonCsv = \(\) => \{/);
+  assert.match(app, /Selecciona dos comidas diferentes antes de exportar la comparación/);
+  assert.match(app, /Diferencia \(B - A\)/);
+  assert.match(app, /caloriapp-comparacion-comidas\.csv/);
+  assert.match(app, /onClick=\{exportMealComparisonCsv\}/);
+  assert.match(app, /disabled=\{!comparisonMealA\|\|!comparisonMealB\|\|comparisonMealA\.id===comparisonMealB\.id\}/);
+});
