@@ -204,3 +204,13 @@ test('las recetas personalizadas forman parte del respaldo y se validan al resta
   assert.match(app, /setCustomRecipes\(normalizedCustomRecipes\)/);
   assert.match(app, /caloriapp-custom-recipes/);
 });
+
+
+test('las recetas personalizadas se pueden editar y recalcular sin cambiar su identidad', () => {
+  assert.match(app, /editingCustomRecipeId, setEditingCustomRecipeId/);
+  assert.match(app, /openCustomRecipeEditor/);
+  assert.match(app, /setCustomRecipes\(current => current\.map\(recipe => recipe\.id === editingCustomRecipeId \? item : recipe\)\)/);
+  assert.match(app, /recipe-quantity-edit/);
+  assert.match(app, /recipe\.id !== editingCustomRecipeId/);
+  assert.match(app, /Guardar cambios/);
+});
