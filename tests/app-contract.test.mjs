@@ -519,3 +519,11 @@ test('permite comparar dos comidas registradas por sus componentes nutricionales
   assert.match(app, /comparisonMealA\.protein\.toFixed\(1\)/);
   assert.match(app, /comparisonMealB\.fat\.toFixed\(1\)/);
 });
+
+
+test('la comparación permite limpiar selecciones y distinguir fecha y hora de cada comida', () => {
+  assert.match(app, /Limpiar comparación/);
+  assert.match(app, /setCompareMealA\(''\);setCompareMealB\(''\)/);
+  assert.match(app, /comparisonMealA\.date\} · \{comparisonMealA\.time/);
+  assert.match(app, /comparisonMealB\.date\} · \{comparisonMealB\.time/);
+});
