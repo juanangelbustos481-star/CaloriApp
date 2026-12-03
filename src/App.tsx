@@ -109,6 +109,8 @@ const downloadCsv = (rows: unknown[][], filename: string): void => {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 
+  const normalizeFoodText = (value:string) => value.toLocaleLowerCase('es-MX').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
 export default function App() {
   const [meals, setMeals] = useState<Meal[]>(() => safeRead<Meal[]>('caloriapp-meals', []));
   const [favorites, setFavorites] = useState<string[]>(() => safeRead<string[]>('caloriapp-favorites', []));
@@ -880,7 +882,6 @@ export default function App() {
     downloadCsv(rows,'caloriapp-reporte-mensual.csv');
   };
   const recipeCategories = ['Todas', ...Array.from(new Set(recipes.map(recipe => recipe.category)))];
-  const normalizeFoodText = (value:string) => value.toLocaleLowerCase('es-MX').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const allergyAliases:Record<string,string[]> = {lacteos:['leche','lacteos','queso','crema','yogur','mantequilla'],gluten:['gluten','trigo','harina','cebada','centeno'],cacahuate:['cacahuate','mani'],nueces:['nuez','nueces','almendra','avellana','nuez de la india'],soya:['soya','soja'],huevo:['huevo'],pescado:['pescado','atun','salmon'],mariscos:['marisco','camaron','jaiba','ostion','almeja'],sesamo:['sesamo','ajonjoli']};
   const recipeMatchesAllergy = (recipe:Recipe, allergy:string) => {
     const term=normalizeFoodText(allergy);
