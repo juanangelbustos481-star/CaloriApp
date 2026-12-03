@@ -646,3 +646,10 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - La acción Vaciar semana retira las comidas planeadas de los siete días visibles después de pedir confirmación.
 - Solo afecta la semana actual; las demás semanas, las plantillas y los registros de alimentos se conservan.
 - El botón se desactiva si la semana no contiene comidas planeadas.
+
+
+## Etapa 60: prevención de nombres duplicados en plantillas
+
+- La última etapa refuerza el guardado de plantillas semanales: no acepta nombres que solo cambien por mayúsculas o acentos.
+- La comparación mantiene la escritura original del nombre y solo normaliza para detectar duplicados.
+- Se añadieron pruebas de contrato para esta regla.

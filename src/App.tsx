@@ -1014,7 +1014,7 @@ export default function App() {
     const name=mealPlanTemplateName.trim();
     if(!name){alert('Escribe un nombre para la plantilla.');return;}
     if(name.length>50){alert('El nombre puede tener hasta 50 caracteres.');return;}
-    if(mealPlanTemplates.some(template=>template.name.trim().toLocaleLowerCase('es-MX')===name.toLocaleLowerCase('es-MX'))){alert('Ya existe una plantilla con ese nombre.');return;}
+    if(mealPlanTemplates.some(template=>normalizeFoodText(template.name)===normalizeFoodText(name))){alert('Ya existe una plantilla con ese nombre.');return;}
     const dateIndexes=new Map(planWeekDays.map((day,index)=>[day.key,index]));
     const template:MealPlanTemplate={id:`template-${Date.now()}`,name,entries:entries.map(entry=>({day:dateIndexes.get(entry.date)??0,slot:entry.slot,recipeId:entry.recipeId,note:entry.note})),createdAt:new Date().toISOString()};
     setMealPlanTemplates(current=>[template,...current].slice(0,100));setMealPlanTemplateName('');

@@ -379,3 +379,8 @@ test('vaciar el planificador solo elimina comidas de la semana visible tras conf
   assert.match(app, /onClick=\{clearPlanWeek\} disabled=/);
   assert.match(app, /Vaciar semana/);
 });
+
+test('las plantillas semanales impiden nombres duplicados ignorando acentos y mayúsculas', () => {
+  assert.match(app, /normalizeFoodText\(template\.name\)===normalizeFoodText\(name\)/);
+  assert.match(app, /Ya existe una plantilla con ese nombre/);
+});
