@@ -168,3 +168,19 @@ test('el historial permite duplicar un alimento como registro independiente', ()
   assert.match(app, /Duplicar alimento/);
   assert.match(app, /onClick=\{\(\)=>duplicateMeal\(m\)\}/);
 });
+
+
+test('los alimentos personalizados se pueden editar sin alterar los registros anteriores', () => {
+  assert.match(app, /editingCustomFood, setEditingCustomFood/);
+  assert.match(app, /openCustomFoodEditor/);
+  assert.match(app, /setCustomFoods\(current => current\.map\(food => foodSearchText\(food\.name\) === foodSearchText\(editingCustomFood\.name\) \? item : food\)\)/);
+  assert.match(app, /Los cambios en el catálogo no modifican los registros anteriores/);
+  assert.match(app, /Editar alimento/);
+});
+
+test('el catálogo impide duplicados por nombre ignorando mayúsculas y acentos', () => {
+  assert.match(app, /duplicateInCustom = customFoods\.some/);
+  assert.match(app, /duplicateInBase = foods\.some/);
+  assert.match(app, /Ya existe un alimento con ese nombre en el catálogo/);
+  assert.match(app, /foodSearchText\(food\.name\) === normalizedName/);
+});
