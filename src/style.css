@@ -218,8 +218,9 @@
 .shopping-empty p{font-size:11px;line-height:1.6;max-width:340px;margin:0 0 15px}
 .shopping-items{display:flex;flex-direction:column}
 .shopping-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 4px;border-bottom:1px solid #eff2ec}
-.shopping-item>label{display:flex;align-items:center;gap:11px;min-width:0;cursor:pointer}
-.shopping-item input{width:17px;height:17px;accent-color:#77a45a;flex-shrink:0}
+.shopping-item-main{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+.shopping-item input[type=checkbox]{width:17px;height:17px;accent-color:#77a45a;flex-shrink:0}
+.shopping-edit-input{width:100%!important;min-width:0;border:1px solid #cbd8c2;border-radius:7px;padding:7px 8px;background:#fff;color:#50604d;font:inherit;font-size:12px}
 .shopping-item-name{font-size:12px;color:#50604d;overflow-wrap:anywhere}
 .shopping-item.checked .shopping-item-name{color:#a3ada0;text-decoration:line-through}
 .shopping-item-side{display:flex;align-items:center;gap:12px;flex-shrink:0}

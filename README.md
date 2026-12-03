@@ -568,3 +568,12 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Se omiten duplicados al comparar nombres sin distinguir mayúsculas ni acentos, incluyendo duplicados dentro de la lista guardada.
 - La acción de cargar una lista completa sigue disponible y continúa pidiendo confirmación antes de reemplazar el contenido actual.
 - No se modifica la información nutricional ni los registros de alimentos.
+
+
+## Etapa 50: edición de productos de compra
+
+- Puedes corregir el nombre de un producto directamente desde la lista.
+- La edición conserva el estado marcado y el origen del producto.
+- Se impiden nombres vacíos y duplicados, ignorando mayúsculas y acentos.
+- Enter guarda el cambio y Escape lo cancela; también hay botones accesibles para guardar, cancelar y editar.
+- La información de nutrición y los registros de alimentos no se modifican.

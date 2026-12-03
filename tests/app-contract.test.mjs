@@ -289,3 +289,13 @@ test('las listas guardadas se pueden combinar sin reemplazar productos actuales 
   assert.match(app, /return \[\.\.\.current,\.\.\.additions\]/);
   assert.match(app, /onClick=\{\(\)=>mergeShoppingArchive\(archive\)\}>Combinar/);
 });
+
+test('los productos de compra se pueden renombrar sin cambiar su estado ni origen', () => {
+  assert.match(app, /editingShoppingItemId, setEditingShoppingItemId/);
+  assert.match(app, /const saveShoppingItemName = \(id:number\)/);
+  assert.match(app, /item\.id===id\?\{\.\.\.item,name\}/);
+  assert.match(app, /normalizeFoodText\(item\.name\)===normalizeFoodText\(name\)/);
+  assert.match(app, /Editar nombre de /);
+  assert.match(app, /key===\"Enter\"/);
+  assert.match(app, /key===\"Escape\"/);
+});
