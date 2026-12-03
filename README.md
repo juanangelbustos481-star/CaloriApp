@@ -607,3 +607,11 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Antes de eliminar una lista anterior, CaloriApp pide confirmación e identifica su nombre.
 - Si cancelas, la lista y sus productos guardados permanecen intactos.
 - Confirmar elimina solo esa lista del historial; los productos de la lista actual no cambian.
+
+
+## Etapa 55: búsqueda en la lista de compras
+
+- Puedes buscar productos por nombre sin distinguir mayúsculas ni acentos.
+- La búsqueda se combina con los filtros de estado y el orden elegido.
+- Si no hay coincidencias, puedes limpiar la búsqueda y los filtros con una sola acción.
+- Buscar solo cambia la vista; no altera los productos guardados.

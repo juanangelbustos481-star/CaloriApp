@@ -334,3 +334,12 @@ test('eliminar una lista guardada pide confirmación con su nombre', () => {
   assert.match(app, /Sus productos guardados no se podrán recuperar/);
   assert.match(app, /onClick=\{\(\)=>deleteShoppingArchive\(archive\)\}/);
 });
+
+test('la búsqueda de compras ignora mayúsculas y acentos y se combina con filtros y orden', () => {
+  assert.match(app, /shoppingSearch, setShoppingSearch/);
+  assert.match(app, /normalizeFoodText\(item\.name\)\.includes\(normalizedSearch\)/);
+  assert.match(app, /shoppingFilter==='pending'/);
+  assert.match(app, /shoppingSort==='name'/);
+  assert.match(app, /aria-label="Buscar productos de compra"/);
+  assert.match(app, /Limpiar búsqueda y filtros/);
+});
