@@ -527,3 +527,12 @@ test('la comparación permite limpiar selecciones y distinguir fecha y hora de c
   assert.match(app, /comparisonMealA\.date\} · \{comparisonMealA\.time/);
   assert.match(app, /comparisonMealB\.date\} · \{comparisonMealB\.time/);
 });
+
+
+test('la comparación calcula y etiqueta las diferencias entre la segunda y la primera comida', () => {
+  assert.match(app, /Diferencia \(B − A\)/);
+  assert.match(app, /comparisonMealB\.calories-comparisonMealA\.calories/);
+  assert.match(app, /comparisonMealB\.protein-comparisonMealA\.protein/);
+  assert.match(app, /comparisonMealB\.carbs-comparisonMealA\.carbs/);
+  assert.match(app, /comparisonMealB\.fat-comparisonMealA\.fat/);
+});
