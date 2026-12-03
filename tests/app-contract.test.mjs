@@ -317,3 +317,13 @@ test('la lista de compras se exporta a CSV con estado y origen de cada producto'
   assert.match(app, /downloadCsv\(/);
   assert.match(app, /onClick=\{exportShoppingList\} disabled=\{!shoppingItems\.length\}>Exportar CSV/);
 });
+
+test('las listas guardadas se pueden renombrar sin alterar sus productos', () => {
+  assert.match(app, /editingShoppingArchiveId, setEditingShoppingArchiveId/);
+  assert.match(app, /const saveShoppingArchiveName = \(id:number\)/);
+  assert.match(app, /archive\.id===id\?\{\.\.\.archive,name\}/);
+  assert.match(app, /normalizeFoodText\(archive\.name\)===normalizeFoodText\(name\)/);
+  assert.match(app, /Renombrar lista /);
+  assert.match(app, /key===\"Enter\"/);
+  assert.match(app, /key===\"Escape\"/);
+});

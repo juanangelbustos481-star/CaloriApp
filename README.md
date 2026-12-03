@@ -592,3 +592,11 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - El archivo incluye nombre del producto, estado (marcado o pendiente) y origen cuando está disponible.
 - La exportación usa el mismo escape seguro de campos CSV que los demás informes de la aplicación.
 - Exportar no cambia ni elimina la lista guardada.
+
+
+## Etapa 53: renombrar listas guardadas
+
+- Puedes cambiar el nombre de una lista anterior sin cargarla ni modificar sus productos.
+- No se permiten nombres vacíos ni nombres duplicados al ignorar mayúsculas y acentos.
+- Enter guarda el nombre y Escape cancela la edición; los botones también permiten guardar o cancelar.
+- El cambio se conserva en los datos locales y en los respaldos existentes.
