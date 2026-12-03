@@ -697,3 +697,8 @@ button[aria-busy="true"]{cursor:progress;position:relative}
     grid-column: auto;
   }
 }
+
+
+/* Etapa 40: filtros del catálogo y acciones ampliadas del historial */
+.catalog-filter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 16px;color:#71806b;font-size:12px}.catalog-filter-row label{font-weight:700}.catalog-filter-row select{min-width:190px;max-width:100%;padding:9px 12px;border:1px solid #dce5d7;border-radius:10px;background:#fff;color:#354332}.catalog-filter-row span{margin-left:auto;font-size:11px}.history-meal-group-total .outline-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}.history-meal-group-total .outline-btn svg{flex:none}.edit-meal-modal>p{font-size:12px;line-height:1.5;color:#788574;margin:0 0 12px}
+@media(max-width:560px){.catalog-filter-row{align-items:stretch}.catalog-filter-row select{flex:1;min-width:0}.catalog-filter-row span{width:100%;margin-left:0}.history-meal-group-total .outline-btn{width:100%;margin-left:0}}
