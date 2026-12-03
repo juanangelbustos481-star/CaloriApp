@@ -578,3 +578,11 @@ test('la restauración muestra un resumen del respaldo antes de reemplazar datos
   assert.match(app, /Se recomienda descargar un respaldo de los datos actuales antes de restaurar/);
   assert.match(app, /if \(!confirm\(backupSummary\)\) return false/);
 });
+
+
+test('la descarga del respaldo conserva la URL temporal hasta completar la descarga', () => {
+  assert.match(app, /const backupBlob = new Blob\(\[JSON\.stringify\(payload, null, 2\)\]/);
+  assert.match(app, /document\.body\.appendChild\(link\)/);
+  assert.match(app, /link\.remove\(\)/);
+  assert.match(app, /window\.setTimeout\(\(\) => URL\.revokeObjectURL\(url\), 1000\)/);
+});
