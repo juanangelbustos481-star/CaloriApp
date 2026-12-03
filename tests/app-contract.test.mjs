@@ -601,3 +601,11 @@ test('la importación de respaldos valida fechas y horas antes de restaurar', ()
   assert.match(app, /!validBackupDate\(item\.date\)/);
   assert.match(app, /!validBackupTime\(item\.time\)/);
 });
+
+
+test('el estado de conexión se anuncia de forma accesible al cambiar entre online y offline', () => {
+  assert.match(app, /window\.addEventListener\('online', updateOnlineStatus\)/);
+  assert.match(app, /window\.addEventListener\('offline', updateOnlineStatus\)/);
+  assert.match(app, /role="status" aria-live="polite" aria-atomic="true"/);
+  assert.match(app, /Sin conexión · funciones locales disponibles/);
+});
