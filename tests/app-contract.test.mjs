@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 const css = await readFile(new URL('../src/style.css', import.meta.url), 'utf8');
+const css = await readFile(new URL('../src/style.css', import.meta.url), 'utf8');
 
 test('declara las secciones principales y herramientas de la aplicación', () => {
   for (const label of ['Inicio', 'Alimentos', 'Recetas', 'Compras', 'Menú semanal', 'Configuración', 'Preferencias', 'Asistente', 'Escáner', 'Agua', 'Calendario', 'Progreso', 'Fotos', 'Favoritos', 'Notificaciones', 'Recordatorios', 'Nube']) {
@@ -414,4 +415,14 @@ test('la interfaz móvil adapta formularios, planificador, compras y diálogos s
   assert.match(css, /\.shopping-create-row\{grid-template-columns:minmax\(0,1fr\)\}/);
   assert.match(css, /\.recipe-detail-modal\{width:100%;max-height:calc\(100dvh - 16px\)/);
   assert.match(css, /@media\(max-width:420px\)/);
+});
+
+
+test('la pantalla de inicio ofrece accesos rápidos táctiles para registrar alimentos y abrir fotos', () => {
+  assert.match(app, /className="mobile-quick-actions"/);
+  assert.match(app, /onClick={openAddModal}><Plus size={18}\/><span>Registrar alimento<\/span>/);
+  assert.match(app, /onClick={()=>setActiveTab\('Fotos'\)}/);
+  assert.match(css, /Etapa 64: accesos rápidos de una mano en el inicio móvil/);
+  assert.match(css, /position:fixed;z-index:10;left:12px;right:12px;bottom:max\(12px,env\(safe-area-inset-bottom\)\)/);
+  assert.match(css, /touch-action:manipulation/);
 });
