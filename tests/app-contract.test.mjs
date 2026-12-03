@@ -665,3 +665,9 @@ test('la restauración limita los valores nutricionales y normaliza unidades del
   assert.match(app, /\['g', 'ml', 'pieza', 'porción'\]\.includes\(item\.unit\)/);
   assert.match(app, /photoText\(item\.note, 'Estimación guardada anteriormente\.', 300\)/);
 });
+
+
+test('el primer mensaje al asistente omite el saludo inicial del historial enviado a la API', () => {
+  assert.match(app, /const conversation=\[\.\.\.assistantMessages\.filter\(\(item,index\)=>!\(index===0&&item\.role==='assistant'\)\),userMessage\]\.slice\(-12\)/);
+  assert.match(app, /messages:conversation\.map\(item=>\(\{role:item\.role,content:item\.content\}\)\)/);
+});
