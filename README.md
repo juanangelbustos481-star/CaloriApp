@@ -615,3 +615,11 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - La búsqueda se combina con los filtros de estado y el orden elegido.
 - Si no hay coincidencias, puedes limpiar la búsqueda y los filtros con una sola acción.
 - Buscar solo cambia la vista; no altera los productos guardados.
+
+
+## Etapa 56: exportación del menú semanal
+
+- Puedes descargar la planificación de la semana visible como CSV.
+- El archivo incluye fecha, momento de comida, nombre de la receta (incluidas las recetas propias) y si está preparada o planeada.
+- Las filas se ordenan por fecha y momento de comida.
+- La exportación no crea registros de consumo ni modifica la planificación.
