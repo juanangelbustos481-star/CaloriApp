@@ -798,8 +798,16 @@ export default function App() {
   };
   const exportBackup = () => {
     const payload = { app: 'CaloriApp', version: 11, exportedAt: new Date().toISOString(), meals, favorites, customFoods, customRecipes, photoHistory, waterEntries, favoriteRecipes, shoppingItems, shoppingArchives, mealPlanEntries, mealPlanTemplates, foodPreferences, reminders };
-    const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
-    const link = document.createElement('a'); link.href = url; link.download = 'caloriapp-respaldo.json'; link.click(); URL.revokeObjectURL(url);
+    const backupBlob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(backupBlob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'caloriapp-respaldo.json';
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     addActivityNotice('success','Respaldo descargado','Se creó caloriapp-respaldo.json en este dispositivo.');
   };
   const importBackup = async (file?: File) => {
