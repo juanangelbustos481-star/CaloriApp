@@ -898,3 +898,8 @@ button[aria-busy="true"]{cursor:progress;position:relative}
 .history-meal-nutrition>span{font-size:11px;color:var(--muted)}
 .history-meal-nutrition>b{font-size:15px}
 .history-meal-nutrition>small{font-size:11px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+
+
+.history-food-macros{display:block;margin-top:3px;font-size:10px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.history-meal-group-items .meal-row{align-items:center}
+@media(max-width:560px){.history-food-macros{font-size:10px}.history-meal-group-items .meal-row{align-items:flex-start}}
