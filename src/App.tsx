@@ -560,7 +560,7 @@ export default function App() {
       if (!Array.isArray(payload.items)) throw new Error('La respuesta del análisis no tiene un formato válido.');
       const validItems = payload.items.filter((item: unknown): item is Record<string, unknown> => isRecord(item)).slice(0, 8);
       if (validItems.length === 0) throw new Error('No se identificaron alimentos con suficiente claridad. Puedes buscarlos en el catálogo.');
-      const candidates: PhotoFood[] = validItems.map((item) => ({
+      const candidates: PhotoFood[] = validItems.map((item: Record<string, unknown>) => ({
         name: photoText(item.name, 'Alimento identificado', 120),
         portion: photoText(item.portion, 'Porción estimada', 120),
         calories: boundedPhotoNumber(item.calories, 0, 0, 5000),
