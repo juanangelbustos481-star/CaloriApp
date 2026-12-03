@@ -121,3 +121,12 @@ test('el historial permite repetir una comida completa como un nuevo registro in
   assert.match(app, /Repetir esta comida/);
   assert.match(app, /setHistoryDate\(''\)/);
 });
+
+
+test('el historial permite eliminar una comida completa sin borrar otros registros', () => {
+  assert.match(app, /const removeMealGroup = \(group: \{items: Meal\[\]; type: string\}\)/);
+  assert.match(app, /const ids = new Set\(group\.items\.map\(item => item\.id\)\)/);
+  assert.match(app, /current\.filter\(item => !ids\.has\(item\.id\)\)/);
+  assert.match(app, /Esta acción no se puede deshacer/);
+  assert.match(app, /Eliminar comida completa/);
+});
