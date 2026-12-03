@@ -668,8 +668,9 @@ test('la restauración limita los valores nutricionales y normaliza unidades del
 
 
 test('el primer mensaje al asistente omite el saludo inicial del historial enviado a la API', () => {
-  assert.match(app, /const conversation=\[\.\.\.assistantMessages\.filter\(\(item,index\)=>!\(index===0&&item\.role==='assistant'\)\),userMessage\]\.slice\(-12\)/);
-  assert.match(app, /messages:conversation\.map\(item=>\(\{role:item\.role,content:item\.content\}\)\)/);
+  assert.match(app, /const conversation=\[\.\.\.assistantMessages\.filter\(\(item,index\)=>!\(index===0&&item\.role==='assistant'\)\)\]/);
+  assert.match(app, /conversation\.push\(userMessage\)/);
+  assert.match(app, /messages:boundedConversation\.map\(item=>\(\{role:item\.role,content:item\.content\}\)\)/);
 });
 
 test('el asistente descarta preguntas anteriores sin respuesta antes de enviar un nuevo intento', () => {
