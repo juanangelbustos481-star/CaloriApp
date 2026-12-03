@@ -596,7 +596,7 @@ test('la aplicación tolera que el navegador bloquee el almacenamiento local', (
 
 test('la importación de respaldos valida fechas y horas antes de restaurar', () => {
   assert.match(app, /const validBackupDate = \(value: unknown\)/);
-  assert.match(app, /parsed\.toISOString\(\)\.slice\(0,10\) === value/);
+  assert.match(app, /parsed\.getUTCFullYear\(\) === year && parsed\.getUTCMonth\(\) === month - 1 && parsed\.getUTCDate\(\) === day/);
   assert.match(app, /const validBackupTime = \(value: unknown\)/);
   assert.match(app, /!validBackupDate\(item\.date\)/);
   assert.match(app, /!validBackupTime\(item\.time\)/);
