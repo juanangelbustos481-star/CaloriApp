@@ -859,3 +859,5 @@ button[aria-busy="true"]{cursor:progress;position:relative}
   .main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
   .mobile-menu-panel{bottom:max(76px,calc(64px + env(safe-area-inset-bottom)));max-height:calc(100dvh - 100px)}
 }
+
+.history-period-quick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.history-period-quick .outline-btn[aria-pressed=true]{background:#eaf3df;border-color:#8eaf75;color:#456b34;font-weight:700}@media(max-width:600px){.history-period-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.history-period-quick .outline-btn{justify-content:center;min-height:40px}}
