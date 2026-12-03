@@ -887,7 +887,7 @@ export default function App() {
     setEditingCustomRecipeId(recipe.id);
     setRecipeNameDraft(recipe.name); setRecipeCategoryDraft(recipe.category);
     setRecipeServingsDraft(String(recipe.servings)); setRecipeTimeDraft(recipe.time);
-    setRecipeStepsDraft(recipe.steps.join('\\n')); setRecipeIngredientsDraft(recipe.ingredients.map(item => ({...item})));
+    setRecipeStepsDraft(recipe.steps.join('\n')); setRecipeIngredientsDraft(recipe.ingredients.map(item => ({...item})));
     setRecipeFoodDraft(''); setRecipeQuantityDraft('1'); setShowRecipeBuilder(true);
   };
   const resetCustomRecipeEditor = () => {
