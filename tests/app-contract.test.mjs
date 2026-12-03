@@ -497,3 +497,12 @@ test('el historial calcula y muestra el resumen de macronutrientes por comida', 
   assert.match(app, /Proteína: \{group\.protein\.toFixed\(1\)\} g · Carbohidratos:/);
   assert.match(app, /Grasas: \{group\.fat\.toFixed\(1\)\} g/);
 });
+
+
+test('el detalle de cada comida muestra macros por alimento además del total grupal', () => {
+  assert.match(app, /history-food-macros/);
+  assert.match(app, /Proteína \{m\.protein\.toFixed\(1\)\} g · Carbohidratos \{m\.carbs\.toFixed\(1\)\} g · Grasas \{m\.fat\.toFixed\(1\)\} g/);
+  assert.match(app, /group\.protein\.toFixed\(1\)/);
+  assert.match(app, /group\.carbs\.toFixed\(1\)/);
+  assert.match(app, /group\.fat\.toFixed\(1\)/);
+});
