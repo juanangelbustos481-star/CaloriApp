@@ -671,3 +671,10 @@ test('el primer mensaje al asistente omite el saludo inicial del historial envia
   assert.match(app, /const conversation=\[\.\.\.assistantMessages\.filter\(\(item,index\)=>!\(index===0&&item\.role==='assistant'\)\),userMessage\]\.slice\(-12\)/);
   assert.match(app, /messages:conversation\.map\(item=>\(\{role:item\.role,content:item\.content\}\)\)/);
 });
+
+test('el asistente descarta preguntas anteriores sin respuesta antes de enviar un nuevo intento', () => {
+  assert.match(app, /const conversation=\[\.\.\.assistantMessages\.filter\(\(item,index\)=>!\(index===0&&item\.role==='assistant'\)\)\]/);
+  assert.match(app, /while\(conversation\[conversation\.length-1\]\?\.role==='user'\) conversation\.pop\(\)/);
+  assert.match(app, /conversation\.push\(userMessage\)/);
+  assert.match(app, /messages:boundedConversation\.map\(item=>\(\{role:item\.role,content:item\.content\}\)\)/);
+});
