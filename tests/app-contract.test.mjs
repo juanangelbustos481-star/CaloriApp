@@ -145,7 +145,7 @@ test('el historial permite eliminar una comida completa sin borrar otros registr
 test('el historial permite buscar alimentos y ordenar los resultados', () => {
   assert.match(app, /historySearch, setHistorySearch/);
   assert.match(app, /historySort, setHistorySort/);
-  assert.match(app, /m\.name\.toLocaleLowerCase\('es-MX'\)\.includes\(normalizedHistorySearch\)/);
+  assert.match(app, /normalizeFoodText\(m\.name \+ ' ' \+ m\.portion\)/);
   assert.match(app, /value="recent"/);
   assert.match(app, /value="oldest"/);
   assert.match(app, /value="name"/);
@@ -420,7 +420,7 @@ test('la interfaz móvil adapta formularios, planificador, compras y diálogos s
 test('la pantalla de inicio ofrece accesos rápidos táctiles para registrar alimentos y abrir fotos', () => {
   assert.match(app, /className="mobile-quick-actions"/);
   assert.ok(app.includes('className="mobile-quick-primary"'));
-  assert.match(app, /onClick={()=>setActiveTab\('Fotos'\)}/);
+  assert.ok(app.includes("onClick={()=>setActiveTab('Fotos')}"));
   assert.match(css, /Etapa 64: accesos rápidos de una mano en el inicio móvil/);
   assert.match(css, /position:fixed;z-index:10;left:12px;right:12px;bottom:max\(12px,env\(safe-area-inset-bottom\)\)/);
   assert.match(css, /touch-action:manipulation/);
