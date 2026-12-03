@@ -443,3 +443,11 @@ test('la búsqueda del historial ignora mayúsculas y acentos y el normalizador 
   assert.match(app, /normalizeFoodText\(m\.name \+ ' ' \+ m\.portion\)/);
   assert.match(app, /searchText\.includes\(normalizedHistorySearch\)/);
 });
+
+
+test('los ajustes nutricionales manuales se conservan al cambiar la cantidad de una foto', () => {
+  assert.match(app, /const referenceValue = numericValue \* Math\.max\(0\.1, item\.referenceAmount\) \/ Math\.max\(0\.1, item\.amount\)/);
+  assert.match(app, /const referenceField = field === 'calories' \? 'referenceCalories' : field === 'protein' \? 'referenceProtein' : field === 'carbs' \? 'referenceCarbs' : 'referenceFat'/);
+  assert.match(app, /\[referenceField\]: referenceValue/);
+  assert.match(app, /const amount = Math\.max\(0\.1, Math\.min\(10000, Number\(value\) \|\| 0\.1\)\)/);
+});
