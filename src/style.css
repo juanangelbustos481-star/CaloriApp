@@ -737,3 +737,11 @@ button[aria-busy="true"]{cursor:progress;position:relative}
 .planner-slot{flex-wrap:wrap}
 .calendar-plan-status{font-size:10px;padding:6px 8px}
 @media(max-width:520px){.planner-complete{font-size:10px;padding:6px}.calendar-plan-status{white-space:normal}}
+
+
+/* Etapa 47: plantillas reutilizables del menú semanal */
+.planner-template-panel{border:1px solid var(--line,#dce5dc);border-radius:15px;padding:15px;margin:0 0 18px;background:var(--surface,#fff)}
+.planner-template-heading,.planner-template-save,.planner-template-item,.planner-template-item>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.planner-template-heading>div,.planner-template-item>span{display:grid;gap:4px}.planner-template-heading small,.planner-template-item small,.planner-template-empty{font-size:11px;color:var(--muted,#788)}
+.planner-template-heading>span{font-size:11px;color:var(--muted,#788)}.planner-template-save{margin:12px 0}.planner-template-save .form-input{max-width:340px;min-width:0}.planner-template-list{display:grid;gap:8px}.planner-template-item{padding:10px 0;border-top:1px solid var(--line,#dce5dc)}.planner-template-item>div{justify-content:flex-end}.planner-template-empty{margin:8px 0 0}
+@media(max-width:560px){.planner-template-save{align-items:stretch;flex-direction:column}.planner-template-save .form-input{max-width:none}.planner-template-item{align-items:flex-start;flex-direction:column}.planner-template-item>div{width:100%;justify-content:flex-start}}
