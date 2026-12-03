@@ -1060,7 +1060,7 @@ export default function App() {
         if(known.has(key)) return false;
         known.add(key);
         return true;
-      }).map((item,index)=>({...item,id:Date.now()+index+Math.floor(Math.random()*100000)}));
+      }).map((item,index)=>({...item,id:Date.now()+index+Math.floor(Math.random()*100000),checked:false}));
       return [...current,...additions];
     });
     alert('La lista guardada se combinó con la actual. Los productos duplicados se omitieron.');
