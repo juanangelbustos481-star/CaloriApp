@@ -567,3 +567,14 @@ test('el CSV mensual incluye el detalle cronológico de alimentos y sus macronut
   assert.match(app, /'Fecha','Hora','Comida','Alimento','Porción','Energía aprox\. kcal','Proteína g','Carbohidratos g','Grasas g'/);
   assert.match(app, /caloriapp-reporte-mensual\.csv/);
 });
+
+
+test('la restauración muestra un resumen del respaldo antes de reemplazar datos', () => {
+  assert.match(app, /const backupDate = typeof data\.exportedAt/);
+  assert.match(app, /Registros de alimentos: ' \+ normalizedMeals\.length/);
+  assert.match(app, /Alimentos personalizados: ' \+ normalizedCustomFoods\.length/);
+  assert.match(app, /Fotos guardadas: ' \+ normalizedPhotoHistory\.length/);
+  assert.match(app, /Registros de agua: ' \+ normalizedWater\.length/);
+  assert.match(app, /Se recomienda descargar un respaldo de los datos actuales antes de restaurar/);
+  assert.match(app, /if \(!confirm\(backupSummary\)\) return false/);
+});
