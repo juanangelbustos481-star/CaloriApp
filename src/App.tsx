@@ -888,7 +888,7 @@ export default function App() {
     if (!name || recipeIngredientsDraft.length === 0) { alert('Escribe el nombre de la receta y agrega al menos un ingrediente.'); return; }
     if (!Number.isInteger(servings) || servings < 1 || servings > 50) { alert('Indica un número de porciones entre 1 y 50.'); return; }
     if (customRecipes.some(recipe => normalizeFoodText(recipe.name) === normalizeFoodText(name))) { alert('Ya existe una receta personalizada con ese nombre.'); return; }
-    const item: SavedRecipe = { id: `custom-${Date.now()}`, name, category: recipeCategoryDraft.trim() || 'Casera', servings, time: recipeTimeDraft.trim() || 'Sin especificar', ingredients: recipeIngredientsDraft, steps: recipeStepsDraft.split(/\\r?\\n/).map(step => step.trim()).filter(Boolean), createdAt: new Date().toISOString() };
+    const item: SavedRecipe = { id: `custom-${Date.now()}`, name, category: recipeCategoryDraft.trim() || 'Casera', servings, time: recipeTimeDraft.trim() || 'Sin especificar', ingredients: recipeIngredientsDraft, steps: recipeStepsDraft.split(/\r?\n/).map(step => step.trim()).filter(Boolean), createdAt: new Date().toISOString() };
     setCustomRecipes(current => [item, ...current]);
     setRecipeNameDraft(''); setRecipeCategoryDraft('Casera'); setRecipeServingsDraft('2'); setRecipeTimeDraft(''); setRecipeStepsDraft(''); setRecipeIngredientsDraft([]); setShowRecipeBuilder(false);
   };
