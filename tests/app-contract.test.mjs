@@ -184,3 +184,15 @@ test('el catálogo impide duplicados por nombre ignorando mayúsculas y acentos'
   assert.match(app, /Ya existe un alimento con ese nombre en el catálogo/);
   assert.match(app, /foodSearchText\(food\.name\) === normalizedName/);
 });
+
+
+test('el creador de recetas calcula valores aproximados por porción y conserva las recetas', () => {
+  assert.match(app, /caloriapp-custom-recipes/);
+  assert.match(app, /type SavedRecipeIngredient/);
+  assert.match(app, /addRecipeIngredientDraft/);
+  assert.match(app, /saveCustomRecipe/);
+  assert.match(app, /totals\.calories\/recipe\.servings/);
+  assert.match(app, /totals\.protein\/recipe\.servings/);
+  assert.match(app, /addSavedRecipeToShopping/);
+  assert.match(app, /customRecipes\.map/);
+});
