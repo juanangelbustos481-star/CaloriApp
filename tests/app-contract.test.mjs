@@ -281,3 +281,10 @@ test('la lista de compras muestra progreso y permite filtrar pendientes y marcad
   assert.match(app, /aria-pressed=\{shoppingFilter/);
   assert.match(app, /Quitar marcados/);
 });
+
+test('las listas guardadas se pueden combinar sin reemplazar productos actuales y omiten duplicados', () => {
+  assert.match(app, /const mergeShoppingArchive = \(archive:ShoppingListArchive\)/);
+  assert.match(app, /known\.add\(key\)/);
+  assert.match(app, /return \[\.\.\.current,\.\.\.additions\]/);
+  assert.match(app, /onClick=\{\(\)=>mergeShoppingArchive\(archive\)\}>Combinar/);
+});

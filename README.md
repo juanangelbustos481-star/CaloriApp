@@ -559,3 +559,12 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Puedes filtrar para ver todos los productos, solo los pendientes o los que ya marcaste.
 - Los filtros no cambian ni eliminan productos; puedes volver a la vista completa en cualquier momento.
 - La acción para quitar productos marcados se mantiene disponible.
+
+
+## Etapa 49: combinar listas de compras guardadas
+
+- Las listas anteriores ahora ofrecen una opción para combinar sus productos con la lista actual.
+- Los productos actuales se conservan y los nuevos se agregan como pendientes.
+- Se omiten duplicados al comparar nombres sin distinguir mayúsculas ni acentos, incluyendo duplicados dentro de la lista guardada.
+- La acción de cargar una lista completa sigue disponible y continúa pidiendo confirmación antes de reemplazar el contenido actual.
+- No se modifica la información nutricional ni los registros de alimentos.
