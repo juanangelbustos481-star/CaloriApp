@@ -462,3 +462,14 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - La eliminación retira únicamente los elementos que pertenecen a esa tarjeta, tanto en grupos nuevos como en registros antiguos agrupados.
 - Los demás registros, alimentos personalizados, favoritos y respaldos no se modifican.
 - Se añadió una prueba de contrato para verificar que la operación se limita a los identificadores del grupo seleccionado.
+
+
+## Etapa 39: búsqueda y ordenamiento del historial
+
+- Se añadió un campo de búsqueda que filtra alimentos por nombre o descripción de porción.
+- Se mantienen los filtros existentes por fecha y tipo de comida.
+- Se puede ordenar el historial por registros más recientes, más antiguos o nombre de alimento de A a Z.
+- El botón para limpiar filtros restablece la búsqueda, fecha, tipo y orden predeterminado.
+- Los filtros solo afectan la vista y la exportación filtrada; no modifican ni eliminan registros guardados.
+- Se adaptó la distribución de controles a pantallas medianas y móviles.
+- Se añadieron pruebas de contrato para búsqueda, ordenamiento y controles.
