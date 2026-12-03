@@ -473,3 +473,13 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Los filtros solo afectan la vista y la exportación filtrada; no modifican ni eliminan registros guardados.
 - Se adaptó la distribución de controles a pantallas medianas y móviles.
 - Se añadieron pruebas de contrato para búsqueda, ordenamiento y controles.
+
+
+## Etapa 40: edición de comidas y mejoras del catálogo
+
+- Se puede editar de una sola vez el tipo, fecha y hora de una comida agrupada; los cambios se aplican únicamente a los alimentos que pertenecen a ese registro.
+- La edición individual de nombre, porción y valores aproximados se mantiene disponible desde cada alimento.
+- Se puede duplicar un alimento del historial como un registro nuevo e independiente, con fecha, hora e identificador de grupo propios; el original no se modifica.
+- El catálogo ahora permite filtrar por categorías orientativas (frutas, verduras, lácteos, proteínas, cereales y tubérculos, platillos y bebidas).
+- La búsqueda incluye nombre y descripción de porción, ignora diferencias entre mayúsculas y acentos y presenta resultados en orden alfabético.
+- Los filtros solo afectan la vista; no cambian los datos guardados ni el formato de los respaldos.
