@@ -110,7 +110,7 @@ test('el historial agrupa los alimentos de una misma comida y conserva compatibi
   assert.match(app, /const filteredMealGroups = useMemo/);
   assert.match(app, /history-meal-group-total/);
   assert.match(app, /mealGroupId: typeof item\.mealGroupId === 'string'/);
-  assert.match(app, /version: 9/);
+  assert.match(app, /version: 10/);
 });
 
 
@@ -195,4 +195,12 @@ test('el creador de recetas calcula valores aproximados por porción y conserva 
   assert.match(app, /totals\.protein\/recipe\.servings/);
   assert.match(app, /addSavedRecipeToShopping/);
   assert.match(app, /customRecipes\.map/);
+});
+
+
+test('las recetas personalizadas forman parte del respaldo y se validan al restaurar', () => {
+  assert.match(app, /customRecipes, photoHistory/);
+  assert.match(app, /normalizedCustomRecipes: SavedRecipe\[\]/);
+  assert.match(app, /setCustomRecipes\(normalizedCustomRecipes\)/);
+  assert.match(app, /caloriapp-custom-recipes/);
 });
