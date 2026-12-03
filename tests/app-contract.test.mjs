@@ -479,3 +479,12 @@ test('los alimentos con baja confianza visual requieren confirmación antes de a
   assert.match(app, /if\(item\.confidence<0\.45&&!confirm\(/);
   assert.match(app, /item\.confidence<0\.45\?'Confirmar y agregar':'Agregar al registro'/);
 });
+
+
+test('permite agregar en conjunto los alimentos revisados de una fotografía', () => {
+  assert.match(app, /const addAllPhotoResults = \(\) => \{/);
+  assert.match(app, /photoResults\.forEach\(item => addFood\(item, true\)\)/);
+  assert.match(app, /setPhotoResults\(\[\]\)/);
+  assert.match(app, /Agregar todos los alimentos revisados \(/);
+  assert.match(app, /const uncertainCount = photoResults\.filter\(item => item\.confidence < 0\.45\)\.length/);
+});
