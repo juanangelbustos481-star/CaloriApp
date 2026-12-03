@@ -510,3 +510,12 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Se puede agregar otro ingrediente desde el catálogo o quitar uno que ya no se utilice.
 - Al guardar una edición se conserva el identificador y la fecha de creación de la receta, y no se crean copias duplicadas.
 - La aplicación valida que las cantidades sean mayores que cero y que el número de porciones esté dentro del rango permitido.
+
+
+## Etapa 44: menú semanal conectado con recetas propias
+
+- El planificador semanal permite elegir tanto recetas del recetario como recetas personalizadas guardadas.
+- La generación de compras reúne ingredientes de todas las recetas programadas durante la semana seleccionada.
+- Los ingredientes repetidos del mismo alimento y porción en recetas personalizadas se agrupan sumando sus cantidades.
+- También se eliminan nombres duplicados y se respetan los productos que ya estaban en la lista de compras.
+- Los cambios de un día o espacio del menú no modifican los demás espacios planificados.
