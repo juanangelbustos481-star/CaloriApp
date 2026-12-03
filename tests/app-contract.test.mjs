@@ -315,5 +315,5 @@ test('la lista de compras se exporta a CSV con estado y origen de cada producto'
   assert.match(app, /item\.checked\?'Marcado':'Pendiente'/);
   assert.match(app, /item\.source\|\|''/);
   assert.match(app, /downloadCsv\(/);
-  assert.match(app, /onClick=\{exportShoppingList\}>Exportar CSV/);
+  assert.match(app, /onClick=\{exportShoppingList\} disabled=\{!shoppingItems\.length\}>Exportar CSV/);
 });
