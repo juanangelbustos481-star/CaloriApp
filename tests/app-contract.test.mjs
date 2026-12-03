@@ -270,3 +270,14 @@ test('las plantillas se incluyen en respaldos y se validan al restaurar', () => 
   assert.match(app, /setMealPlanTemplates\(normalizedMealPlanTemplates\)/);
   assert.match(app, /data\.mealPlanTemplates/);
 });
+
+
+test('la lista de compras muestra progreso y permite filtrar pendientes y marcados', () => {
+  assert.match(app, /shoppingFilter, setShoppingFilter/);
+  assert.match(app, /shoppingFilter==='pending'/);
+  assert.match(app, /shoppingFilter==='checked'/);
+  assert.match(app, /Progreso de la lista/);
+  assert.match(app, /shopping-progress-track/);
+  assert.match(app, /aria-pressed=\{shoppingFilter/);
+  assert.match(app, /Quitar marcados/);
+});
