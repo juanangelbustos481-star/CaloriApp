@@ -729,3 +729,11 @@ button[aria-busy="true"]{cursor:progress;position:relative}
 .planner-copy-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px}
 .planner-copy-toolbar small{font-size:10px;color:#879283;line-height:1.5}
 @media(max-width:700px){.calendar-month-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.planner-copy-toolbar{align-items:flex-start;flex-direction:column}}
+
+
+/* Etapa 46: estado de preparación de comidas planeadas */
+.planner-complete,.calendar-plan-status{border:1px solid var(--line,#dce5dc);background:var(--surface-soft,#f5f8f4);color:var(--text,#334);border-radius:9px;padding:7px 9px;font-size:11px;font-weight:650;cursor:pointer;white-space:nowrap}
+.planner-complete.is-complete,.calendar-plan-status.is-complete{background:#e8f5eb;border-color:#b9ddc1;color:#27633a}
+.planner-slot{flex-wrap:wrap}
+.calendar-plan-status{font-size:10px;padding:6px 8px}
+@media(max-width:520px){.planner-complete{font-size:10px;padding:6px}.calendar-plan-status{white-space:normal}}
