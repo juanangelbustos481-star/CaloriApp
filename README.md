@@ -453,3 +453,12 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Se conservan los datos nutricionales aproximados ya registrados, sin volver a analizarlos ni modificarlos.
 - Al terminar, se limpian los filtros del historial para que el nuevo registro pueda localizarse.
 - Se añadió una prueba de contrato para verificar la creación de un grupo independiente.
+
+
+## Etapa 38: eliminación de una comida completa desde el historial
+
+- Cada tarjeta agrupada incorpora la acción **Eliminar comida completa**.
+- Antes de borrar, CaloriApp muestra una confirmación e indica que la acción no se puede deshacer.
+- La eliminación retira únicamente los elementos que pertenecen a esa tarjeta, tanto en grupos nuevos como en registros antiguos agrupados.
+- Los demás registros, alimentos personalizados, favoritos y respaldos no se modifican.
+- Se añadió una prueba de contrato para verificar que la operación se limita a los identificadores del grupo seleccionado.
