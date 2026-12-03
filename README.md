@@ -541,3 +541,13 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - La importación mantiene compatibilidad con respaldos anteriores: si una entrada no contiene el campo de estado, se considera pendiente.
 - Al copiar un menú a otra semana, las recetas copiadas comienzan como pendientes; el historial de preparación de la semana original no se altera.
 - Marcar una receta como preparada no crea registros de consumo ni modifica las estadísticas nutricionales.
+
+
+## Etapa 47: plantillas de menú semanal
+
+- Puedes guardar el menú de la semana visible con un nombre propio y reutilizarlo en otras semanas.
+- Las plantillas guardan únicamente el día, el tipo de comida y la receta; no duplican registros de alimentos ni información nutricional.
+- Al aplicar una plantilla se pide confirmación si la semana de destino ya tiene comidas planeadas. Las demás semanas no se modifican.
+- Las nuevas comidas aplicadas comienzan como pendientes, aunque la semana original tenga recetas marcadas como preparadas.
+- Puedes eliminar plantillas sin afectar los menús que ya estaban planeados.
+- Las plantillas se incluyen en los respaldos JSON y se validan al restaurar; los respaldos anteriores que no las contienen siguen siendo compatibles.
