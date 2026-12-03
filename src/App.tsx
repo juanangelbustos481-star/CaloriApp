@@ -109,6 +109,8 @@ const downloadCsv = (rows: unknown[][], filename: string): void => {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 
+  const normalizeFoodText = (value:string) => value.toLocaleLowerCase('es-MX').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
 export default function App() {
   const [meals, setMeals] = useState<Meal[]>(() => safeRead<Meal[]>('caloriapp-meals', []));
   const [favorites, setFavorites] = useState<string[]>(() => safeRead<string[]>('caloriapp-favorites', []));
@@ -191,8 +193,8 @@ export default function App() {
   const [shoppingSort, setShoppingSort] = useState<'added'|'name'>('added');
   const [shoppingSearch, setShoppingSearch] = useState('');
   const filteredShoppingItems = useMemo(() => {
-    const normalizedSearch=foodSearchText(shoppingSearch);
-    const filtered=shoppingItems.filter(item=>(shoppingFilter==='all'||(shoppingFilter==='pending'?!item.checked:item.checked))&&(!normalizedSearch||foodSearchText(item.name).includes(normalizedSearch)));
+    const normalizedSearch=normalizeFoodText(shoppingSearch);
+    const filtered=shoppingItems.filter(item=>(shoppingFilter==='all'||(shoppingFilter==='pending'?!item.checked:item.checked))&&(!normalizedSearch||normalizeFoodText(item.name).includes(normalizedSearch)));
     return shoppingSort==='name'?[...filtered].sort((a,b)=>a.name.localeCompare(b.name,'es-MX',{sensitivity:'base'})):filtered;
   },[shoppingItems,shoppingFilter,shoppingSort,shoppingSearch]);
   const [mealPlanEntries, setMealPlanEntries] = useState<MealPlanEntry[]>(() => safeRead<MealPlanEntry[]>('caloriapp-meal-plan', []));
@@ -882,10 +884,10 @@ export default function App() {
   const recipeCategories = ['Todas', ...Array.from(new Set(recipes.map(recipe => recipe.category)))];
   const allergyAliases:Record<string,string[]> = {lacteos:['leche','lacteos','queso','crema','yogur','mantequilla'],gluten:['gluten','trigo','harina','cebada','centeno'],cacahuate:['cacahuate','mani'],nueces:['nuez','nueces','almendra','avellana','nuez de la india'],soya:['soya','soja'],huevo:['huevo'],pescado:['pescado','atun','salmon'],mariscos:['marisco','camaron','jaiba','ostion','almeja'],sesamo:['sesamo','ajonjoli']};
   const recipeMatchesAllergy = (recipe:Recipe, allergy:string) => {
-    const term=foodSearchText(allergy);
+    const term=normalizeFoodText(allergy);
     const group=Object.entries(allergyAliases).find(([key,aliases])=>key===term||aliases.includes(term));
     const candidates=group?[group[0],...group[1]]:[term];
-    const text=foodSearchText(recipe.allergens.join(' ')+' '+recipe.ingredients.join(' ')+' '+recipe.name);
+    const text=normalizeFoodText(recipe.allergens.join(' ')+' '+recipe.ingredients.join(' ')+' '+recipe.name);
     return candidates.some(candidate=>candidate.length>1&&text.includes(candidate));
   };
   const filteredRecipes = recipes.filter(recipe => {
@@ -924,7 +926,7 @@ export default function App() {
     if (!name || recipeIngredientsDraft.length === 0) { alert('Escribe el nombre de la receta y agrega al menos un ingrediente.'); return; }
     if (!Number.isInteger(servings) || servings < 1 || servings > 50) { alert('Indica un número de porciones entre 1 y 50.'); return; }
     if (recipeIngredientsDraft.some(item => !Number.isFinite(item.quantity) || item.quantity <= 0)) { alert('Todas las cantidades deben ser mayores que cero.'); return; }
-    if (customRecipes.some(recipe => recipe.id !== editingCustomRecipeId && foodSearchText(recipe.name) === foodSearchText(name))) { alert('Ya existe una receta personalizada con ese nombre.'); return; }
+    if (customRecipes.some(recipe => recipe.id !== editingCustomRecipeId && normalizeFoodText(recipe.name) === normalizeFoodText(name))) { alert('Ya existe una receta personalizada con ese nombre.'); return; }
     const previous = customRecipes.find(recipe => recipe.id === editingCustomRecipeId);
     const item: SavedRecipe = { id: editingCustomRecipeId || `custom-${Date.now()}`, name, category: recipeCategoryDraft.trim() || 'Casera', servings, time: recipeTimeDraft.trim() || 'Sin especificar', ingredients: recipeIngredientsDraft.map(ingredient => ({...ingredient})), steps: recipeStepsDraft.split(/\r?\n/).map(step => step.trim()).filter(Boolean), createdAt: previous?.createdAt || new Date().toISOString() };
     if (editingCustomRecipeId) setCustomRecipes(current => current.map(recipe => recipe.id === editingCustomRecipeId ? item : recipe));
@@ -949,9 +951,9 @@ export default function App() {
     const names=shoppingBulkInput.split(/\r?\n/).map(name=>name.trim()).filter(Boolean);
     if(names.length===0)return;
     setShoppingItems(current=>{
-      const known=new Set(current.map(item=>foodSearchText(item.name)));
+      const known=new Set(current.map(item=>normalizeFoodText(item.name)));
       const additions=names.filter(name=>{
-        const key=foodSearchText(name);
+        const key=normalizeFoodText(name);
         if(known.has(key))return false;
         known.add(key);
         return true;
@@ -972,7 +974,7 @@ export default function App() {
   const saveShoppingItemName = (id:number) => {
     const name=shoppingEditDraft.trim();
     if(!name){alert('Escribe un nombre para el producto.');return;}
-    const duplicate=shoppingItems.some(item=>item.id!==id&&foodSearchText(item.name)===foodSearchText(name));
+    const duplicate=shoppingItems.some(item=>item.id!==id&&normalizeFoodText(item.name)===normalizeFoodText(name));
     if(duplicate){alert('Ya existe un producto con ese nombre en la lista.');return;}
     setShoppingItems(current=>current.map(item=>item.id===id?{...item,name}:item));
     setEditingShoppingItemId(null);
@@ -1029,7 +1031,7 @@ export default function App() {
     const name=mealPlanTemplateName.trim();
     if(!name){alert('Escribe un nombre para la plantilla.');return;}
     if(name.length>50){alert('El nombre puede tener hasta 50 caracteres.');return;}
-    if(mealPlanTemplates.some(template=>foodSearchText(template.name)===foodSearchText(name))){alert('Ya existe una plantilla con ese nombre.');return;}
+    if(mealPlanTemplates.some(template=>normalizeFoodText(template.name)===normalizeFoodText(name))){alert('Ya existe una plantilla con ese nombre.');return;}
     const dateIndexes=new Map(planWeekDays.map((day,index)=>[day.key,index]));
     const template:MealPlanTemplate={id:`template-${Date.now()}`,name,entries:entries.map(entry=>({day:dateIndexes.get(entry.date)??0,slot:entry.slot,recipeId:entry.recipeId,note:entry.note})),createdAt:new Date().toISOString()};
     setMealPlanTemplates(current=>[template,...current].slice(0,100));setMealPlanTemplateName('');
@@ -1074,17 +1076,17 @@ export default function App() {
     const customIngredients=customRecipes.filter(recipe=>ids.has(recipe.id)).flatMap(recipe=>recipe.ingredients);
     const combinedCustom=new Map<string,{name:string;portion:string;quantity:number}>();
     customIngredients.forEach(ingredient=>{
-      const key=`${foodSearchText(ingredient.name)}|${foodSearchText(ingredient.portion)}`;
+      const key=`${normalizeFoodText(ingredient.name)}|${normalizeFoodText(ingredient.portion)}`;
       const current=combinedCustom.get(key);
       if(current) current.quantity+=ingredient.quantity;
       else combinedCustom.set(key,{name:ingredient.name,portion:ingredient.portion,quantity:ingredient.quantity});
     });
     const names=[...builtInIngredients,...Array.from(combinedCustom.values(),item=>`${Number(item.quantity.toFixed(2))} × ${item.portion} de ${item.name}`)];
-    const uniqueNames=Array.from(new Map(names.map(name=>[foodSearchText(name),name])).values());
+    const uniqueNames=Array.from(new Map(names.map(name=>[normalizeFoodText(name),name])).values());
     if(uniqueNames.length===0){alert('El menú de esta semana no contiene ingredientes.');return;}
     setShoppingItems(current=>{
-      const known=new Set(current.map(item=>foodSearchText(item.name)));
-      const additions=uniqueNames.filter(name=>!known.has(foodSearchText(name))).map((name,index)=>({id:Date.now()+index,name,checked:false,source:'Menú semanal'}));
+      const known=new Set(current.map(item=>normalizeFoodText(item.name)));
+      const additions=uniqueNames.filter(name=>!known.has(normalizeFoodText(name))).map((name,index)=>({id:Date.now()+index,name,checked:false,source:'Menú semanal'}));
       return [...current,...additions];
     });
     setActiveTab('Compras');
@@ -1096,7 +1098,7 @@ export default function App() {
   const saveShoppingArchiveName = (id:number) => {
     const name=shoppingArchiveNameDraft.trim();
     if(!name){alert('Escribe un nombre para la lista guardada.');return;}
-    if(shoppingArchives.some(archive=>archive.id!==id&&foodSearchText(archive.name)===foodSearchText(name))){alert('Ya existe una lista guardada con ese nombre.');return;}
+    if(shoppingArchives.some(archive=>archive.id!==id&&normalizeFoodText(archive.name)===normalizeFoodText(name))){alert('Ya existe una lista guardada con ese nombre.');return;}
     setShoppingArchives(current=>current.map(archive=>archive.id===id?{...archive,name}:archive));
     setEditingShoppingArchiveId(null);
     setShoppingArchiveNameDraft('');
@@ -1120,9 +1122,9 @@ export default function App() {
   };
   const mergeShoppingArchive = (archive:ShoppingListArchive) => {
     setShoppingItems(current=>{
-      const known=new Set(current.map(item=>foodSearchText(item.name)));
+      const known=new Set(current.map(item=>normalizeFoodText(item.name)));
       const additions=archive.items.filter(item=>{
-        const key=foodSearchText(item.name);
+        const key=normalizeFoodText(item.name);
         if(known.has(key)) return false;
         known.add(key);
         return true;
