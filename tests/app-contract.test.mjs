@@ -239,3 +239,16 @@ test('el planificador permite copiar la semana anterior sin tocar otras semanas'
   assert.match(app, /targetDates/);
   assert.match(app, /sourceEntries\.map/);
 });
+
+
+test('las comidas planeadas admiten estado preparada compatible con respaldos anteriores', () => {
+  assert.match(app, /completed\?: boolean/);
+  assert.match(app, /item\.completed === undefined \|\| typeof item\.completed === 'boolean'/);
+  assert.match(app, /togglePlanEntryCompleted/);
+  assert.match(app, /Marcar preparada/);
+  assert.match(app, /Preparada/);
+});
+
+test('copiar una semana reinicia el estado preparada de las nuevas planificaciones', () => {
+  assert.match(app, /completed:false/);
+});
