@@ -472,3 +472,10 @@ test('los controles de fotografía y el historial se adaptan a pantallas móvile
   assert.match(css, /\.photo-history-head\{display:grid;grid-template-columns:minmax\(0,1fr\) auto/);
   assert.match(css, /\.photo-preview \.primary-btn\{align-self:stretch;width:100%;min-height:44px\}/);
 });
+
+
+test('los alimentos con baja confianza visual requieren confirmación antes de agregarse', () => {
+  assert.match(app, /item\.confidence<0\.45&&<small className="photo-low-confidence-warning" role="status">/);
+  assert.match(app, /if\(item\.confidence<0\.45&&!confirm\(/);
+  assert.match(app, /item\.confidence<0\.45\?'Confirmar y agregar':'Agregar al registro'/);
+});
