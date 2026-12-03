@@ -425,3 +425,21 @@ test('la pantalla de inicio ofrece accesos rápidos táctiles para registrar ali
   assert.match(css, /position:fixed;z-index:10;left:12px;right:12px;bottom:max\(12px,env\(safe-area-inset-bottom\)\)/);
   assert.match(css, /touch-action:manipulation/);
 });
+
+
+test('el historial ofrece filtros rápidos por hoy, últimos siete días, mes y todos los registros', () => {
+  assert.match(app, /historyPeriod, setHistoryPeriod/);
+  assert.match(app, /historyPeriod === 'today'/);
+  assert.match(app, /historyPeriod === 'week'/);
+  assert.match(app, /historyPeriod === 'month'/);
+  assert.match(app, /history-period-quick/);
+  assert.match(app, /Últimos 7 días/);
+  assert.match(app, /Este mes/);
+  assert.match(app, /aria-pressed=\{historyPeriod/);
+});
+
+test('la búsqueda del historial ignora mayúsculas y acentos y el normalizador se inicializa antes de App', () => {
+  assert.ok(app.indexOf('const normalizeFoodText =') < app.indexOf('export default function App()'));
+  assert.match(app, /normalizeFoodText\(m\.name \+ ' ' \+ m\.portion\)/);
+  assert.match(app, /searchText\.includes\(normalizedHistorySearch\)/);
+});
