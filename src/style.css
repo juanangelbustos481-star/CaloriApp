@@ -885,3 +885,7 @@ button[aria-busy="true"]{cursor:progress;position:relative}
   .photo-history-item{gap:8px}
   .photo-history-item>span{white-space:nowrap}
 }
+
+
+/* Etapa 66: aviso claro para identificaciones visuales inciertas */
+.photo-low-confidence-warning{display:block;padding:9px 11px;border:1px solid #ead9a8;border-radius:9px;background:#fff9e9;color:#795d22;font-size:11px;line-height:1.5}
