@@ -483,3 +483,12 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - El catálogo ahora permite filtrar por categorías orientativas (frutas, verduras, lácteos, proteínas, cereales y tubérculos, platillos y bebidas).
 - La búsqueda incluye nombre y descripción de porción, ignora diferencias entre mayúsculas y acentos y presenta resultados en orden alfabético.
 - Los filtros solo afectan la vista; no cambian los datos guardados ni el formato de los respaldos.
+
+
+## Etapa 41: administración de alimentos personalizados
+
+- Se pueden editar el nombre, la porción de referencia y los valores nutricionales aproximados de los alimentos creados por el usuario.
+- La edición conserva los registros históricos: actualizar el catálogo no reescribe las comidas que ya se guardaron.
+- Si se cambia el nombre, se actualiza también el nombre del favorito correspondiente.
+- Se evita crear alimentos duplicados frente al catálogo base o al catálogo personalizado; la comparación ignora mayúsculas y acentos.
+- Se añadió un acceso directo para crear alimentos desde Configuración y se mejoró la presentación en pantallas pequeñas.
