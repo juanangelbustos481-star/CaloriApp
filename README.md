@@ -584,3 +584,11 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - La lista de compras ahora se puede ordenar por nombre de producto, ignorando mayúsculas y acentos.
 - El selector funciona junto con los filtros de todos, pendientes y marcados.
 - El orden de agregado sigue siendo la opción inicial y el ordenamiento solo afecta la vista; no cambia los datos guardados.
+
+
+## Etapa 52: exportación de listas de compras
+
+- Puedes descargar la lista actual como un archivo CSV.
+- El archivo incluye nombre del producto, estado (marcado o pendiente) y origen cuando está disponible.
+- La exportación usa el mismo escape seguro de campos CSV que los demás informes de la aplicación.
+- Exportar no cambia ni elimina la lista guardada.

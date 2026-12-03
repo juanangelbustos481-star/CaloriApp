@@ -308,3 +308,12 @@ test('la lista de compras permite ordenar alfabéticamente sin alterar el orden 
   assert.match(app, /value="name">Nombre A-Z/);
   assert.match(app, /filteredShoppingItems\.map/);
 });
+
+test('la lista de compras se exporta a CSV con estado y origen de cada producto', () => {
+  assert.match(app, /const exportShoppingList = \(\) =>/);
+  assert.match(app, /\[\['Producto','Estado','Origen'\]/);
+  assert.match(app, /item\.checked\?'Marcado':'Pendiente'/);
+  assert.match(app, /item\.source\|\|''/);
+  assert.match(app, /downloadCsv\(/);
+  assert.match(app, /onClick=\{exportShoppingList\}>Exportar CSV/);
+});
