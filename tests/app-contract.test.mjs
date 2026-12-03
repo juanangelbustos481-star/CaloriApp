@@ -586,3 +586,18 @@ test('la descarga del respaldo conserva la URL temporal hasta completar la desca
   assert.match(app, /link\.remove\(\)/);
   assert.match(app, /window\.setTimeout\(\(\) => URL\.revokeObjectURL\(url\), 1000\)/);
 });
+
+
+test('la aplicación tolera que el navegador bloquee el almacenamiento local', () => {
+  assert.match(app, /readJsonStorageSafely\(\(\) => window\.localStorage/);
+  assert.match(app, /writeJsonStorageSafely\(\(\) => window\.localStorage/);
+  assert.match(app, /typeof window === 'undefined' \? fallback/);
+});
+
+test('la importación de respaldos valida fechas y horas antes de restaurar', () => {
+  assert.match(app, /const validBackupDate = \(value: unknown\)/);
+  assert.match(app, /parsed\.toISOString\(\)\.slice\(0,10\) === value/);
+  assert.match(app, /const validBackupTime = \(value: unknown\)/);
+  assert.match(app, /!validBackupDate\(item\.date\)/);
+  assert.match(app, /!validBackupTime\(item\.time\)/);
+});
