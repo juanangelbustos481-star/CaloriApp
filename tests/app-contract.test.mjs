@@ -546,3 +546,16 @@ test('permite exportar a CSV la comparación de dos comidas seleccionadas', () =
   assert.match(app, /onClick=\{exportMealComparisonCsv\}/);
   assert.match(app, /disabled=\{!comparisonMealA\|\|!comparisonMealB\|\|comparisonMealA\.id===comparisonMealB\.id\}/);
 });
+
+
+test('el resumen mensual calcula y muestra macronutrientes y los incluye en el CSV comparativo', () => {
+  assert.match(app, /const monthlyProteinTotal = monthlyMeals\.reduce/);
+  assert.match(app, /const monthlyCarbsTotal = monthlyMeals\.reduce/);
+  assert.match(app, /const monthlyFatTotal = monthlyMeals\.reduce/);
+  assert.match(app, /Proteína registrada/);
+  assert.match(app, /Carbohidratos registrados/);
+  assert.match(app, /Grasas registradas/);
+  assert.match(app, /Proteína registrada \(g\)/);
+  assert.match(app, /Carbohidratos registrados \(g\)/);
+  assert.match(app, /Grasas registradas \(g\)/);
+});
