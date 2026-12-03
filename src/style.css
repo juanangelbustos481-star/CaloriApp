@@ -795,3 +795,55 @@ button[aria-busy="true"]{cursor:progress;position:relative}
   .macro-strip{min-width:0}
   .history-filters{min-width:0}
 }
+
+
+/* Etapa 63: adaptación integral de formularios, tarjetas y diálogos móviles */
+@media(max-width:650px){
+  html,body,#root{max-width:100%;overflow-x:hidden}
+  .main,.main *{min-width:0}
+  .main{padding-left:clamp(10px,3.5vw,16px);padding-right:clamp(10px,3.5vw,16px);padding-bottom:max(28px,env(safe-area-inset-bottom))}
+  .section-heading,.panel-heading,.recipes-heading{align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .section-heading>div,.panel-heading>div{min-width:0;flex:1}
+  .section-heading h2,.panel-heading h3,.recipes-heading h3{overflow-wrap:anywhere}
+  .panel,.stat-card,.recipe-card,.planner-template-panel,.shopping-progress{max-width:100%}
+  .form-grid,.form-row,.settings-shortcuts{grid-template-columns:minmax(0,1fr)!important}
+  .form-input,.form-select,.form-textarea,.main input:not([type="checkbox"]):not([type="radio"]),.main select,.main textarea{max-width:100%;font-size:16px}
+  .primary-btn,.outline-btn,.download-btn{min-height:42px;max-width:100%;white-space:normal;justify-content:center}
+  .planner-slot{grid-template-columns:minmax(0,1fr) auto;align-items:start}
+  .planner-slot-recipe{grid-column:1/-1;grid-template-columns:68px minmax(0,1fr)}
+  .planner-note-input{grid-column:1/-1;width:100%}
+  .planner-footer-actions{align-items:stretch}
+  .planner-footer-actions button{min-height:42px;white-space:normal}
+  .shopping-create-row{grid-template-columns:minmax(0,1fr)}
+  .shopping-create-row button{width:100%}
+  .shopping-sort-row{justify-content:stretch;flex-wrap:wrap}
+  .shopping-sort-row select{flex:1;min-width:0}
+  .recipe-modal-backdrop{place-items:end center;padding:8px}
+  .recipe-detail-modal{width:100%;max-height:calc(100dvh - 16px);overflow:auto;border-radius:18px 18px 12px 12px;padding:16px}
+  .recipe-detail-head{gap:9px}
+  .recipe-detail-head h3{font-size:18px;overflow-wrap:anywhere}
+  .recipe-detail-columns{gap:14px}
+  .activity-toolbar,.activity-item,.settings-setting,.settings-toggle{min-width:0}
+  .activity-actions{flex-wrap:wrap}
+  .mobile-menu-panel{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+  .calendar-month-bar,.calendar-month-summary{flex-wrap:wrap}
+  .calendar-grid{width:100%;min-width:0}
+  .calendar-day{min-width:0;overflow-wrap:anywhere}
+  .photo-preview,.photo-result,.photo-history-card{max-width:100%;overflow:hidden}
+  .main img{max-width:100%;height:auto}
+  .main pre,.main code{max-width:100%;overflow-x:auto}
+}
+@media(max-width:420px){
+  .main{padding-top:12px}
+  .topbar{gap:8px}
+  .topbar p{font-size:11px}
+  .welcome-card{padding:20px 17px;min-height:0}
+  .welcome-card h2{font-size:clamp(21px,6vw,27px)}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat-number{font-size:clamp(18px,5vw,22px)}
+  .panel{padding:13px}
+  .shopping-filter-tabs{gap:5px}
+  .shopping-filter-tabs button{padding:8px 10px}
+  .recipe-detail-modal{padding:13px}
+  .mobile-menu-panel{right:8px;width:calc(100vw - 16px)}
+}
