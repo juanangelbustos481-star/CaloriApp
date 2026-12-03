@@ -13,6 +13,14 @@ type ShoppingListArchive = { id: number; name: string; date: string; items: Shop
 type MealPlanEntry = { id: number; date: string; slot: string; recipeId: string; completed?: boolean; note?: string };
 type MealPlanTemplate = { id: string; name: string; entries: { day: number; slot: string; recipeId: string; note?: string }[]; createdAt: string };
 type AssistantMessage = { id: number; role: 'user' | 'assistant'; content: string };
+
+const boundedPhotoNumber = (value: unknown, fallback: number, min: number, max: number): number => {
+  const parsed = typeof value === 'number' || typeof value === 'string' ? Number(value) : NaN;
+  return Number.isFinite(parsed) ? Math.min(max, Math.max(min, parsed)) : fallback;
+};
+const photoText = (value: unknown, fallback: string, maxLength: number): string =>
+  typeof value === 'string' && value.trim() ? value.trim().slice(0, maxLength) : fallback;
+
 type Recipe = { id: string; name: string; category: string; yield: string; time: string; ingredients: string[]; steps: string[]; allergens: string[]; note: string };
 type SavedRecipeIngredient = { id: string; name: string; portion: string; quantity: number; calories: number; protein: number; carbs: number; fat: number };
 type SavedRecipe = { id: string; name: string; category: string; servings: number; time: string; ingredients: SavedRecipeIngredient[]; steps: string[]; createdAt: string };
@@ -549,23 +557,25 @@ export default function App() {
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || 'No fue posible analizar la fotografía.');
-      if (!Array.isArray(payload.items) || payload.items.length === 0) throw new Error('No se identificaron alimentos con suficiente claridad. Puedes buscarlos en el catálogo.');
-      const candidates: PhotoFood[] = payload.items.slice(0, 8).map((item: any) => ({
-        name: String(item.name || 'Alimento identificado'),
-        portion: String(item.portion || 'Porción estimada'),
-        calories: Math.max(0, Number(item.calories) || 0),
-        protein: Math.max(0, Number(item.protein) || 0),
-        carbs: Math.max(0, Number(item.carbs) || 0),
-        fat: Math.max(0, Number(item.fat) || 0),
-        confidence: Math.max(0, Math.min(1, Number(item.confidence) || 0)),
-        note: String(item.note || 'Estimación aproximada'),
-        amount: Math.max(0.1, Number(item.amount) || 100),
+      if (!Array.isArray(payload.items)) throw new Error('La respuesta del análisis no tiene un formato válido.');
+      const validItems = payload.items.filter((item: unknown): item is Record<string, unknown> => isRecord(item)).slice(0, 8);
+      if (validItems.length === 0) throw new Error('No se identificaron alimentos con suficiente claridad. Puedes buscarlos en el catálogo.');
+      const candidates: PhotoFood[] = validItems.map((item) => ({
+        name: photoText(item.name, 'Alimento identificado', 120),
+        portion: photoText(item.portion, 'Porción estimada', 120),
+        calories: boundedPhotoNumber(item.calories, 0, 0, 5000),
+        protein: boundedPhotoNumber(item.protein, 0, 0, 500),
+        carbs: boundedPhotoNumber(item.carbs, 0, 0, 500),
+        fat: boundedPhotoNumber(item.fat, 0, 0, 500),
+        confidence: boundedPhotoNumber(item.confidence, 0, 0, 1),
+        note: photoText(item.note, 'Estimación aproximada', 300),
+        amount: boundedPhotoNumber(item.amount, 100, 0.1, 10000),
         unit: (['g', 'ml', 'pieza', 'porción'].includes(item.unit) ? item.unit : 'porción') as PhotoFood['unit'],
-        referenceAmount: Math.max(0.1, Number(item.amount) || 100),
-        referenceCalories: Math.max(0, Number(item.calories) || 0),
-        referenceProtein: Math.max(0, Number(item.protein) || 0),
-        referenceCarbs: Math.max(0, Number(item.carbs) || 0),
-        referenceFat: Math.max(0, Number(item.fat) || 0)
+        referenceAmount: boundedPhotoNumber(item.amount, 100, 0.1, 10000),
+        referenceCalories: boundedPhotoNumber(item.calories, 0, 0, 5000),
+        referenceProtein: boundedPhotoNumber(item.protein, 0, 0, 500),
+        referenceCarbs: boundedPhotoNumber(item.carbs, 0, 0, 500),
+        referenceFat: boundedPhotoNumber(item.fat, 0, 0, 500)
       }));
       setPhotoResults(candidates);
       setPhotoHistory(current => [{ id: Date.now(), date: new Date().toISOString(), filename: photoFile.name, items: candidates }, ...current].slice(0, 50));
