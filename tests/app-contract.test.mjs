@@ -214,3 +214,13 @@ test('las recetas personalizadas se pueden editar y recalcular sin cambiar su id
   assert.match(app, /recipe\.id !== editingCustomRecipeId/);
   assert.match(app, /Guardar cambios/);
 });
+
+
+test('el menú semanal permite elegir recetas propias y agrega sus ingredientes únicos a compras', () => {
+  assert.match(app, /<optgroup label="Mis recetas">/);
+  assert.match(app, /customRecipes\.map\(recipe=><option value=\{recipe\.id\}/);
+  assert.match(app, /const customIngredients=customRecipes\.filter\(recipe=>ids\.has\(recipe\.id\)\)/);
+  assert.match(app, /combinedCustom\.get\(key\)/);
+  assert.match(app, /new Map\(names\.map\(name=>\[normalizeFoodText\(name\),name\]\)\)/);
+  assert.match(app, /source:'Menú semanal'/);
+});
