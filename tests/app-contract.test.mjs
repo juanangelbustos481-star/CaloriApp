@@ -457,3 +457,10 @@ test('el historial fotográfico permite eliminar un análisis individual sin bor
   assert.match(app, /setPhotoHistory\(current=>current\.filter\(item=>item\.id!==entry\.id\)\)/);
   assert.match(app, /aria-label=\{'Eliminar análisis del '\+new Date\(entry\.date\)/);
 });
+
+
+test('un análisis fotográfico guardado se puede volver a revisar sin volver a subir la imagen', () => {
+  assert.match(app, /setPhotoResults\(entry\.items\.map\(item=>\(\{\.\.\.item\}\)\)\)/);
+  assert.match(app, /setPhotoFile\(null\);setPhotoName\(entry\.filename\);setPhotoPreview\(''\)/);
+  assert.match(app, /setShowAdd\(true\)\}\}>Volver a revisar/);
+});
