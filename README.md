@@ -669,3 +669,14 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Se puede cerrar con el botón de cierre, tocando el fondo exterior o pulsando Escape con un teclado conectado.
 - El control comunica su estado con atributos accesibles y mantiene la navegación de escritorio.
 - Se añadieron pruebas de contrato para verificar la apertura, el cierre y el comportamiento con Escape.
+
+
+## Etapa 63: adaptación integral para celulares
+
+- Los formularios, selectores y áreas de texto se acomodan en una sola columna en pantallas pequeñas y evitan que el teclado amplíe la página.
+- Los botones principales tienen un área de toque más cómoda y permiten distribuir el texto en varias líneas.
+- Los controles del planificador y de la lista de compras se reorganizan verticalmente para evitar desbordamientos.
+- Los detalles de recetas se muestran como un panel adaptable a la altura disponible de la pantalla.
+- Se ajustan tarjetas, calendario, actividad, configuración, imágenes y bloques de código para mantener el contenido dentro del ancho del dispositivo.
+- Se agregaron reglas específicas para celulares compactos y pruebas de contrato para los principales ajustes responsivos.
+- No se modifican los registros ni los datos guardados.
