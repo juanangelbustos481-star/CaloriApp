@@ -4,7 +4,6 @@ import { readFile } from 'node:fs/promises';
 
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 const css = await readFile(new URL('../src/style.css', import.meta.url), 'utf8');
-const css = await readFile(new URL('../src/style.css', import.meta.url), 'utf8');
 
 test('declara las secciones principales y herramientas de la aplicación', () => {
   for (const label of ['Inicio', 'Alimentos', 'Recetas', 'Compras', 'Menú semanal', 'Configuración', 'Preferencias', 'Asistente', 'Escáner', 'Agua', 'Calendario', 'Progreso', 'Fotos', 'Favoritos', 'Notificaciones', 'Recordatorios', 'Nube']) {
