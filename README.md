@@ -680,3 +680,12 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Se ajustan tarjetas, calendario, actividad, configuración, imágenes y bloques de código para mantener el contenido dentro del ancho del dispositivo.
 - Se agregaron reglas específicas para celulares compactos y pruebas de contrato para los principales ajustes responsivos.
 - No se modifican los registros ni los datos guardados.
+
+
+## Etapa 64: accesos rápidos para uso con una mano
+
+- En la pantalla de inicio móvil aparece una barra inferior con acceso directo para registrar alimentos.
+- Un segundo acceso abre la sección de fotografías para continuar con el flujo de identificación de alimentos.
+- La barra respeta el área segura inferior de los teléfonos y deja espacio al contenido para que no quede oculto.
+- Los accesos solo aparecen en la pantalla de inicio y en tamaños móviles; el diseño de escritorio permanece igual.
+- Se agregaron pruebas de contrato para verificar los accesos y su comportamiento táctil.
