@@ -451,3 +451,9 @@ test('los ajustes nutricionales manuales se conservan al cambiar la cantidad de 
   assert.match(app, /\[referenceField\]: referenceValue/);
   assert.match(app, /const amount = Math\.max\(0\.1, Math\.min\(10000, Number\(value\) \|\| 0\.1\)\)/);
 });
+
+
+test('el historial fotográfico permite eliminar un análisis individual sin borrar los demás', () => {
+  assert.match(app, /setPhotoHistory\(current=>current\.filter\(item=>item\.id!==entry\.id\)\)/);
+  assert.match(app, /aria-label=\{'Eliminar análisis del '\+new Date\(entry\.date\)/);
+});
