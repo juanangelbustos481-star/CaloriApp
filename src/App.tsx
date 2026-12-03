@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Menu, Apple, Camera, Barcode, Droplets, BookOpen, ShoppingBasket, CalendarDays, ChevronLeft, ChartNoAxesColumn, ChevronRight, CircleHelp, Clock3, Download, Flame, Heart, Home, Leaf, Plus, Search, Settings, Sparkles, Utensils, X, Trash2, FileDown, Pencil, Copy, MessageCircle, Send, Bot, Bell, BellRing, Cloud, CloudUpload, CloudDownload, LogOut, Activity, Save } from 'lucide-react';
 import { supabase, isSupabaseConfigured } from './lib/supabase';
-import { isRecord, isValidFood, readJsonStorage, serializeCsv, writeJsonStorage } from './lib/quality.js';
+import { isRecord, isValidFood, readJsonStorageSafely, serializeCsv, writeJsonStorageSafely } from './lib/quality.js';
 
 type Food = { name: string; portion: string; calories: number; protein: number; carbs: number; fat: number };
 type Meal = Food & { id: number; type: string; time: string; date: string; mealGroupId?: string };
@@ -92,9 +92,10 @@ const foodCategory = (name: string) => {
   if (/arroz|avena|tortilla|pasta|camote|papa|bolillo|pan|tostada|elote|cereal/.test(value)) return 'Cereales y tubérculos';
   return 'Platillos y bebidas';
 };
-const safeRead = <T,>(key: string, fallback: T): T => readJsonStorage<T>(localStorage, key, fallback);
+const safeRead = <T,>(key: string, fallback: T): T =>
+  typeof window === 'undefined' ? fallback : readJsonStorageSafely(() => window.localStorage, key, fallback);
 const safeWrite = (key: string, value: unknown): boolean => {
-  const saved = writeJsonStorage(localStorage, key, value);
+  const saved = typeof window !== 'undefined' && writeJsonStorageSafely(() => window.localStorage, key, value);
   if (!saved) console.error('CaloriApp no pudo guardar los datos locales:', key);
   return saved;
 };
