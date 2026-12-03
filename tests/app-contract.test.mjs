@@ -10,6 +10,15 @@ test('declara las secciones principales y herramientas de la aplicación', () =>
   }
 });
 
+test('el menú móvil superior se puede abrir, cerrar y descartar con Escape', () => {
+  assert.match(app, /className="mobile-menu-toggle"/);
+  assert.match(app, /aria-label={showMobileMore\?['"]Cerrar menú['"]:['"]Abrir menú['"]}/);
+  assert.match(app, /id="mobile-menu-panel"/);
+  assert.match(app, /className="mobile-menu-backdrop"/);
+  assert.match(app, /event\.key === 'Escape'/);
+  assert.match(app, /window\.removeEventListener\('keydown', handleMenuKeyDown\)/);
+});
+
 test('la navegación móvil expone control accesible para abrir Más secciones', () => {
   assert.match(app, /className="mobile-nav" aria-label="Navegación principal móvil"/);
   assert.match(app, /aria-expanded={showMobileMore}/);
