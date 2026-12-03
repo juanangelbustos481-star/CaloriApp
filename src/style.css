@@ -933,3 +933,31 @@ button[aria-busy="true"]{cursor:progress;position:relative}
 .month-macro-summary b{font-size:15px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .month-macro-summary span{font-size:11px;color:var(--muted);line-height:1.4}
 @media(max-width:560px){.month-macro-summary{grid-template-columns:1fr;gap:7px}.month-macro-summary>div{padding:10px}.month-macro-summary b{font-size:14px}}
+
+
+/* Etapas 86–89: accesibilidad, movimiento reducido y áreas seguras en móviles */
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid #77a94f;
+  outline-offset:3px;
+}
+@media(max-width:650px){
+  .main{
+    padding-top:max(16px,env(safe-area-inset-top));
+    padding-bottom:calc(88px + env(safe-area-inset-bottom));
+  }
+  .mobile-menu-panel{
+    max-height:calc(100vh - 24px);
+    max-height:calc(100dvh - max(24px,env(safe-area-inset-top)) - env(safe-area-inset-bottom));
+  }
+  .mobile-nav{
+    padding-bottom:max(7px,env(safe-area-inset-bottom));
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
