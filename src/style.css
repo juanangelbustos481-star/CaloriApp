@@ -661,3 +661,14 @@ button[aria-busy="true"]{cursor:progress;position:relative}
     width: 100%;
   }
 }
+
+
+/* Etapa 38: acciones del historial agrupado */
+.history-delete-group {
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .history-delete-group {
+    width: 100%;
+  }
+}
