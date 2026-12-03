@@ -896,7 +896,7 @@ export default function App() {
         '',
         'Al continuar, estos datos reemplazarán los actuales en este dispositivo. Se recomienda descargar un respaldo de los datos actuales antes de restaurar.',
         '¿Deseas continuar?'
-      ].join('\\n');
+      ].join(String.fromCharCode(10));
       if (!confirm(backupSummary)) return false;
       setMeals(normalizedMeals);
       setFavorites(normalizedFavorites);
