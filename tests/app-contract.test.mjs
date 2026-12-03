@@ -142,3 +142,29 @@ test('el historial permite buscar alimentos y ordenar los resultados', () => {
   assert.match(app, /Buscar alimento/);
   assert.match(app, /Limpiar filtros/);
 });
+
+
+test('el catálogo permite buscar sin distinguir acentos, filtrar por categoría y ordenar resultados', () => {
+  assert.match(app, /foodSearchText = \(value: string\)/);
+  assert.match(app, /catalogCategory, setCatalogCategory/);
+  assert.match(app, /catalogCategories = useMemo/);
+  assert.match(app, /foodCategory\(food\.name\) === catalogCategory/);
+  assert.match(app, /localeCompare\(b\.name,'es-MX'/);
+  assert.match(app, /catalog-category/);
+  assert.match(app, /No encontramos alimentos con esa búsqueda y categoría/);
+});
+
+test('el historial permite editar los datos comunes de una comida completa', () => {
+  assert.match(app, /startEditingMealGroup/);
+  assert.match(app, /saveMealGroupEdit/);
+  assert.match(app, /ids\.has\(meal\.id\) \? \{\.\.\.meal, type: groupEditType, date: groupEditDate, time: groupEditTime\}/);
+  assert.match(app, /Editar comida completa/);
+  assert.match(app, /Guardar cambios de la comida/);
+});
+
+test('el historial permite duplicar un alimento como registro independiente', () => {
+  assert.match(app, /const duplicateMeal = \(meal: Meal\)/);
+  assert.match(app, /mealGroupId: groupId/);
+  assert.match(app, /Duplicar alimento/);
+  assert.match(app, /onClick=\{\(\)=>duplicateMeal\(m\)\}/);
+});
