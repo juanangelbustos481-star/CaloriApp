@@ -649,3 +649,19 @@ test('el historial de fotografías conserva un máximo de 50 análisis', () => {
   assert.match(app, /setPhotoHistory\(current => \[\{ id: Date\.now\(\), date: new Date\(\)\.toISOString\(\), filename: photoFile\.name, items: candidates \}, \.\.\.current\]\.slice\(0, 50\)\)/);
   assert.match(app, /safeRead<PhotoHistoryEntry\[]>\('caloriapp-photo-history', \[\]\)/);
 });
+
+
+test('la restauración valida fechas, nombres y alimentos del historial fotográfico', () => {
+  assert.match(app, /typeof item\.date === 'string' && Number\.isFinite\(Date\.parse\(item\.date\)\)/);
+  assert.match(app, /typeof item\.filename === 'string' && item\.filename\.length <= 255/);
+  assert.match(app, /item\.items\.every\(\(food: unknown\) => isRecord\(food\) && isValidFood\(food\)\)/);
+  assert.match(app, /data\.photoHistory\.length/);
+});
+
+test('la restauración limita los valores nutricionales y normaliza unidades del historial fotográfico', () => {
+  assert.match(app, /boundedPhotoNumber\(item\.confidence, 0, 0, 1\)/);
+  assert.match(app, /boundedPhotoNumber\(item\.amount, 100, 0\.1, 10000\)/);
+  assert.match(app, /boundedPhotoNumber\(item\.referenceCalories, calories, 0, 5000\)/);
+  assert.match(app, /\['g', 'ml', 'pieza', 'porción'\]\.includes\(item\.unit\)/);
+  assert.match(app, /photoText\(item\.note, 'Estimación guardada anteriormente\.', 300\)/);
+});
