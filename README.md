@@ -443,3 +443,13 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Los registros antiguos que no tengan identificador siguen apareciendo agrupados por fecha, tipo y hora como compatibilidad de lectura.
 - Los respaldos JSON pasan a versión 9 e incluyen el identificador opcional; la importación conserva la compatibilidad con respaldos anteriores.
 - No se eliminan ni se recalculan los datos existentes. Los totales son descriptivos y aproximados.
+
+
+## Etapa 37: repetir una comida desde el historial
+
+- Cada tarjeta del historial incorpora la acción **Repetir esta comida**.
+- La acción crea un nuevo registro con todos los alimentos y porciones de esa comida, usando la fecha y hora actuales.
+- Los elementos copiados comparten un identificador de grupo nuevo; editar o eliminar la copia no modifica la comida original.
+- Se conservan los datos nutricionales aproximados ya registrados, sin volver a analizarlos ni modificarlos.
+- Al terminar, se limpian los filtros del historial para que el nuevo registro pueda localizarse.
+- Se añadió una prueba de contrato para verificar la creación de un grupo independiente.
