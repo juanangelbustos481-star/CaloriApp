@@ -721,3 +721,11 @@ button[aria-busy="true"]{cursor:progress;position:relative}
 
 /* Etapa 44: menú semanal con recetas personalizadas */
 .planner-slot select{min-width:0;flex:1}.planner-slot optgroup{font-weight:700}.planner-footer{gap:16px;flex-wrap:wrap}.planner-footer>div{min-width:180px;flex:1}
+
+
+/* Etapa 45: calendario con menú planeado y reutilización semanal */
+.legend-plan{width:8px;height:8px;border-radius:50%;background:#a48bc8}
+.calendar-month-summary{grid-template-columns:repeat(4,minmax(0,1fr))}
+.planner-copy-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.planner-copy-toolbar small{font-size:10px;color:#879283;line-height:1.5}
+@media(max-width:700px){.calendar-month-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.planner-copy-toolbar{align-items:flex-start;flex-direction:column}}
