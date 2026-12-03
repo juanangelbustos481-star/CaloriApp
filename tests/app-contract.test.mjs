@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+const css = await readFile(new URL('../src/style.css', import.meta.url), 'utf8');
 
 test('declara las secciones principales y herramientas de la aplicación', () => {
   for (const label of ['Inicio', 'Alimentos', 'Recetas', 'Compras', 'Menú semanal', 'Configuración', 'Preferencias', 'Asistente', 'Escáner', 'Agua', 'Calendario', 'Progreso', 'Fotos', 'Favoritos', 'Notificaciones', 'Recordatorios', 'Nube']) {
@@ -402,4 +403,15 @@ test('se pueden agregar varios productos por líneas, omitiendo vacíos y duplic
   assert.match(app, /known\.add\(key\)/);
   assert.match(app, /aria-label="Productos de compra, uno por línea"/);
   assert.match(app, /onClick=\{addShoppingItemsBulk\}/);
+});
+
+
+test('la interfaz móvil adapta formularios, planificador, compras y diálogos sin desbordamiento horizontal', () => {
+  assert.match(css, /Etapa 63: adaptación integral de formularios, tarjetas y diálogos móviles/);
+  assert.match(css, /html,body,#root\{max-width:100%;overflow-x:hidden\}/);
+  assert.match(css, /\.form-grid,\.form-row,\.settings-shortcuts\{grid-template-columns:minmax\(0,1fr\)!important\}/);
+  assert.match(css, /\.planner-slot-recipe\{grid-column:1\/-1/);
+  assert.match(css, /\.shopping-create-row\{grid-template-columns:minmax\(0,1fr\)\}/);
+  assert.match(css, /\.recipe-detail-modal\{width:100%;max-height:calc\(100dvh - 16px\)/);
+  assert.match(css, /@media\(max-width:420px\)/);
 });
