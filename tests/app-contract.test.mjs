@@ -224,3 +224,18 @@ test('el menú semanal permite elegir recetas propias y agrega sus ingredientes 
   assert.match(app, /new Map\(names\.map\(name=>\[normalizeFoodText\(name\),name\]\)\)/);
   assert.match(app, /source:'Menú semanal'/);
 });
+
+
+test('el calendario muestra comidas planeadas y el detalle de recetas del día', () => {
+  assert.match(app, /selectedDayPlanned/);
+  assert.match(app, /Menú planeado/);
+  assert.match(app, /Comidas planeadas/);
+  assert.match(app, /legend-plan/);
+});
+
+test('el planificador permite copiar la semana anterior sin tocar otras semanas', () => {
+  assert.match(app, /copyPreviousWeekMenu/);
+  assert.match(app, /Copiar menú de la semana anterior/);
+  assert.match(app, /targetDates/);
+  assert.match(app, /sourceEntries\.map/);
+});
