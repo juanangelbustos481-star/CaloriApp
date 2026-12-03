@@ -384,3 +384,13 @@ test('las plantillas semanales impiden nombres duplicados ignorando acentos y ma
   assert.match(app, /normalizeFoodText\(template\.name\)===normalizeFoodText\(name\)/);
   assert.match(app, /Ya existe una plantilla con ese nombre/);
 });
+
+test('se pueden agregar varios productos por líneas, omitiendo vacíos y duplicados', () => {
+  assert.match(app, /shoppingBulkInput, setShoppingBulkInput/);
+  assert.match(app, /const addShoppingItemsBulk = \(\) =>/);
+  assert.match(app, /split\(\/\\r\?\\n\/\)/);
+  assert.match(app, /normalizeFoodText\(name\)/);
+  assert.match(app, /known\.add\(key\)/);
+  assert.match(app, /aria-label="Productos de compra, uno por línea"/);
+  assert.match(app, /onClick=\{addShoppingItemsBulk\}/);
+});

@@ -653,3 +653,10 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - La última etapa refuerza el guardado de plantillas semanales: no acepta nombres que solo cambien por mayúsculas o acentos.
 - La comparación mantiene la escritura original del nombre y solo normaliza para detectar duplicados.
 - Se añadieron pruebas de contrato para esta regla.
+
+
+## Etapa 61: agregar varios productos de compra
+
+- Puedes pegar o escribir varios productos, uno por línea, y agregarlos en una sola acción.
+- Las líneas vacías y los nombres duplicados se omiten; la comparación ignora mayúsculas y acentos.
+- Los productos existentes conservan su nombre, origen y estado; los productos nuevos empiezan pendientes.
