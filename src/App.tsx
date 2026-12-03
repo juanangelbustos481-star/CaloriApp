@@ -881,7 +881,23 @@ export default function App() {
         if (!isRecord(item) || typeof item.id !== 'number' || !Number.isFinite(item.id) || typeof item.date !== 'string' || typeof item.time !== 'string' || typeof item.amount !== 'number' || !Number.isFinite(item.amount) || item.amount < 1 || item.amount > 5000) throw new Error('Registro de agua no válido');
         return { id: item.id, date: item.date, time: item.time, amount: Math.round(item.amount) };
       });
-      if (!confirm('Restaurar este respaldo reemplazará los registros, favoritos, alimentos personalizados, historial fotográfico, listas, preferencias y recordatorios actuales. ¿Continuar?')) return false;
+      const backupDate = typeof data.exportedAt === 'string' && Number.isFinite(Date.parse(data.exportedAt))
+        ? new Date(data.exportedAt).toLocaleString('es-MX')
+        : 'fecha no disponible';
+      const backupSummary = [
+        'Revisión del respaldo:',
+        'Fecha de creación: ' + backupDate,
+        'Registros de alimentos: ' + normalizedMeals.length,
+        'Alimentos personalizados: ' + normalizedCustomFoods.length,
+        'Fotos guardadas: ' + normalizedPhotoHistory.length,
+        'Registros de agua: ' + normalizedWater.length,
+        'Recetas personalizadas: ' + normalizedCustomRecipes.length,
+        'Listas de compras: ' + normalizedShoppingItems.length,
+        '',
+        'Al continuar, estos datos reemplazarán los actuales en este dispositivo. Se recomienda descargar un respaldo de los datos actuales antes de restaurar.',
+        '¿Deseas continuar?'
+      ].join('\\n');
+      if (!confirm(backupSummary)) return false;
       setMeals(normalizedMeals);
       setFavorites(normalizedFavorites);
       setPhotoHistory(normalizedPhotoHistory);
