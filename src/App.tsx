@@ -894,7 +894,11 @@ export default function App() {
   };
   const removeCustomRecipe = (id: string) => { if (confirm('¿Eliminar esta receta personalizada?')) setCustomRecipes(current => current.filter(recipe => recipe.id !== id)); };
   const addSavedRecipeToShopping = (recipe: SavedRecipe) => {
-    recipe.ingredients.forEach(ingredient => addShoppingItem(`${ingredient.quantity} × ${ingredient.portion} de ${ingredient.name}`, recipe.name));
+    setShoppingItems(current => {
+      const known = new Set(current.map(item => item.name.trim().toLocaleLowerCase('es-MX')));
+      const additions = recipe.ingredients.map((ingredient,index) => ({id:Date.now()+index,name:`${ingredient.quantity} × ${ingredient.portion} de ${ingredient.name}`,checked:false,source:recipe.name})).filter(item => !known.has(item.name.trim().toLocaleLowerCase('es-MX')));
+      return [...current,...additions];
+    });
     setActiveTab('Compras');
   };
   const addShoppingItem = (rawName: string, source?: string) => {
