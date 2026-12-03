@@ -660,3 +660,12 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Puedes pegar o escribir varios productos, uno por línea, y agregarlos en una sola acción.
 - Las líneas vacías y los nombres duplicados se omiten; la comparación ignora mayúsculas y acentos.
 - Los productos existentes conservan su nombre, origen y estado; los productos nuevos empiezan pendientes.
+
+
+## Etapa 62: menú móvil superior y accesible
+
+- En pantallas pequeñas, el menú principal se abre desde un botón ubicado en la esquina superior derecha.
+- El panel reúne las secciones y accesos de la aplicación; al elegir una sección, se cierra automáticamente.
+- Se puede cerrar con el botón de cierre, tocando el fondo exterior o pulsando Escape con un teclado conectado.
+- El control comunica su estado con atributos accesibles y mantiene la navegación de escritorio.
+- Se añadieron pruebas de contrato para verificar la apertura, el cierre y el comportamiento con Escape.
