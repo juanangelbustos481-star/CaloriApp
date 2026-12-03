@@ -506,3 +506,16 @@ test('el detalle de cada comida muestra macros por alimento además del total gr
   assert.match(app, /group\.carbs\.toFixed\(1\)/);
   assert.match(app, /group\.fat\.toFixed\(1\)/);
 });
+
+
+test('permite comparar dos comidas registradas por sus componentes nutricionales', () => {
+  assert.match(app, /const \[compareMealA, setCompareMealA\] = useState\(''\)/);
+  assert.match(app, /const \[compareMealB, setCompareMealB\] = useState\(''\)/);
+  assert.match(app, /const comparisonMealA = filteredMealGroups\.find/);
+  assert.match(app, /const comparisonMealB = filteredMealGroups\.find/);
+  assert.match(app, /Comparar dos comidas/);
+  assert.match(app, /Elige dos comidas diferentes para compararlas/);
+  assert.match(app, /Carbohidratos/);
+  assert.match(app, /comparisonMealA\.protein\.toFixed\(1\)/);
+  assert.match(app, /comparisonMealB\.fat\.toFixed\(1\)/);
+});
