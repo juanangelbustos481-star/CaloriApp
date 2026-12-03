@@ -546,7 +546,7 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 ## Etapa 47: plantillas de menú semanal
 
 - Puedes guardar el menú de la semana visible con un nombre propio y reutilizarlo en otras semanas.
-- Las plantillas guardan únicamente el día, el tipo de comida y la receta; no duplican registros de alimentos ni información nutricional.
+- Las plantillas guardan el día, el tipo de comida, la receta y, cuando existe, una nota breve; no duplican registros de alimentos ni información nutricional.
 - Al aplicar una plantilla se pide confirmación si la semana de destino ya tiene comidas planeadas. Las demás semanas no se modifican.
 - Las nuevas comidas aplicadas comienzan como pendientes, aunque la semana original tenga recetas marcadas como preparadas.
 - Puedes eliminar plantillas sin afectar los menús que ya estaban planeados.
@@ -631,3 +631,11 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Las notas aparecen también en el detalle del día del calendario y en la exportación CSV semanal.
 - El respaldo acepta estas notas opcionales y mantiene compatibilidad con planes anteriores que no las contienen.
 - Las notas no crean registros de alimentos ni cambian el estado de preparación.
+
+
+## Etapa 58: notas en plantillas semanales
+
+- Guardar un menú como plantilla conserva también las notas opcionales de cada comida.
+- Al aplicar una plantilla, las notas se copian junto con la receta y cada comida comienza como pendiente.
+- Las plantillas antiguas sin notas siguen siendo válidas; las notas se validan con el mismo límite de 200 caracteres.
+- La copia de una semana anterior ya conserva sus notas y reinicia únicamente el estado de preparación.

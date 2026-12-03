@@ -11,7 +11,7 @@ type WaterEntry = { id: number; date: string; time: string; amount: number };
 type ShoppingItem = { id: number; name: string; checked: boolean; source?: string };
 type ShoppingListArchive = { id: number; name: string; date: string; items: ShoppingItem[] };
 type MealPlanEntry = { id: number; date: string; slot: string; recipeId: string; completed?: boolean; note?: string };
-type MealPlanTemplate = { id: string; name: string; entries: { day: number; slot: string; recipeId: string }[]; createdAt: string };
+type MealPlanTemplate = { id: string; name: string; entries: { day: number; slot: string; recipeId: string; note?: string }[]; createdAt: string };
 type AssistantMessage = { id: number; role: 'user' | 'assistant'; content: string };
 type Recipe = { id: string; name: string; category: string; yield: string; time: string; ingredients: string[]; steps: string[]; allergens: string[]; note: string };
 type SavedRecipeIngredient = { id: string; name: string; portion: string; quantity: number; calories: number; protein: number; carbs: number; fat: number };
@@ -791,7 +791,7 @@ export default function App() {
       const validPlanEntry = (item: unknown): item is MealPlanEntry => isRecord(item) && typeof item.id === 'number' && Number.isFinite(item.id) && typeof item.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.date) && typeof item.slot === 'string' && ['Desayuno','Comida','Cena','Colación'].includes(item.slot) && typeof item.recipeId === 'string' && recipes.some(recipe => recipe.id === item.recipeId) && (item.completed === undefined || typeof item.completed === 'boolean') && (item.note === undefined || (typeof item.note === 'string' && item.note.length <= 200));
       const normalizedMealPlan = Array.isArray(data.mealPlanEntries) && data.mealPlanEntries.every(validPlanEntry) ? data.mealPlanEntries as MealPlanEntry[] : [];
       if (data.mealPlanEntries !== undefined && (!Array.isArray(data.mealPlanEntries) || !data.mealPlanEntries.every(validPlanEntry))) throw new Error('Planificador semanal no válido');
-      const validTemplate = (item:unknown): item is MealPlanTemplate => isRecord(item) && typeof item.id==='string' && item.id.length<=100 && typeof item.name==='string' && item.name.trim().length>0 && item.name.length<=50 && typeof item.createdAt==='string' && Array.isArray(item.entries) && item.entries.length<=28 && item.entries.every(entry=>isRecord(entry) && typeof entry.day==='number' && Number.isInteger(entry.day) && entry.day>=0 && entry.day<=6 && typeof entry.slot==='string' && ['Desayuno','Comida','Cena','Colación'].includes(entry.slot) && typeof entry.recipeId==='string' && (recipes.some(recipe=>recipe.id===entry.recipeId) || (Array.isArray(data.customRecipes) && data.customRecipes.some((recipe:unknown)=>isRecord(recipe)&&recipe.id===entry.recipeId))));
+      const validTemplate = (item:unknown): item is MealPlanTemplate => isRecord(item) && typeof item.id==='string' && item.id.length<=100 && typeof item.name==='string' && item.name.trim().length>0 && item.name.length<=50 && typeof item.createdAt==='string' && Array.isArray(item.entries) && item.entries.length<=28 && item.entries.every(entry=>isRecord(entry) && typeof entry.day==='number' && Number.isInteger(entry.day) && entry.day>=0 && entry.day<=6 && typeof entry.slot==='string' && ['Desayuno','Comida','Cena','Colación'].includes(entry.slot) && typeof entry.recipeId==='string' && (entry.note===undefined || (typeof entry.note==='string' && entry.note.length<=200)) && (recipes.some(recipe=>recipe.id===entry.recipeId) || (Array.isArray(data.customRecipes) && data.customRecipes.some((recipe:unknown)=>isRecord(recipe)&&recipe.id===entry.recipeId))));
       const normalizedMealPlanTemplates = Array.isArray(data.mealPlanTemplates) && data.mealPlanTemplates.length<=100 && data.mealPlanTemplates.every(validTemplate) ? data.mealPlanTemplates as MealPlanTemplate[] : [];
       if(data.mealPlanTemplates!==undefined && (!Array.isArray(data.mealPlanTemplates) || data.mealPlanTemplates.length>100 || !data.mealPlanTemplates.every(validTemplate))) throw new Error('Plantillas de menú no válidas');
       const validPreferenceList = (value: unknown): value is string[] => Array.isArray(value) && value.length <= 100 && value.every(item => typeof item === 'string' && item.trim().length > 0 && item.length <= 80);
@@ -1009,14 +1009,14 @@ export default function App() {
     if(name.length>50){alert('El nombre puede tener hasta 50 caracteres.');return;}
     if(mealPlanTemplates.some(template=>template.name.trim().toLocaleLowerCase('es-MX')===name.toLocaleLowerCase('es-MX'))){alert('Ya existe una plantilla con ese nombre.');return;}
     const dateIndexes=new Map(planWeekDays.map((day,index)=>[day.key,index]));
-    const template:MealPlanTemplate={id:`template-${Date.now()}`,name,entries:entries.map(entry=>({day:dateIndexes.get(entry.date)??0,slot:entry.slot,recipeId:entry.recipeId})),createdAt:new Date().toISOString()};
+    const template:MealPlanTemplate={id:`template-${Date.now()}`,name,entries:entries.map(entry=>({day:dateIndexes.get(entry.date)??0,slot:entry.slot,recipeId:entry.recipeId,note:entry.note})),createdAt:new Date().toISOString()};
     setMealPlanTemplates(current=>[template,...current].slice(0,100));setMealPlanTemplateName('');
     alert('Plantilla guardada en este dispositivo.');
   };
   const applyMealPlanTemplate = (template:MealPlanTemplate) => {
     const targetDates=new Set(planWeekDays.map(day=>day.key));
     if(mealPlanEntries.some(entry=>targetDates.has(entry.date))&&!confirm('Aplicar esta plantilla reemplazará las comidas planeadas de la semana visible. Las demás semanas se conservarán. ¿Continuar?'))return;
-    setMealPlanEntries(current=>[...current.filter(entry=>!targetDates.has(entry.date)),...template.entries.map((entry,index)=>({id:Date.now()+index,date:planWeekDays[Math.max(0,Math.min(6,entry.day))].key,slot:entry.slot,recipeId:entry.recipeId,completed:false}))]);
+    setMealPlanEntries(current=>[...current.filter(entry=>!targetDates.has(entry.date)),...template.entries.map((entry,index)=>({id:Date.now()+index,date:planWeekDays[Math.max(0,Math.min(6,entry.day))].key,slot:entry.slot,recipeId:entry.recipeId,completed:false,note:entry.note}))]);
   };
   const deleteMealPlanTemplate = (id:string) => {if(!confirm('¿Eliminar esta plantilla guardada? No se modificarán los menús ya planeados.'))return;setMealPlanTemplates(current=>current.filter(template=>template.id!==id));};
   const sendAssistantMessage = async (rawText:string) => {
