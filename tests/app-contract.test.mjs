@@ -101,3 +101,14 @@ test('el registro de comida permite agregar varios alimentos antes de terminar',
   assert.match(app, /Puedes agregar varios alimentos al mismo registro/);
   assert.match(app, /Terminar registro/);
 });
+
+
+test('el historial agrupa los alimentos de una misma comida y conserva compatibilidad con registros anteriores', () => {
+  assert.match(app, /mealGroupId\?: string/);
+  assert.match(app, /const openAddModal = \(\)/);
+  assert.match(app, /mealGroupId: currentMealGroupId/);
+  assert.match(app, /const filteredMealGroups = useMemo/);
+  assert.match(app, /history-meal-group-total/);
+  assert.match(app, /mealGroupId: typeof item\.mealGroupId === 'string'/);
+  assert.match(app, /version: 9/);
+});
