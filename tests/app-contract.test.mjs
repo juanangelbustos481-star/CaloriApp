@@ -346,7 +346,7 @@ test('la búsqueda de compras ignora mayúsculas y acentos y se combina con filt
 
 test('el menú semanal visible se puede exportar con recetas, fecha y estado de preparación', () => {
   assert.match(app, /const exportMealPlanWeek = \(\) =>/);
-  assert.match(app, /\[\['Fecha','Momento','Receta','Estado'\]/);
+  assert.match(app, /\[\['Fecha','Momento','Receta','Estado','Nota'\]/);
   assert.match(app, /planWeekDays\.some\(day=>day\.key===entry\.date\)/);
   assert.match(app, /entry\.completed\?'Preparada':'Planeada'/);
   assert.match(app, /menu-semanal-\$\{planWeekStart\}\.csv/);
