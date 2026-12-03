@@ -464,3 +464,11 @@ test('un análisis fotográfico guardado se puede volver a revisar sin volver a 
   assert.match(app, /setPhotoFile\(null\);setPhotoName\(entry\.filename\);setPhotoPreview\(''\)/);
   assert.match(app, /setShowAdd\(true\)\}\}>Volver a revisar/);
 });
+
+
+test('los controles de fotografía y el historial se adaptan a pantallas móviles', () => {
+  assert.match(css, /\.photo-area\{align-items:stretch;flex-direction:column/);
+  assert.match(css, /\.modal\{width:100%;max-height:calc\(100dvh - 16px\)/);
+  assert.match(css, /\.photo-history-head\{display:grid;grid-template-columns:minmax\(0,1fr\) auto/);
+  assert.match(css, /\.photo-preview \.primary-btn\{align-self:stretch;width:100%;min-height:44px\}/);
+});
