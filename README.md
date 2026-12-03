@@ -433,3 +433,13 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Se aclara que los ingredientes ocultos, la receta y la perspectiva pueden afectar los valores.
 - Se libera el recurso temporal de vista previa al cambiar o quitar la fotografía y se cierra el bitmap incluso si falla la preparación de la imagen.
 - Los resultados siguen requiriendo revisión humana y las estimaciones no son mediciones exactas ni metas personales.
+
+
+## Etapa 36: historial de comidas agrupado
+
+- Los alimentos agregados durante una misma sesión de registro comparten un identificador de comida.
+- El historial presenta cada sesión como una tarjeta con fecha, hora, tipo de comida, cantidad de alimentos y suma aproximada de sus valores registrados.
+- Cada alimento conserva sus acciones individuales para editarlo o eliminarlo sin afectar los demás elementos de la comida.
+- Los registros antiguos que no tengan identificador siguen apareciendo agrupados por fecha, tipo y hora como compatibilidad de lectura.
+- Los respaldos JSON pasan a versión 9 e incluyen el identificador opcional; la importación conserva la compatibilidad con respaldos anteriores.
+- No se eliminan ni se recalculan los datos existentes. Los totales son descriptivos y aproximados.
