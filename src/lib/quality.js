@@ -39,3 +39,20 @@ export function escapeCsvCell(value) {
 export function serializeCsv(rows) {
   return '\uFEFF' + rows.map(row => row.map(escapeCsvCell).join(',')).join('\r\n');
 }
+
+
+export function readJsonStorageSafely(getStorage, key, fallback) {
+  try {
+    return readJsonStorage(getStorage(), key, fallback);
+  } catch {
+    return fallback;
+  }
+}
+
+export function writeJsonStorageSafely(getStorage, key, value) {
+  try {
+    return writeJsonStorage(getStorage(), key, value);
+  } catch {
+    return false;
+  }
+}
