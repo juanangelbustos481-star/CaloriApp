@@ -717,3 +717,7 @@ button[aria-busy="true"]{cursor:progress;position:relative}
 /* Etapa 43: edición de recetas guardadas */
 .custom-recipe-actions{display:flex;align-items:center;gap:7px}.recipe-quantity-edit{display:grid;gap:3px;min-width:92px;font-size:.72rem;color:var(--muted)}.recipe-quantity-edit input{width:88px;padding:6px 8px}.recipe-draft-list li>span{flex:1;min-width:100px}.recipe-builder-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap}.recipe-builder-actions button{display:inline-flex;align-items:center;gap:6px}
 @media(max-width:560px){.recipe-builder-actions{display:grid;grid-template-columns:1fr}.recipe-builder-actions button{justify-content:center}.recipe-draft-list li{flex-wrap:wrap}.recipe-draft-list li>span{flex-basis:100%}.recipe-quantity-edit{flex:1}}
+
+
+/* Etapa 44: menú semanal con recetas personalizadas */
+.planner-slot select{min-width:0;flex:1}.planner-slot optgroup{font-weight:700}.planner-footer{gap:16px;flex-wrap:wrap}.planner-footer>div{min-width:180px;flex:1}
