@@ -488,3 +488,12 @@ test('permite agregar en conjunto los alimentos revisados de una fotografía', (
   assert.match(app, /Agregar todos los alimentos revisados \(/);
   assert.match(app, /const uncertainCount = photoResults\.filter\(item => item\.confidence < 0\.45\)\.length/);
 });
+
+
+test('el historial calcula y muestra el resumen de macronutrientes por comida', () => {
+  assert.match(app, /protein: items\.reduce\(\(sum, item\) => sum \+ item\.protein, 0\)/);
+  assert.match(app, /carbs: items\.reduce\(\(sum, item\) => sum \+ item\.carbs, 0\)/);
+  assert.match(app, /fat: items\.reduce\(\(sum, item\) => sum \+ item\.fat, 0\)/);
+  assert.match(app, /Proteína: \{group\.protein\.toFixed\(1\)\} g · Carbohidratos:/);
+  assert.match(app, /Grasas: \{group\.fat\.toFixed\(1\)\} g/);
+});
