@@ -501,3 +501,12 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - CaloriApp suma las calorías, proteínas, carbohidratos y grasas estimadas de los ingredientes y muestra el cálculo total dividido entre las porciones indicadas.
 - Las recetas personalizadas se guardan localmente y pueden consultarse, eliminarse o enviarse a la lista de compras.
 - Las cifras son aproximadas: dependen de los datos del catálogo, las cantidades reales y la preparación.
+
+
+## Etapa 43: edición de recetas personalizadas
+
+- Las recetas guardadas ahora pueden abrirse en un editor para cambiar nombre, categoría, porciones, tiempo, ingredientes e instrucciones.
+- Las cantidades de cada ingrediente se pueden ajustar directamente; los valores nutricionales por porción se recalculan con las cantidades actualizadas.
+- Se puede agregar otro ingrediente desde el catálogo o quitar uno que ya no se utilice.
+- Al guardar una edición se conserva el identificador y la fecha de creación de la receta, y no se crean copias duplicadas.
+- La aplicación valida que las cantidades sean mayores que cero y que el número de porciones esté dentro del rango permitido.
