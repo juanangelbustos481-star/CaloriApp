@@ -551,3 +551,11 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Las nuevas comidas aplicadas comienzan como pendientes, aunque la semana original tenga recetas marcadas como preparadas.
 - Puedes eliminar plantillas sin afectar los menús que ya estaban planeados.
 - Las plantillas se incluyen en los respaldos JSON y se validan al restaurar; los respaldos anteriores que no las contienen siguen siendo compatibles.
+
+
+## Etapa 48: organización de la lista de compras
+
+- La lista muestra una barra de progreso que se actualiza al marcar o desmarcar productos.
+- Puedes filtrar para ver todos los productos, solo los pendientes o los que ya marcaste.
+- Los filtros no cambian ni eliminan productos; puedes volver a la vista completa en cualquier momento.
+- La acción para quitar productos marcados se mantiene disponible.
