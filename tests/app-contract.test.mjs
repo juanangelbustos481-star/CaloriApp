@@ -352,3 +352,13 @@ test('el menú semanal visible se puede exportar con recetas, fecha y estado de 
   assert.match(app, /menu-semanal-\$\{planWeekStart\}\.csv/);
   assert.match(app, /onClick=\{exportMealPlanWeek\}/);
 });
+
+test('las comidas planeadas admiten notas breves compatibles con respaldos previos', () => {
+  assert.match(app, /completed\?: boolean; note\?: string/);
+  assert.match(app, /item\.note === undefined \|\| \(typeof item\.note === 'string' && item\.note\.length <= 200\)/);
+  assert.match(app, /aria-label=\{\"Nota para \"\+day\.label\+\" \"\+slot\}/);
+  assert.match(app, /maxLength=\{200\}/);
+  assert.match(app, /className="calendar-plan-note"/);
+  assert.match(app, /\['Fecha','Momento','Receta','Estado','Nota'\]/);
+  assert.match(app, /entry\.note\|\|''/);
+});

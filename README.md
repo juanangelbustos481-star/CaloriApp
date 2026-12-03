@@ -623,3 +623,11 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - El archivo incluye fecha, momento de comida, nombre de la receta (incluidas las recetas propias) y si está preparada o planeada.
 - Las filas se ordenan por fecha y momento de comida.
 - La exportación no crea registros de consumo ni modifica la planificación.
+
+
+## Etapa 57: notas para comidas planeadas
+
+- Cada comida del plan semanal puede incluir una nota breve de hasta 200 caracteres, por ejemplo un recordatorio de preparación.
+- Las notas aparecen también en el detalle del día del calendario y en la exportación CSV semanal.
+- El respaldo acepta estas notas opcionales y mantiene compatibilidad con planes anteriores que no las contienen.
+- Las notas no crean registros de alimentos ni cambian el estado de preparación.
