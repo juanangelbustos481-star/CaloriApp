@@ -252,3 +252,21 @@ test('las comidas planeadas admiten estado preparada compatible con respaldos an
 test('copiar una semana reinicia el estado preparada de las nuevas planificaciones', () => {
   assert.match(app, /completed:false/);
 });
+
+
+test('el planificador guarda, aplica y elimina plantillas semanales', () => {
+  assert.match(app, /type MealPlanTemplate/);
+  assert.match(app, /saveMealPlanTemplate/);
+  assert.match(app, /applyMealPlanTemplate/);
+  assert.match(app, /deleteMealPlanTemplate/);
+  assert.match(app, /Guardar semana/);
+  assert.match(app, /Usar esta plantilla/);
+  assert.match(app, /reemplazará las comidas planeadas de la semana visible/);
+});
+
+test('las plantillas se incluyen en respaldos y se validan al restaurar', () => {
+  assert.match(app, /mealPlanTemplates, foodPreferences/);
+  assert.match(app, /normalizedMealPlanTemplates/);
+  assert.match(app, /setMealPlanTemplates\(normalizedMealPlanTemplates\)/);
+  assert.match(app, /data\.mealPlanTemplates/);
+});
