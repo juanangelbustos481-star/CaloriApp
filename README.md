@@ -530,3 +530,14 @@ Estas mejoras facilitan el uso con teclado y tecnologías de asistencia, pero no
 - Antes de reemplazar espacios ya ocupados en la semana destino, solicita confirmación; las demás semanas permanecen intactas.
 - La copia conserva los identificadores de receta y genera identificadores nuevos para las entradas copiadas.
 - Se mantienen separados los datos planeados y el historial real de alimentos: copiar un menú no registra automáticamente alimentos consumidos.
+
+
+## Etapa 46: seguimiento de comidas preparadas
+
+- Cada receta del menú semanal puede marcarse como preparada o volver a quedar pendiente.
+- El calendario permite cambiar ese estado directamente desde el detalle del día.
+- Las comidas preparadas se distinguen visualmente de las que siguen planeadas.
+- El estado se conserva al guardar los datos locales y se incluye en el respaldo existente.
+- La importación mantiene compatibilidad con respaldos anteriores: si una entrada no contiene el campo de estado, se considera pendiente.
+- Al copiar un menú a otra semana, las recetas copiadas comienzan como pendientes; el historial de preparación de la semana original no se altera.
+- Marcar una receta como preparada no crea registros de consumo ni modifica las estadísticas nutricionales.
